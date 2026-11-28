@@ -1,0 +1,57 @@
+{
+ "tag": "PREGUNTA DEL SÁBADO",
+ "hook": "¿Comes más cuando estás *ansioso*?",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "cierre_texto": "Guarda y comparte esta historia",
+ "escenas": [
+  {
+   "voz": "¿Cuando estás ansioso o estresado, te dan ganas de picar algo dulce a toda hora?",
+   "ilu": "tarjeta",
+   "icono": "body",
+   "chip": "¿Comes por ansiedad?",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Es muy común. El estrés, el poco sueño y los horarios desordenados influyen.",
+   "ilu": "tarjeta",
+   "icono": "moon",
+   "chip": "Estrés, sueño y horarios",
+   "guia": "quieta"
+  },
+  {
+   "voz": "Por eso hablamos de un enfoque integral: hábitos simples, pausas para respirar y comer con calma.",
+   "ilu": "tarjeta",
+   "icono": "leaf",
+   "chip": "Enfoque integral",
+   "fondo": "verde",
+   "guia": "saluda"
+  },
+  {
+   "voz": "La acupuntura puede ser un apoyo complementario para el estrés, junto a profesionales de salud.",
+   "ilu": "tarjeta",
+   "icono": "wave",
+   "chip": "Apoyo complementario",
+   "guia": "quieta"
+  },
+  {
+   "voz": "Ahora, tu turno: ¿cuándo notas más ganas de picar? ¿Tarde, de noche o en días de mucho trabajo?",
+   "ilu": "tarjeta",
+   "icono": "head",
+   "chip": "¿Cuándo te pasa?",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Cuéntanos por mensaje directo. Si es algo intenso o nuevo, consulta a un profesional de salud.",
+   "ilu": "tarjeta",
+   "icono": "curve",
+   "chip": "Escríbenos por DM",
+   "guia": "quieta"
+  },
+  {
+   "voz": "Te leemos por mensaje directo. Conoce más en AcupunturaChile.",
+   "ilu": "cierre"
+  }
+ ],
+ "voz_velocidad": 1.0
+}
