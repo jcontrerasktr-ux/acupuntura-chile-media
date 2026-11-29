@@ -179,6 +179,13 @@
       "subtipo": "pregunta-semana",
       "id_tema": "peso-ansiedad",
       "resultado": "publicado media_id 18219515740361941 (video 44,1 s, URL GitHub Pages; pregunta sobre ansiedad y ganas de picar)"
+    },
+    {
+      "fecha": "2026-11-29",
+      "tipo": "historia",
+      "subtipo": "dato-historico",
+      "id_tema": "historia-jiayi-jing",
+      "resultado": "publicado media_id 18158304991486176 (video 41,9 s, URL GitHub Pages; Zhenjiu Jiayi Jing de Huangfu Mi, c. 282; fuentes ChinaCulture y TCMGuide)"
     }
   ]
 }
