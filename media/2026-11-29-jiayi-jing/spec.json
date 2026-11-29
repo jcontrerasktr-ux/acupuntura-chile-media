@@ -1,0 +1,53 @@
+{
+  "tag": "MEDICINA CHINA · HISTORIA",
+  "hook": "¿Cuál es el libro de *acupuntura* más antiguo que se conserva?",
+  "web": "acupuntura-chile.cl",
+  "voz_id": 28,
+  "cierre_texto": "Guarda y comparte esta historia",
+  "escenas": [
+    {
+      "voz": "¿Sabías que existe un libro de acupuntura de hace más de mil setecientos años?",
+      "ilu": "pergamino",
+      "etiqueta": "Historia",
+      "guia": "saluda"
+    },
+    {
+      "voz": "Se llama Zhenjiu Jiayi Jing, el Clásico A y B de la acupuntura y la moxibustión.",
+      "ilu": "pergamino",
+      "etiqueta": "Historia",
+      "rotulo": "Zhenjiu Jiayi Jing",
+      "guia": "quieta"
+    },
+    {
+      "voz": "Lo compiló un erudito llamado Huangfu Mi, hacia el año doscientos ochenta y dos.",
+      "ilu": "pergamino",
+      "etiqueta": "Historia",
+      "rotulo": "Huangfu Mi · c. año 282",
+      "guia": "saluda"
+    },
+    {
+      "voz": "La obra tiene doce volúmenes y ciento veintiocho capítulos.",
+      "ilu": "pergamino",
+      "etiqueta": "Historia",
+      "rotulo": "12 volúmenes · 128 capítulos",
+      "guia": "quieta"
+    },
+    {
+      "voz": "Según la tradición, reunió enseñanzas de textos anteriores, como el Suwen y el Lingshu.",
+      "ilu": "meridianos",
+      "etiqueta": "Medicina china",
+      "guia": "saluda"
+    },
+    {
+      "voz": "Hoy se la considera el clásico más antiguo que se conserva dedicado a la acupuntura.",
+      "ilu": "yinyang",
+      "etiqueta": "Medicina china",
+      "guia": "quieta"
+    },
+    {
+      "voz": "Una tradición muy antigua que sigue inspirando el bienestar. Conoce más en AcupunturaChile.",
+      "ilu": "cierre"
+    }
+  ],
+  "voz_velocidad": 0.95
+}
