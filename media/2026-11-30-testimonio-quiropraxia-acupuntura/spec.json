@@ -1,0 +1,423 @@
+{
+ "tag": "ACUPUNTURA + QUIROPRAXIA",
+ "hook": "¿Dos terapias *juntas*?",
+ "web": "acupuntura-chile.cl",
+ "gancho": {
+  "titulo": "¿Dos terapias *juntas*?",
+  "chip": "Acupuntura + quiropraxia",
+  "hasta": 3.4
+ },
+ "fuentes": {
+  "v": "/mnt/user-data/uploads/bd77944d-dff0733d-2ea1-45ae-b4d5-0e80d9337b48.mov"
+ },
+ "aviso": "Experiencia personal · cada persona responde distinto",
+ "cierre": {
+  "texto": "Guárdalo y envíaselo a alguien que lo necesite",
+  "linea": "Agenda tu hora y evaluamos tu caso",
+  "dur": 3.6
+ },
+ "sfx": true,
+ "musica": true,
+ "musica_vol": 0.55,
+ "segmentos": [
+  {
+   "id": "a1",
+   "fuente": "v",
+   "ini": 0.13,
+   "fin": 3.81,
+   "texto": "¿Sabías que dos disciplinas diferentes pueden trabajar de manera complementaria?",
+   "planos": [
+    {
+     "t": 0,
+     "zoom": [
+      1.12,
+      1.2
+     ],
+     "cx": 0.5,
+     "cy": 0.38
+    },
+    {
+     "t": 1.7,
+     "zoom": [
+      1.7,
+      1.8
+     ],
+     "cx": 0.64,
+     "cy": 0.4
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "fuente": "v",
+   "ini": 4.37,
+   "fin": 7.52,
+   "texto": "Hoy queremos compartirte cómo la acupuntura y la quiropraxia",
+   "planos": [
+    {
+     "t": 0,
+     "zoom": [
+      1.5,
+      1.65
+     ],
+     "cx": 0.24,
+     "cy": 0.28,
+     "fuerte": true
+    }
+   ],
+   "etiquetas": [
+    {
+     "desde": 0.2,
+     "hasta": 3.2,
+     "texto": "Acupuntura + quiropraxia",
+     "tipo": "info",
+     "y": 520
+    }
+   ]
+  },
+  {
+   "id": "a3",
+   "fuente": "v",
+   "ini": 8.05,
+   "fin": 10.38,
+   "texto": "pueden ayudarte en alguna situación compleja.",
+   "planos": [
+    {
+     "t": 0,
+     "zoom": [
+      1.1,
+      1.2
+     ],
+     "cx": 0.4,
+     "cy": 0.38
+    }
+   ]
+  },
+  {
+   "id": "a4",
+   "fuente": "v",
+   "ini": 11.27,
+   "fin": 16.12,
+   "texto": "Por una parte, la quiropraxia busca restablecer la movilidad profunda de tu columna",
+   "planos": [
+    {
+     "t": 0,
+     "zoom": [
+      1.6,
+      1.75
+     ],
+     "cx": 0.24,
+     "cy": 0.28,
+     "fuerte": true
+    },
+    {
+     "t": 2.4,
+     "zoom": [
+      1.3,
+      1.45
+     ],
+     "cx": 0.3,
+     "cy": 0.3
+    }
+   ],
+   "etiquetas": [
+    {
+     "desde": 0.3,
+     "hasta": 4.7,
+     "texto": "Quiropraxia · tu columna",
+     "tipo": "info",
+     "y": 520
+    }
+   ]
+  },
+  {
+   "id": "a5",
+   "fuente": "v",
+   "ini": 16.64,
+   "fin": 19.49,
+   "texto": "para dar alivio y descanso a tu sistema nervioso.",
+   "planos": [
+    {
+     "t": 0,
+     "zoom": [
+      1.45,
+      1.6
+     ],
+     "cx": 0.26,
+     "cy": 0.28
+    }
+   ],
+   "etiquetas": [
+    {
+     "desde": 0.2,
+     "hasta": 2.7,
+     "texto": "Descanso para tu sistema nervioso",
+     "tipo": "ok",
+     "y": 520
+    }
+   ]
+  },
+  {
+   "id": "a6",
+   "fuente": "v",
+   "ini": 20.23,
+   "fin": 25.9,
+   "texto": "Por otro lado, la acupuntura trabaja con puntos específicos del cuerpo para restablecer el equilibrio y aliviar tu cuerpo.",
+   "planos": [
+    {
+     "t": 0,
+     "zoom": [
+      1.65,
+      1.8
+     ],
+     "cx": 0.64,
+     "cy": 0.4,
+     "fuerte": true,
+     "destello": true
+    },
+    {
+     "t": 3.0,
+     "zoom": [
+      1.5,
+      1.2
+     ],
+     "cx": 0.58,
+     "cy": 0.38
+    }
+   ],
+   "etiquetas": [
+    {
+     "desde": 0.3,
+     "hasta": 5.4,
+     "texto": "Acupuntura · puntos específicos",
+     "tipo": "info",
+     "y": 520
+    }
+   ]
+  },
+  {
+   "id": "a7",
+   "fuente": "v",
+   "ini": 34.5,
+   "fin": 38.14,
+   "texto": "A continuación, dejaremos un testimonio de uno de nuestros pacientes.",
+   "pausa": 0.2,
+   "planos": [
+    {
+     "t": 0,
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "cx": 0.5,
+     "cy": 0.38
+    }
+   ],
+   "etiquetas": [
+    {
+     "desde": 1.2,
+     "hasta": 3.6,
+     "texto": "Testimonio de un paciente",
+     "tipo": "info",
+     "y": 520
+    }
+   ]
+  },
+  {
+   "id": "p1",
+   "fuente": "v",
+   "ini": 42.1,
+   "fin": 46.45,
+   "texto": "Con una lumbociática, con mi pierna derecha, que solamente la arrastraba.",
+   "planos": [
+    {
+     "t": 0,
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "cx": 0.45,
+     "cy": 0.4,
+     "fuerte": true,
+     "destello": true
+    }
+   ],
+   "etiquetas": [
+    {
+     "desde": 0.3,
+     "hasta": 4.1,
+     "texto": "Experiencia personal de un paciente",
+     "tipo": "info",
+     "y": 520
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "fuente": "v",
+   "ini": 46.77,
+   "fin": 50.82,
+   "texto": "Me costaba mucho caminar, me costaba mucho estar de pie.",
+   "planos": [
+    {
+     "t": 0,
+     "zoom": [
+      1.5,
+      1.65
+     ],
+     "cx": 0.45,
+     "cy": 0.33,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "fuente": "v",
+   "ini": 51.06,
+   "fin": 53.93,
+   "texto": "Y yo me decidí a tomar esta experiencia,",
+   "planos": [
+    {
+     "t": 0,
+     "zoom": [
+      1.2,
+      1.08
+     ],
+     "cx": 0.45,
+     "cy": 0.38
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "fuente": "v",
+   "ini": 54.33,
+   "fin": 56.13,
+   "texto": "entre la acupuntura y la quiropraxia.",
+   "planos": [
+    {
+     "t": 0,
+     "zoom": [
+      1.7,
+      1.8
+     ],
+     "cx": 0.45,
+     "cy": 0.32,
+     "fuerte": true
+    }
+   ],
+   "etiquetas": [
+    {
+     "desde": 0.2,
+     "hasta": 1.9,
+     "texto": "Acupuntura + quiropraxia",
+     "tipo": "ok",
+     "y": 520
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "fuente": "v",
+   "ini": 56.85,
+   "fin": 57.98,
+   "texto": "Entonces, ambas",
+   "planos": [
+    {
+     "t": 0,
+     "zoom": [
+      1.35,
+      1.45
+     ],
+     "cx": 0.45,
+     "cy": 0.34
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "fuente": "v",
+   "ini": 58.54,
+   "fin": 61.78,
+   "texto": "me solucionaron bastante bien el problemita que yo tenía.",
+   "planos": [
+    {
+     "t": 0,
+     "zoom": [
+      1.3,
+      1.4
+     ],
+     "cx": 0.45,
+     "cy": 0.35
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "fuente": "v",
+   "ini": 66.77,
+   "fin": 69.33,
+   "texto": "Ellos fueron los profesionales que me ayudaron.",
+   "planos": [
+    {
+     "t": 0,
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "cx": 0.45,
+     "cy": 0.4,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "fuente": "v",
+   "ini": 69.95,
+   "fin": 73.32,
+   "texto": "No dejo de decirlo: estoy orgulloso de ellos.",
+   "planos": [
+    {
+     "t": 0,
+     "zoom": [
+      1.55,
+      1.7
+     ],
+     "cx": 0.45,
+     "cy": 0.33,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "id": "p9",
+   "fuente": "v",
+   "ini": 80.2,
+   "fin": 82.75,
+   "texto": "Muy contento con las personas que me atendieron.",
+   "pausa": 0.2,
+   "planos": [
+    {
+     "t": 0,
+     "zoom": [
+      1.15,
+      1.0
+     ],
+     "cx": 0.45,
+     "cy": 0.38
+    }
+   ],
+   "etiquetas": [
+    {
+     "desde": 0.2,
+     "hasta": 2.5,
+     "texto": "Experiencia personal",
+     "tipo": "ok",
+     "y": 520
+    }
+   ]
+  }
+ ]
+}

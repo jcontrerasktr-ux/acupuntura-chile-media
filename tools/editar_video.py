@@ -73,14 +73,14 @@ def superres(im):
         try:
             import cv2
             m = os.environ.get("FSRCNN", "/tmp/sr/FSRCNN_x2.pb")
-            if os.path.exists(m) and im.width < 800:
+            if os.path.exists(m) and im.width < 600:
                 r = cv2.dnn_superres.DnnSuperResImpl_create()
                 r.readModel(m)
                 r.setModel("fsrcnn", 2)
                 _SR = r
         except Exception:
             _SR = False
-    if not _SR or im.width >= 800:
+    if not _SR or im.width >= 600:
         return im
     import cv2
     a = cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2BGR)
@@ -187,6 +187,114 @@ def subtitulo(words, starts, tt, n=3):
     return _CAP[key]
 
 
+# ---------------------------------------------------------------- sonidos extra y música (propios, sintetizados)
+SRA = 48000
+
+
+def _env(n, a=0.01, d=0.2):
+    t = np.arange(n) / SRA
+    return np.minimum(1, t / a) * np.exp(-t / d)
+
+
+def sfx_whoosh(dur=0.5, vol=0.5, seed=1):
+    rng = np.random.default_rng(seed)
+    n = int(dur * SRA)
+    x = rng.standard_normal(n).astype(np.float32)
+    y = np.zeros(n, np.float32)
+    lp = 0.0
+    u = np.linspace(0, 1, n)
+    k = 0.02 + 0.55 * np.sin(np.pi * u) ** 1.5          # el filtro se abre y se cierra
+    for i in range(n):
+        lp += k[i] * (x[i] - lp)
+        y[i] = lp
+    y = y - np.concatenate([[0], y[:-1]]) * 0.6          # algo de aire
+    env = np.sin(np.pi * u) ** 2
+    y = y * env
+    return (y / (np.abs(y).max() + 1e-6) * vol).astype(np.float32)
+
+
+def sfx_pop(vol=0.45):
+    n = int(0.16 * SRA)
+    t = np.arange(n) / SRA
+    f = 520 + 520 * np.exp(-t / 0.03)
+    y = np.sin(2 * np.pi * np.cumsum(f) / SRA) * _env(n, 0.002, 0.045)
+    return (y * vol).astype(np.float32)
+
+
+def sfx_ding(vol=0.35, notas=(1318.5, 1760.0), dur=0.7):
+    n = int(dur * SRA)
+    t = np.arange(n) / SRA
+    y = sum(np.sin(2 * np.pi * f * t) * (0.6 ** i) for i, f in enumerate(notas)) * _env(n, 0.003, 0.22)
+    return (y / len(notas) * 2 * vol).astype(np.float32)
+
+
+def sfx_cierre(vol=0.32):
+    out = np.zeros(int(1.6 * SRA), np.float32)
+    for k, f in enumerate((659.3, 830.6, 987.8, 1318.5)):
+        d = sfx_ding(vol, (f, f * 2), 0.9)
+        i0 = int(k * 0.11 * SRA)
+        out[i0:i0 + len(d)] += d[: len(out) - i0]
+    return out
+
+
+def musica(total, vol=0.5):
+    """Colchón suave (acordes Am-F-C-G) con pulso muy leve."""
+    n = int((total + 1) * SRA)
+    t = np.arange(n) / SRA
+    acordes = [(110.0, 130.8, 164.8, 220.0), (87.3, 130.8, 174.6, 220.0), (130.8, 164.8, 196.0, 261.6), (98.0, 146.8, 196.0, 246.9)]
+    y = np.zeros(n, np.float32)
+    seg = 4.0
+    for k in range(int(total / seg) + 2):
+        a, b = k * seg, k * seg + seg + 1.2
+        i0, i1 = int(a * SRA), min(n, int(b * SRA))
+        if i0 >= n:
+            break
+        tt = t[i0:i1] - a
+        w = np.minimum(1, tt / 1.2) * np.minimum(1, (b - a - tt) / 1.2)
+        for f in acordes[k % 4]:
+            y[i0:i1] += (np.sin(2 * np.pi * f * tt) + 0.35 * np.sin(2 * np.pi * 2 * f * tt + 1) + 0.12 * np.sin(2 * np.pi * 3 * f * tt)) * w * 0.08
+    pulso = 0.75 + 0.25 * np.sin(2 * np.pi * t / 2.0)
+    y *= pulso
+    fin = np.minimum(1, t / 1.5) * np.minimum(1, np.maximum(0, (total - t)) / 1.5)
+    return (y * fin * vol).astype(np.float32)
+
+
+def mezcla_sonora(voz, eventos, total, con_musica, vol_musica=0.55):
+    """voz: float32 mono 48 kHz. eventos: lista de (tiempo, 'whoosh'|'pop'|'ding'|'cierre', volumen)."""
+    out = np.zeros(int((total + 0.5) * SRA), np.float32)
+    n = min(len(out), len(voz))
+    out[:n] += voz[:n]
+    if con_musica:
+        m = musica(total, vol_musica)[: len(out)]
+        # la música baja cuando se habla (compresión lateral simple)
+        paso = int(0.05 * SRA)
+        niv = np.array([np.sqrt((voz[i:i + paso] ** 2).mean() + 1e-9) for i in range(0, len(voz), paso)])
+        niv = np.convolve(niv, np.ones(6) / 6, mode="same")
+        duck = np.clip(1.0 - niv / 0.06, 0.22, 1.0)
+        duck = np.repeat(duck, paso)[: len(m)]
+        if len(duck) < len(m):
+            duck = np.concatenate([duck, np.ones(len(m) - len(duck))])
+        k = np.ones(int(0.15 * SRA)) / int(0.15 * SRA)
+        duck = np.convolve(duck, k, mode="same")
+        out[: len(m)] += m * duck.astype(np.float32)
+    for k, (te, tipo, v) in enumerate(sorted(eventos)):
+        if tipo == "whoosh":
+            e = sfx_whoosh(0.5, v, seed=k + 3)
+            i0 = max(0, int((te - 0.15) * SRA))
+        elif tipo == "pop":
+            e, i0 = sfx_pop(v), int(te * SRA)
+        elif tipo == "ding":
+            e, i0 = sfx_ding(v), int(te * SRA)
+        else:
+            e, i0 = sfx_cierre(v), int(te * SRA)
+        if i0 < len(out):
+            out[i0:i0 + len(e)] += e[: len(out) - i0]
+    pico = np.abs(out).max()
+    if pico > 0.97:
+        out *= 0.97 / pico
+    return out
+
+
 def main():
     global SW, SH
     spec = json.load(open(sys.argv[1], encoding="utf-8"))
@@ -268,14 +376,42 @@ def main():
     chips = []
     for s in segs:
         for e in s.get("etiquetas", []):
-            chips.append((s["t0"] + float(e["desde"]), s["t0"] + float(e["hasta"]), chip_layer(e["texto"], e.get("tipo", "info"), 46), e.get("y", 400)))
+            chips.append((s["t0"] + float(e["desde"]), s["t0"] + float(e["hasta"]), chip_layer(e["texto"], e.get("tipo", "info"), 46), e.get("y", 400), e.get("tipo", "info")))
     if cover:
         import make_reel as mr
         mr.portada({"tag": spec.get("tag", ""), "hook": spec.get("hook", g["titulo"] if g else "")}, cover)
 
+    af = "highpass=f=80,afftdn=nr=10:nf=-45,acompressor=threshold=-22dB:ratio=3:attack=5:release=90,loudnorm=I=-16:TP=-1.5:LRA=7,aresample=48000"
+    if spec.get("sfx") or spec.get("musica"):
+        # voz limpia y nivelada primero; luego se mezclan sonidos extra y música
+        vozp = wavp.replace("audio.wav", "voz.wav")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wavp, "-af", af, "-ar", str(SRA), "-ac", "1", vozp], check=True)
+        wv = wave.open(vozp)
+        voz = np.frombuffer(wv.readframes(wv.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+        wv.close()
+        ev = []
+        if spec.get("sfx"):
+            ev.append((0.0, "pop", 0.4))
+            for k, pl in enumerate(planos):
+                if k > 0:
+                    ev.append((pl["a"], "whoosh", 0.38 if pl.get("fuerte") else 0.22))
+            for a, b, lay, yy, tp in chips:
+                ev.append((a, "ding" if tp == "ok" else "pop", 0.30 if tp == "ok" else 0.36))
+            ev.append((total_video - 0.1, "whoosh", 0.45))
+            ev.append((total_video + 0.5, "cierre", 0.30))
+        mix = mezcla_sonora(voz, ev, total, bool(spec.get("musica")), float(spec.get("musica_vol", 0.55)))
+        wavp = wavp.replace("audio.wav", "mezcla.wav")
+        wm = wave.open(wavp, "wb")
+        wm.setnchannels(1)
+        wm.setsampwidth(2)
+        wm.setframerate(SRA)
+        wm.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
+        wm.close()
+        af = "alimiter=limit=0.95,aresample=48000"
+
     ff = subprocess.Popen(
         ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wavp,
-         "-af", "highpass=f=80,afftdn=nr=10:nf=-45,acompressor=threshold=-22dB:ratio=3:attack=5:release=90,loudnorm=I=-16:TP=-1.5:LRA=7,aresample=48000",
+         "-af", af,
          "-ac", "2", "-t", f"{total:.2f}", "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-pix_fmt", "yuv420p", "-profile:v", "high",
          "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
 
@@ -314,7 +450,7 @@ def main():
                 if g_chip:
                     paste_center(f, con_alpha(con_escala(g_chip, 0.6 + 0.4 * rebote((tt - 0.35) / 0.5)), min(1, max(0, (tt - 0.35) / 0.2)) * tb), 700)
             # etiquetas de pasos
-            for a, b, lay, yy in chips:
+            for a, b, lay, yy, _tp in chips:
                 if a <= tt <= b:
                     ia = min(1.0, (tt - a) / 0.35)
                     ib = min(1.0, (b - tt) / 0.25)
@@ -328,6 +464,8 @@ def main():
                 paste_center(f, peq, 1560, 0.85)
             if lt < 0.4 and pi > 0:
                 f.alpha_composite(BAR, (0, int(-160 + (H + 160) * ease(lt / 0.4))))
+            if plano.get("destello") and lt < 0.3:
+                f.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(150 * (1 - lt / 0.3) ** 2))))
         else:
             lt = tt - total_video
             f = bg_frame(tt)
