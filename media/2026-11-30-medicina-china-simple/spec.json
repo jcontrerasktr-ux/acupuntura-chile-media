@@ -1,0 +1,13 @@
+{
+ "web": "acupuntura-chile.cl",
+ "laminas": [
+  {"tipo":"portada","tag":"DATO + MEDICINA CHINA","icono":"leaf","titulo":"Medicina china: *4 ideas* para entenderla","sub":"Desliza"},
+  {"tipo":"dato","tag":"DATO","numero":"2 textos","tam":110,"unidad":"de 81 capítulos","texto":"forman el Huangdi Neijing (Suwen y Lingshu), clásico de la medicina china de más de 2.000 años.","fuente":"UNESCO, nominación Memoria del Mundo; Wikipedia","guia":"quieta"},
+  {"tipo":"dato","tag":"DATO","numero":"1 capítulo","tam":110,"unidad":"nuevo","texto":"sobre medicina tradicional incluye la CIE-11 de la OMS, una medicina que antes no estaba clasificada en ese sistema.","fuente":"OMS, 18 de junio de 2018","guia":"saluda"},
+  {"tipo":"paso","n":1,"icono":"wave","titulo":"Qi: la energía vital","texto":"Según la medicina china, el Qi es la energía que se mueve por el cuerpo. Es una idea de la tradición.","guia":"saluda"},
+  {"tipo":"paso","n":2,"icono":"moon","titulo":"Yin y yang: equilibrio","texto":"Descanso y actividad, calma y movimiento. La tradición busca un equilibrio entre ambos.","guia":"quieta"},
+  {"tipo":"paso","n":3,"icono":"body","titulo":"Meridianos: los caminos","texto":"La tradición describe canales por donde circularía el Qi. Es un mapa conceptual para entender el cuerpo.","guia":"saluda"},
+  {"tipo":"paso","n":4,"icono":"head","titulo":"Mirar a la persona completa","texto":"Se conversa sobre tu sueño, tu estrés, tu digestión y tus hábitos, no solo sobre el síntoma.","guia":"quieta"},
+  {"tipo":"cierre","titulo":"Guárdalo y envíaselo a alguien curioso de la medicina china","texto":"No reemplaza una evaluación de salud. Ante síntomas intensos o nuevos, consulta a un profesional. En AcupunturaChile evaluamos tu caso y armamos un plan a tu medida.","guia":"quieta"}
+ ]
+}
