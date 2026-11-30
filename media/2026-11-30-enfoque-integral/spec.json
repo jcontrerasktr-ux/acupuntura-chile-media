@@ -1,0 +1,17 @@
+{
+  "tag": "SERVICIOS · UN SOLO LUGAR",
+  "hook": "¿Y si todo tu *bienestar* estuviera en un lugar?",
+  "web": "acupuntura-chile.cl",
+  "voz_id": 28,
+  "cierre_texto": "Guarda y comparte esta historia",
+  "escenas": [
+    {"voz": "¿Y si varias terapias para tu bienestar estuvieran en un solo lugar?", "ilu": "tarjeta", "icono": "body", "chip": "UN SOLO LUGAR", "guia": "saluda"},
+    {"voz": "En AcupunturaChile combinamos acupuntura y medicina china como apoyo para tu equilibrio.", "ilu": "tarjeta", "icono": "leaf", "chip": "Acupuntura · Medicina china", "fondo": "verde", "guia": "quieta"},
+    {"voz": "La kinesiología y la quiropraxia trabajan el movimiento y la postura de tu cuerpo.", "ilu": "movimiento", "etiqueta": "Kinesiología · Quiropraxia", "guia": "quieta"},
+    {"voz": "El masaje terapéutico y la osteopatía pueden ayudarte a soltar tensiones.", "ilu": "tarjeta", "icono": "wave", "chip": "Masaje · Osteopatía", "fondo": "calido", "guia": "saluda"},
+    {"voz": "Cada persona responde distinto, por eso evaluamos tu caso y armamos un plan a tu medida.", "ilu": "tarjeta", "icono": "curve", "chip": "Plan a tu medida", "guia": "quieta"},
+    {"voz": "Atendemos en Santiago, Viña del Mar, La Serena, Talca y Curicó.", "ilu": "tarjeta", "icono": "moon", "chip": "5 sedes", "fondo": "verde", "guia": "saluda"},
+    {"voz": "Agenda tu hora en acupuntura-chile.cl y conversemos cómo cuidarte.", "ilu": "cierre"}
+  ],
+  "voz_velocidad": 0.95
+}
