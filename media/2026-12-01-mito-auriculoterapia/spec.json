@@ -1,0 +1,65 @@
+{
+ "tag": "MITO O VERDAD",
+ "hook": "¿Mito o verdad? *La oreja* es un mapa del cuerpo",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "cierre_texto": "Guarda y comparte esta historia",
+ "escenas": [
+  {
+   "voz": "Mito o verdad. Hoy hablamos de la auriculoterapia, la terapia de la oreja.",
+   "ilu": "tarjeta",
+   "icono": "leaf",
+   "chip": "MITO O VERDAD",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Mito: la auriculoterapia es poner algo en la oreja, sin ninguna lógica detrás.",
+   "ilu": "tarjeta",
+   "icono": "head",
+   "chip": "MITO",
+   "callout": "Algo al azar",
+   "callout_tipo": "no",
+   "guia": "quieta"
+  },
+  {
+   "voz": "Verdad: según la medicina china, la oreja funciona como un mapa del cuerpo entero.",
+   "ilu": "tarjeta",
+   "icono": "body",
+   "chip": "VERDAD",
+   "callout": "Un mapa en la oreja",
+   "callout_tipo": "ok",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Se usan estímulos suaves, como agujas muy finas o semillas, siempre por un profesional.",
+   "ilu": "tarjeta",
+   "icono": "wave",
+   "chip": "VERDAD",
+   "callout": "Estímulo suave",
+   "callout_tipo": "ok",
+   "fondo": "verde",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Muchas personas la usan como apoyo complementario para el estrés y el descanso.",
+   "ilu": "tarjeta",
+   "icono": "moon",
+   "chip": "VERDAD",
+   "callout": "Apoyo complementario",
+   "callout_tipo": "ok",
+   "guia": "quieta"
+  },
+  {
+   "voz": "No reemplaza la atención médica. Si tu síntoma es intenso o nuevo, consulta a un profesional.",
+   "ilu": "tarjeta",
+   "icono": "wave",
+   "chip": "Importante",
+   "guia": "quieta"
+  },
+  {
+   "voz": "Cada persona responde distinto. Escríbenos y evaluamos tu caso en AcupunturaChile.",
+   "ilu": "cierre"
+  }
+ ],
+ "voz_velocidad": 0.95
+}
