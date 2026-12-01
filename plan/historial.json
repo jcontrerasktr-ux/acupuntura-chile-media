@@ -1,205 +1,212 @@
 {
-  "publicaciones": [
-    {
-      "fecha": "2026-11-06",
-      "tipo": "reel",
-      "tema": "Testimonio migrañas (video propio, publicado manualmente por Julio)",
-      "id_tema": null
-    },
-    {
-      "fecha": "2026-11-06",
-      "tipo": "reel",
-      "id_tema": "puntos-cabeza",
-      "resultado": "publicado (prueba pedida por Julio) media_id 18644349757033424"
-    },
-    {
-      "fecha": "2026-11-07",
-      "tipo": "historia",
-      "subtipo": "tip",
-      "id_tema": "estres-sueno",
-      "resultado": "publicado media_id 18015011102763380"
-    },
-    {
-      "fecha": "2026-11-08",
-      "tipo": "historia",
-      "subtipo": "dato-historico",
-      "id_tema": "historia-neijing",
-      "resultado": "publicado media_id 17988649439886371 (video 49 s, URL GitHub Pages)"
-    },
-    {
-      "fecha": "2026-11-09",
-      "tipo": "historia",
-      "subtipo": "sedes",
-      "id_tema": "sedes",
-      "resultado": "publicado media_id 18104975222321747 (video 39,7 s, URL GitHub Pages)"
-    },
-    {
-      "fecha": "2026-11-09",
-      "tipo": "carrusel",
-      "subtipo": "guia",
-      "id_tema": "pausas-trabajo",
-      "resultado": "publicado media_id 18226287544340608 (9 láminas, URLs raw)"
-    },
-    {
-      "fecha": "2026-11-10",
-      "tipo": "historia",
-      "subtipo": "mito-verdad",
-      "id_tema": "mitos-dolor",
-      "resultado": "publicado media_id 18029403275698593 (video 40 s, URL GitHub Pages)"
-    },
-    {
-      "fecha": "2026-11-11",
-      "tipo": "reel",
-      "subtipo": "ilustrado",
-      "id_tema": "primera-sesion",
-      "resultado": "publicado media_id 18013364358000143 (URL GitHub Pages)"
-    },
-    {
-      "fecha": "2026-11-12",
-      "tipo": "historia",
-      "subtipo": "tip",
-      "id_tema": "preparar-sesion",
-      "resultado": "publicado media_id 18013095077997640 (video 43 s, URL GitHub Pages)"
-    },
-    {
-      "fecha": "2026-11-14",
-      "tipo": "historia",
-      "subtipo": "pregunta-semana",
-      "id_tema": "cuenta-regresiva-dia-acupuntura",
-      "resultado": "publicado media_id 18079342421462462 (video 45,7 s, URL GitHub Pages)"
-    },
-    {
-      "fecha": "2026-11-15",
-      "tipo": "historia",
-      "subtipo": "dato-historico",
-      "id_tema": "historia-unesco-acupuntura",
-      "resultado": "publicado media_id 18042005837649131 (video 47 s, URL GitHub Pages)"
-    },
-    {
-      "fecha": "2026-11-16",
-      "tipo": "historia",
-      "subtipo": "servicios-fecha-especial",
-      "id_tema": "dia-mundial-acupuntura-servicios",
-      "resultado": "publicado media_id 18169790209487491 (video 45,1 s, URL GitHub Pages)"
-    },
-    {
-      "fecha": "2026-11-16",
-      "tipo": "carrusel",
-      "subtipo": "dato-guia",
-      "id_tema": "migrana-habitos",
-      "resultado": "publicado media_id 18082877027388491 (5 láminas, URLs raw)"
-    },
-    {
-      "fecha": "2026-11-17",
-      "tipo": "historia",
-      "subtipo": "mito-verdad",
-      "id_tema": "seguridad-agujas",
-      "resultado": "publicado media_id 18040669697888839 (video 43,7 s, URL GitHub Pages)"
-    },
-    {
-      "fecha": "2026-11-18",
-      "tipo": "reel",
-      "subtipo": "ilustrado",
-      "id_tema": "columna-tres-miradas",
-      "resultado": "publicado media_id 18079176272742362 (URL GitHub Pages, gráfica nueva)"
-    },
-    {
-      "fecha": "2026-11-19",
-      "tipo": "historia",
-      "subtipo": "tip",
-      "id_tema": "dolor-espalda-oficina",
-      "resultado": "publicado media_id 18114632699615649 (video 41,8 s, URL GitHub Pages)"
-    },
-    {
-      "fecha": "2026-11-20",
-      "tipo": "reel",
-      "subtipo": "tip-videos-propios",
-      "id_tema": "tip-cabeza-manos",
-      "resultado": "publicado media_id 18001736813826859 (video 43,7 s, URL GitHub Pages)"
-    },
-    {
-      "fecha": "2026-11-21",
-      "tipo": "historia",
-      "subtipo": "pregunta-semana",
-      "id_tema": "cuantas-sesiones",
-      "resultado": "publicado media_id 18079724456444559 (video 45,2 s, URL GitHub Pages)"
-    },
-    {
-      "fecha": "2026-11-22",
-      "tipo": "historia",
-      "subtipo": "tip-descanso",
-      "id_tema": "descanso-domingo-rutina",
-      "resultado": "publicado media_id 17959438503264467 (video 40,4 s, URL GitHub Pages)"
-    },
-    {
-      "fecha": "2026-11-23",
-      "tipo": "historia",
-      "subtipo": "servicios-empresas",
-      "id_tema": "empresas",
-      "resultado": "publicado media_id 18113621066215082 (video 40,4 s, URL GitHub Pages)"
-    },
-    {
-      "fecha": "2026-11-23",
-      "tipo": "carrusel",
-      "subtipo": "dato+guia",
-      "id_tema": "rutina-sueno",
-      "resultado": "publicado media_id 17991708152878455 (8 láminas, URLs raw)"
-    },
-    {
-      "fecha": "2026-11-24",
-      "tipo": "historia",
-      "subtipo": "mito-verdad",
-      "id_tema": "mito-solo-dolor",
-      "resultado": "publicado media_id 17875437327641139 (video 43,9 s, URL GitHub Pages)"
-    },
-    {
-      "fecha": "2026-11-25",
-      "tipo": "reel",
-      "subtipo": "cuento",
-      "id_tema": "cuento-bian-que",
-      "resultado": "publicado media_id 18069034343628164 (73 s, URL GitHub Pages)"
-    },
-    {
-      "fecha": "2026-11-26",
-      "tipo": "historia",
-      "subtipo": "tip",
-      "id_tema": "estres-sueno",
-      "resultado": "publicado media_id 18103672616091757 (video 43,6 s, URL GitHub Pages; pausa de respiración de 1 minuto, otro ángulo)"
-    },
-    {
-      "fecha": "2026-11-27",
-      "tipo": "reel",
-      "subtipo": "educativo-mito-verdad",
-      "id_tema": "mito-quiropraxia",
-      "resultado": "publicado media_id 18141475858651567 (37,8 s, URL GitHub Pages; quiropraxia, mito vs verdad)"
-    },
-    {
-      "fecha": "2026-11-28",
-      "tipo": "historia",
-      "subtipo": "pregunta-semana",
-      "id_tema": "peso-ansiedad",
-      "resultado": "publicado media_id 18219515740361941 (video 44,1 s, URL GitHub Pages; pregunta sobre ansiedad y ganas de picar)"
-    },
-    {
-      "fecha": "2026-11-29",
-      "tipo": "historia",
-      "subtipo": "dato-historico",
-      "id_tema": "historia-jiayi-jing",
-      "resultado": "publicado media_id 18158304991486176 (video 41,9 s, URL GitHub Pages; Zhenjiu Jiayi Jing de Huangfu Mi, c. 282; fuentes ChinaCulture y TCMGuide)"
-    },
-    {
-      "fecha": "2026-11-30",
-      "tipo": "historia",
-      "subtipo": "servicios-empresas",
-      "id_tema": "enfoque-integral",
-      "resultado": "publicado media_id 18124026713080743 (video 40,9 s, URL GitHub Pages; terapias del centro en un solo lugar y 5 sedes)"
-    },
-    {
-      "fecha": "2026-11-30",
-      "tipo": "carrusel",
-      "subtipo": "dato-educativo",
-      "id_tema": "medicina-china-simple",
-      "resultado": "publicado media_id 17987534261901963 (8 láminas, URLs raw; Qi, yin-yang, meridianos, persona completa; fuentes UNESCO y OMS 2018)"
-    }
-  ]
+ "publicaciones": [
+  {
+   "fecha": "2026-11-06",
+   "tipo": "reel",
+   "tema": "Testimonio migrañas (video propio, publicado manualmente por Julio)",
+   "id_tema": null
+  },
+  {
+   "fecha": "2026-11-06",
+   "tipo": "reel",
+   "id_tema": "puntos-cabeza",
+   "resultado": "publicado (prueba pedida por Julio) media_id 18644349757033424"
+  },
+  {
+   "fecha": "2026-11-07",
+   "tipo": "historia",
+   "subtipo": "tip",
+   "id_tema": "estres-sueno",
+   "resultado": "publicado media_id 18015011102763380"
+  },
+  {
+   "fecha": "2026-11-08",
+   "tipo": "historia",
+   "subtipo": "dato-historico",
+   "id_tema": "historia-neijing",
+   "resultado": "publicado media_id 17988649439886371 (video 49 s, URL GitHub Pages)"
+  },
+  {
+   "fecha": "2026-11-09",
+   "tipo": "historia",
+   "subtipo": "sedes",
+   "id_tema": "sedes",
+   "resultado": "publicado media_id 18104975222321747 (video 39,7 s, URL GitHub Pages)"
+  },
+  {
+   "fecha": "2026-11-09",
+   "tipo": "carrusel",
+   "subtipo": "guia",
+   "id_tema": "pausas-trabajo",
+   "resultado": "publicado media_id 18226287544340608 (9 láminas, URLs raw)"
+  },
+  {
+   "fecha": "2026-11-10",
+   "tipo": "historia",
+   "subtipo": "mito-verdad",
+   "id_tema": "mitos-dolor",
+   "resultado": "publicado media_id 18029403275698593 (video 40 s, URL GitHub Pages)"
+  },
+  {
+   "fecha": "2026-11-11",
+   "tipo": "reel",
+   "subtipo": "ilustrado",
+   "id_tema": "primera-sesion",
+   "resultado": "publicado media_id 18013364358000143 (URL GitHub Pages)"
+  },
+  {
+   "fecha": "2026-11-12",
+   "tipo": "historia",
+   "subtipo": "tip",
+   "id_tema": "preparar-sesion",
+   "resultado": "publicado media_id 18013095077997640 (video 43 s, URL GitHub Pages)"
+  },
+  {
+   "fecha": "2026-11-14",
+   "tipo": "historia",
+   "subtipo": "pregunta-semana",
+   "id_tema": "cuenta-regresiva-dia-acupuntura",
+   "resultado": "publicado media_id 18079342421462462 (video 45,7 s, URL GitHub Pages)"
+  },
+  {
+   "fecha": "2026-11-15",
+   "tipo": "historia",
+   "subtipo": "dato-historico",
+   "id_tema": "historia-unesco-acupuntura",
+   "resultado": "publicado media_id 18042005837649131 (video 47 s, URL GitHub Pages)"
+  },
+  {
+   "fecha": "2026-11-16",
+   "tipo": "historia",
+   "subtipo": "servicios-fecha-especial",
+   "id_tema": "dia-mundial-acupuntura-servicios",
+   "resultado": "publicado media_id 18169790209487491 (video 45,1 s, URL GitHub Pages)"
+  },
+  {
+   "fecha": "2026-11-16",
+   "tipo": "carrusel",
+   "subtipo": "dato-guia",
+   "id_tema": "migrana-habitos",
+   "resultado": "publicado media_id 18082877027388491 (5 láminas, URLs raw)"
+  },
+  {
+   "fecha": "2026-11-17",
+   "tipo": "historia",
+   "subtipo": "mito-verdad",
+   "id_tema": "seguridad-agujas",
+   "resultado": "publicado media_id 18040669697888839 (video 43,7 s, URL GitHub Pages)"
+  },
+  {
+   "fecha": "2026-11-18",
+   "tipo": "reel",
+   "subtipo": "ilustrado",
+   "id_tema": "columna-tres-miradas",
+   "resultado": "publicado media_id 18079176272742362 (URL GitHub Pages, gráfica nueva)"
+  },
+  {
+   "fecha": "2026-11-19",
+   "tipo": "historia",
+   "subtipo": "tip",
+   "id_tema": "dolor-espalda-oficina",
+   "resultado": "publicado media_id 18114632699615649 (video 41,8 s, URL GitHub Pages)"
+  },
+  {
+   "fecha": "2026-11-20",
+   "tipo": "reel",
+   "subtipo": "tip-videos-propios",
+   "id_tema": "tip-cabeza-manos",
+   "resultado": "publicado media_id 18001736813826859 (video 43,7 s, URL GitHub Pages)"
+  },
+  {
+   "fecha": "2026-11-21",
+   "tipo": "historia",
+   "subtipo": "pregunta-semana",
+   "id_tema": "cuantas-sesiones",
+   "resultado": "publicado media_id 18079724456444559 (video 45,2 s, URL GitHub Pages)"
+  },
+  {
+   "fecha": "2026-11-22",
+   "tipo": "historia",
+   "subtipo": "tip-descanso",
+   "id_tema": "descanso-domingo-rutina",
+   "resultado": "publicado media_id 17959438503264467 (video 40,4 s, URL GitHub Pages)"
+  },
+  {
+   "fecha": "2026-11-23",
+   "tipo": "historia",
+   "subtipo": "servicios-empresas",
+   "id_tema": "empresas",
+   "resultado": "publicado media_id 18113621066215082 (video 40,4 s, URL GitHub Pages)"
+  },
+  {
+   "fecha": "2026-11-23",
+   "tipo": "carrusel",
+   "subtipo": "dato+guia",
+   "id_tema": "rutina-sueno",
+   "resultado": "publicado media_id 17991708152878455 (8 láminas, URLs raw)"
+  },
+  {
+   "fecha": "2026-11-24",
+   "tipo": "historia",
+   "subtipo": "mito-verdad",
+   "id_tema": "mito-solo-dolor",
+   "resultado": "publicado media_id 17875437327641139 (video 43,9 s, URL GitHub Pages)"
+  },
+  {
+   "fecha": "2026-11-25",
+   "tipo": "reel",
+   "subtipo": "cuento",
+   "id_tema": "cuento-bian-que",
+   "resultado": "publicado media_id 18069034343628164 (73 s, URL GitHub Pages)"
+  },
+  {
+   "fecha": "2026-11-26",
+   "tipo": "historia",
+   "subtipo": "tip",
+   "id_tema": "estres-sueno",
+   "resultado": "publicado media_id 18103672616091757 (video 43,6 s, URL GitHub Pages; pausa de respiración de 1 minuto, otro ángulo)"
+  },
+  {
+   "fecha": "2026-11-27",
+   "tipo": "reel",
+   "subtipo": "educativo-mito-verdad",
+   "id_tema": "mito-quiropraxia",
+   "resultado": "publicado media_id 18141475858651567 (37,8 s, URL GitHub Pages; quiropraxia, mito vs verdad)"
+  },
+  {
+   "fecha": "2026-11-28",
+   "tipo": "historia",
+   "subtipo": "pregunta-semana",
+   "id_tema": "peso-ansiedad",
+   "resultado": "publicado media_id 18219515740361941 (video 44,1 s, URL GitHub Pages; pregunta sobre ansiedad y ganas de picar)"
+  },
+  {
+   "fecha": "2026-11-29",
+   "tipo": "historia",
+   "subtipo": "dato-historico",
+   "id_tema": "historia-jiayi-jing",
+   "resultado": "publicado media_id 18158304991486176 (video 41,9 s, URL GitHub Pages; Zhenjiu Jiayi Jing de Huangfu Mi, c. 282; fuentes ChinaCulture y TCMGuide)"
+  },
+  {
+   "fecha": "2026-11-30",
+   "tipo": "historia",
+   "subtipo": "servicios-empresas",
+   "id_tema": "enfoque-integral",
+   "resultado": "publicado media_id 18124026713080743 (video 40,9 s, URL GitHub Pages; terapias del centro en un solo lugar y 5 sedes)"
+  },
+  {
+   "fecha": "2026-11-30",
+   "tipo": "carrusel",
+   "subtipo": "dato-educativo",
+   "id_tema": "medicina-china-simple",
+   "resultado": "publicado media_id 17987534261901963 (8 láminas, URLs raw; Qi, yin-yang, meridianos, persona completa; fuentes UNESCO y OMS 2018)"
+  },
+  {
+   "fecha": "2026-12-01",
+   "tipo": "historia",
+   "subtipo": "mito-verdad",
+   "id_tema": "auriculoterapia",
+   "resultado": "publicado media_id 18128778511919543 (video 43,4 s, URL GitHub Pages; mito o verdad: la oreja como mapa del cuerpo según la medicina china)"
+  }
+ ]
 }
