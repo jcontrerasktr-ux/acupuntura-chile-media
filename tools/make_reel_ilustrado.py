@@ -900,6 +900,9 @@ def over(dst, spr, x, y):
 PJ = {
     "doc": dict(rl=(160, 206, 170), rd=(56, 108, 84), faja=((214, 170, 112), (132, 88, 52)), trim=(255, 226, 150)),
     "duque": dict(rl=(214, 70, 76), rd=(112, 24, 38), faja=((255, 214, 96), (186, 130, 30)), trim=(255, 214, 96)),
+    "dong": dict(rl=(124, 176, 214), rd=(40, 82, 122), faja=((214, 170, 112), (132, 88, 52)), trim=(255, 226, 150)),
+    "aldeano": dict(rl=(206, 156, 100), rd=(112, 74, 46), faja=((120, 150, 110), (62, 88, 60)), trim=(226, 200, 160)),
+    "vecina": dict(rl=(190, 130, 180), rd=(98, 56, 104), faja=((240, 206, 150), (160, 116, 66)), trim=(250, 224, 190)),
 }
 
 
@@ -929,7 +932,7 @@ def spr_torso(kind):
         fm2 = _msk(R)
         ImageDraw.Draw(fm2).polygon([_cc(R, *q) for q in [(-85, 80), (85, 80), (86, 98), (-86, 98)]], fill=255)
         im.alpha_composite(shaded(fm2, light=(255, 226, 130), dark=(190, 134, 36), r=4))
-    else:
+    elif kind in ("doc", "dong"):
         # morral de hierbas
         d.line([_cc(R, -38, -140), _cc(R, 52, 36)], fill=(120, 80, 48, 255), width=int(9 * K * SS))
         for ang, ln in ((100, 40), (70, 46), (125, 34)):
@@ -991,6 +994,18 @@ def spr_cabeza(kind, expr, ab=False, bl=False):
         # cara encima del pelo (frente)
         ell(0, cy + 4, 38, 40, SKIN_L, SKIN_D, 10)
         d = ImageDraw.Draw(im)
+    elif kind in ("dong", "aldeano", "vecina"):
+        pelo = ((84, 70, 76), (24, 18, 24))
+        ell(0, cy - 30, 48, 36, pelo[0], pelo[1], 8)
+        ell(0, cy - 66, 20, 18, pelo[0], pelo[1], 6)
+        if kind == "vecina":
+            for sx in (-40, 40):
+                ell(sx, cy + 6, 12, 34, pelo[0], pelo[1], 5)
+            ell(18, cy - 70, 7, 7, (255, 150, 150), (190, 60, 80), 2)
+        cinta = {"dong": ((255, 214, 96), (186, 130, 30)), "aldeano": ((200, 150, 100), (120, 80, 50)), "vecina": ((240, 206, 150), (160, 116, 66))}[kind]
+        ell(0, cy - 48, 30, 6, cinta[0], cinta[1], 3)
+        ell(0, cy + 4, 38, 40, SKIN_L, SKIN_D, 10)
+        d = ImageDraw.Draw(im)
     else:
         # sombrero del duque: tabla plana con borlas
         sm = _msk(R)
@@ -1023,6 +1038,8 @@ def spr_cabeza(kind, expr, ab=False, bl=False):
         d.ellipse((C(px - 5, py - 5)[0], C(px - 5, py - 5)[1], C(px - 1, py - 1)[0], C(px - 1, py - 1)[1]), fill=(255, 255, 255, 255))
     # cejas
     bc = (236, 236, 244, 255) if kind == "doc" else (30, 22, 24, 255)
+    if kind in ("dong", "aldeano", "vecina"):
+        bc = (40, 30, 32, 255)
     bw = int((5 if kind == "duque" else 4) * K * SS)
     for sgn in (-1, 1):
         if expr in ("enojo", "grita"):
@@ -1061,6 +1078,15 @@ def spr_cabeza(kind, expr, ab=False, bl=False):
         d = ImageDraw.Draw(im)
         d.arc((C(-22, 10)[0], C(-22, 10)[1], C(0, 26)[0], C(0, 26)[1]), 200, 340, fill=(226, 226, 236, 255), width=int(5 * K * SS))
         d.arc((C(0, 10)[0], C(0, 10)[1], C(22, 26)[0], C(22, 26)[1]), 200, 340, fill=(226, 226, 236, 255), width=int(5 * K * SS))
+    elif kind == "dong":
+        bm2 = _msk(R)
+        ImageDraw.Draw(bm2).polygon([C(-13, 36), C(13, 36), C(6, 56), C(0, 64), C(-6, 56)], fill=255)
+        im.alpha_composite(shaded(bm2, light=(84, 70, 76), dark=(24, 18, 24), r=4))
+        d = ImageDraw.Draw(im)
+        d.arc((C(-20, 11)[0], C(-20, 11)[1], C(0, 25)[0], C(0, 25)[1]), 200, 340, fill=(46, 34, 38, 255), width=int(4 * K * SS))
+        d.arc((C(0, 11)[0], C(0, 11)[1], C(20, 25)[0], C(20, 25)[1]), 200, 340, fill=(46, 34, 38, 255), width=int(4 * K * SS))
+    elif kind in ("aldeano", "vecina"):
+        pass
     else:
         d.arc((C(-26, 8)[0], C(-26, 8)[1], C(0, 24)[0], C(0, 24)[1]), 200, 345, fill=(30, 22, 24, 255), width=int(6 * K * SS))
         d.arc((C(0, 8)[0], C(0, 8)[1], C(26, 24)[0], C(26, 24)[1]), 195, 340, fill=(30, 22, 24, 255), width=int(6 * K * SS))
@@ -1278,8 +1304,8 @@ def pop_label(im, texto, cx, cy, u, fill=YEL, fg=TEAL_D, size=28):
     if u <= 0:
         return
     s = max(0.05, rebote(u))
-    tmp = Image.new("RGBA", (460 * SS, 110 * SS), (0, 0, 0, 0))
-    label(ImageDraw.Draw(tmp), texto, 230, 55, fill=fill, fg=fg, size=size)
+    tmp = Image.new("RGBA", (720 * SS, 110 * SS), (0, 0, 0, 0))
+    label(ImageDraw.Draw(tmp), texto, 360, 55, fill=fill, fg=fg, size=size)
     tmp = tmp.resize((max(1, int(tmp.width * s)), max(1, int(tmp.height * s))), Image.LANCZOS)
     over(im, tmp, cx * SS - tmp.width / 2, cy * SS - tmp.height / 2)
 
@@ -1340,6 +1366,8 @@ def astros(im, lt):
 
 def ilu_cuento(t, lt, sc):
     """Escena actuada del cuento. "accion": gancho | llega | aviso | rechazo | visita | remedios | huida | medula | final | senal."""
+    if sc.get("historia") == "dong":
+        return ilu_dong(t, lt, sc)
     acc = sc.get("accion", "llega")
     dur = max(1.0, sc["end"] - sc["start"])
     u = lt / dur
@@ -1507,6 +1535,274 @@ def ilu_cuento(t, lt, sc):
         burbuja(im, burb[0], burb[1], burb[2], burb[3])
     if sc.get("etiqueta"):
         label(ImageDraw.Draw(im), sc["etiqueta"], 190, 40)
+    return im
+
+
+# ---------------------------------------------------------------- CUENTO: Dong Feng y el bosque de albaricoqueros
+def _elip(im, cx, cy, rx, ry, light, dark, r=10):
+    """Elipse con volumen (mismo sombreado que los personajes), dibujada solo en su recuadro."""
+    pad = 4
+    w, h = int((2 * rx + 2 * pad) * SS), int((2 * ry + 2 * pad) * SS)
+    m = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(m).ellipse((pad * SS, pad * SS, w - pad * SS, h - pad * SS), fill=255)
+    key = ("elip", w, h, light, dark, r)
+    if key not in _BASES:
+        a = np.asarray(m, np.float32) / 255
+        b = np.asarray(m.filter(ImageFilter.GaussianBlur(r * SS)), np.float32) / 255
+        k = np.clip((b - 0.18) / 0.62, 0, 1)
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        lit = 0.90 + 0.20 * ((1 - yy / h) * 0.55 + (1 - xx / w) * 0.45)
+        col = np.array(dark, np.float32) + (np.array(light, np.float32) - np.array(dark, np.float32)) * k[..., None]
+        _BASES[key] = Image.fromarray(np.dstack([np.clip(col * lit[..., None], 0, 255), a * 255]).astype(np.uint8), "RGBA")
+    over(im, _BASES[key], cx * SS - w / 2, cy * SS - h / 2)
+
+
+def _fruto(im, x, y, r=9):
+    _elip(im, x, y, r, r, (255, 190, 80), (214, 96, 30), 3)
+
+
+def arbol(im, x, y, s=1.0, frutos=True, sway=0.0):
+    """Albaricoquero. (x, y) es la base del tronco; s es el tamaño."""
+    if s <= 0.03:
+        return
+    d = ImageDraw.Draw(im)
+    tc = (122, 82, 52, 255)
+    thick(d, [(x, y), (x + 3 * s, y - 70 * s), (x + sway, y - 130 * s)], max(2, 22 * s), tc)
+    thick(d, [(x + 2 * s, y - 70 * s), (x - 40 * s + sway, y - 130 * s)], max(1.5, 11 * s), tc)
+    thick(d, [(x + 3 * s, y - 80 * s), (x + 44 * s + sway, y - 138 * s)], max(1.5, 11 * s), tc)
+    for dx, dy, r in ((-50, -140, 46), (50, -148, 46), (0, -185, 58), (-12, -135, 44), (24, -138, 40)):
+        _elip(im, x + dx * s + sway, y + dy * s, r * s, r * 0.9 * s, (128, 196, 112), (34, 100, 70), 10)
+    if frutos and s > 0.35:
+        for dx, dy in ((-58, -134), (-22, -190), (30, -170), (58, -140), (6, -128), (-30, -150), (18, -208)):
+            _fruto(im, x + dx * s + sway, y + dy * s, 9 * s)
+
+
+def _campo(choza=False):
+    key = ("campo", choza)
+    if key in _BASES:
+        return _BASES[key]
+    im = new_canvas()
+    _elip(im, 640, 140, 40, 40, (255, 244, 210), (222, 196, 130), 10)
+    for pts, light, dark in (([(20, 600), (150, 330), (230, 420), (330, 270), (520, 600)], (66, 112, 134), (20, 48, 68)),
+                             ([(260, 610), (500, 340), (580, 440), (660, 370), (780, 610)], (52, 94, 112), (16, 40, 56))):
+        m = mask_new()
+        ImageDraw.Draw(m).polygon([sp(q) for q in smooth(pts, 2)], fill=255)
+        mt = shaded(m, light=light, dark=dark, r=30)
+        a = np.asarray(mt.getchannel("A"), np.float32)
+        fade = np.clip((600 * SS - np.mgrid[0:CH * SS, 0:CW * SS][0]) / (110 * SS), 0, 1)
+        mt.putalpha(Image.fromarray((a * fade).astype(np.uint8)))
+        im.alpha_composite(mt)
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).ellipse((sp((0, 620)), sp((800, 745))), fill=(30, 76, 54, 235))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8 * SS)))
+    if choza:
+        m = mask_new()
+        ImageDraw.Draw(m).rounded_rectangle((sp((575, 440)), sp((750, 665))), 10 * SS, fill=255)
+        im.alpha_composite(shaded(m, light=(214, 178, 128), dark=(112, 80, 54), r=16))
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle((sp((625, 540)), sp((695, 665))), 30 * SS, fill=(58, 38, 28, 255))
+        m = mask_new()
+        ImageDraw.Draw(m).polygon([sp(q) for q in [(540, 462), (662, 340), (785, 462)]], fill=255)
+        im.alpha_composite(shaded(m, light=(196, 150, 74), dark=(104, 70, 34), r=12))
+        d = ImageDraw.Draw(im)
+        for x in range(565, 770, 26):
+            d.line([sp((662, 346)), sp((x, 458))], fill=(120, 84, 40, 150), width=3 * SS)
+    _BASES[key] = im
+    return im
+
+
+def monedas(im, cx, cy, lt, tachado=0.0):
+    d = ImageDraw.Draw(im)
+    for dx, dy in ((-38, 18), (34, 22), (0, -4)):
+        y = cy + dy + 5 * math.sin(lt * 3 + dx)
+        _elip(im, cx + dx, y, 34, 34, (255, 226, 120), (190, 130, 30), 6)
+        d.rectangle((sp((cx + dx - 9, y - 9)), sp((cx + dx + 9, y + 9))), fill=(120, 80, 20, 255))
+    if tachado > 0:
+        k = rebote(tachado)
+        lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        dl = ImageDraw.Draw(lay)
+        for sg in (-1, 1):
+            thick(dl, [(cx - 70 * k, cy - 62 * k * sg), (cx + 70 * k, cy + 62 * k * sg)], 18, (236, 66, 60, 255))
+        im.alpha_composite(halo(lay, r=8, k=0.6))
+
+
+def saco(im, x, y, s=1.0):
+    """Saco de grano; (x, y) es el centro."""
+    _elip(im, x, y + 8 * s, 40 * s, 44 * s, (232, 204, 148), (140, 106, 62), 10)
+    _elip(im, x, y - 36 * s, 18 * s, 16 * s, (232, 204, 148), (140, 106, 62), 4)
+    d = ImageDraw.Draw(im)
+    thick(d, [(x - 18 * s, y - 28 * s), (x + 18 * s, y - 28 * s)], 6 * s, (150, 60, 44, 255))
+    for dx, dy in ((-10, 6), (6, 16), (12, -2), (-4, 28)):
+        d.ellipse((sp((x + (dx - 3) * s, y + (dy - 5) * s)), sp((x + (dx + 3) * s, y + (dy + 5) * s))), fill=(150, 106, 50, 255))
+
+
+def cesta(im, x, y, n=7):
+    for i in range(n):
+        _fruto(im, x - 42 + (i % 4) * 28 + (14 if i >= 4 else 0), y - 26 - (22 if i >= 4 else 0), 16)
+    m = mask_new()
+    ImageDraw.Draw(m).polygon([sp(q) for q in [(x - 64, y - 24), (x + 64, y - 24), (x + 44, y + 36), (x - 44, y + 36)]], fill=255)
+    im.alpha_composite(shaded(m, light=(204, 150, 90), dark=(110, 72, 40), r=8))
+    d = ImageDraw.Draw(im)
+    for dy in (-8, 12):
+        d.line([sp((x - 54, y + dy)), sp((x + 54, y + dy))], fill=(110, 72, 40, 255), width=4 * SS)
+
+
+def tigre(im, x, y, lt, correr=1.0):
+    """Tigre propio mirando a la izquierda; (x, y) es el centro del cuerpo."""
+    o, od = (255, 170, 60), (180, 90, 24)
+    s = math.sin(lt * 11) * correr
+    y = y - abs(s) * 14
+    d = ImageDraw.Draw(im)
+    cola = [(x + 85, y - 5), (x + 135, y - 15), (x + 148, y - 55 + 10 * s), (x + 128, y - 80 + 10 * s)]
+    thick(d, smooth(cola, 3), 22, (232, 142, 44, 255))
+    for dx, f in ((-55, 1), (-20, -1), (40, -1), (72, 1)):
+        thick(d, [(x + dx, y + 25), (x + dx + 24 * s * f, y + 78)], 28, (220, 128, 36, 255))
+        _elip(im, x + dx + 24 * s * f - 4, y + 82, 19, 12, (255, 226, 190), (200, 140, 90), 3)
+    _elip(im, x + 15, y, 100, 56, o, od, 16)
+    d = ImageDraw.Draw(im)
+    for dx in (-5, 28, 61, 90):
+        thick(d, [(x + dx, y - 50 + abs(dx - 20) * 0.22), (x + dx - 8, y - 20)], 11, (66, 34, 20, 255))
+    hx, hy = x - 85, y - 32
+    for ex in (-40, 40):
+        _elip(im, hx + ex, hy - 42, 18, 18, o, od, 5)
+        _elip(im, hx + ex, hy - 42, 9, 9, (120, 60, 40), (66, 34, 20), 3)
+    _elip(im, hx, hy, 60, 54, o, od, 14)
+    _elip(im, hx, hy + 22, 34, 25, (255, 240, 216), (214, 176, 130), 6)
+    d = ImageDraw.Draw(im)
+    for dx in (-12, 0, 12):
+        thick(d, [(hx + dx, hy - 50), (hx + dx * 0.6, hy - 30)], 7, (66, 34, 20, 255))
+    for ex in (-23, 23):
+        d.ellipse((sp((hx + ex - 11, hy - 19)), sp((hx + ex + 11, hy + 1))), fill=(255, 232, 90, 255))
+        d.ellipse((sp((hx + ex - 7, hy - 15)), sp((hx + ex + 3, hy - 3))), fill=(20, 12, 8, 255))
+        thick(d, [(hx + ex * 1.6, hy - 28), (hx + ex * 0.4, hy - 19)], 6, (66, 34, 20, 255))
+    d.polygon([sp((hx - 10, hy + 9)), sp((hx + 10, hy + 9)), sp((hx, hy + 20))], fill=(90, 40, 36, 255))
+    d.arc((sp((hx - 17, hy + 14)), sp((hx, hy + 32))), 10, 170, fill=(90, 40, 36, 255), width=3 * SS)
+    d.arc((sp((hx, hy + 14)), sp((hx + 17, hy + 32))), 10, 170, fill=(90, 40, 36, 255), width=3 * SS)
+    for sg in (-1, 1):
+        for dy in (18, 28):
+            d.line([sp((hx + sg * 24, hy + dy)), sp((hx + sg * 66, hy + dy - 5 + (dy - 18)))], fill=(255, 248, 232, 220), width=2 * SS)
+
+
+def ilu_dong(t, lt, sc):
+    """"historia": "dong". "accion": gancho | llega | pago | cuantos | bosque | canje | tigre | reparto | xinglin | siembra."""
+    acc = sc.get("accion", "llega")
+    dur = max(1.0, sc["end"] - sc["start"])
+    u = lt / dur
+
+    def ph(a, b):
+        return max(0.0, min(1.0, (u - a) / (b - a)))
+
+    HIP = PISO - 122 * K
+    s9 = math.sin(lt * 9.0)
+    sway = 3 * math.sin(lt * 1.5)
+    im = new_canvas()
+    im.alpha_composite(_campo(acc in ("llega", "pago")))
+    chispas(im, lt)
+
+    def pj(kind, x, **kw):
+        im.alpha_composite(personaje(kind, x, HIP, lt, **kw))
+
+    if acc == "gancho":
+        arbol(im, 650, 690, 0.9 * rebote(ph(0.4, 0.62)), sway=sway)
+        pj("dong", 250, aF=95 + 14 * math.sin(lt * 7), aB=-14, head=7 * math.sin(lt * 7), habla=lt < 2.5, lean=-3 * math.sin(lt * 4))
+        monedas(im, 480, 300, lt, ph(0.18, 0.3))
+        if u > 0.5:
+            exclama(im, 330, 250, lt, ph(0.5, 0.64))
+    elif acc == "llega":
+        uu = ease(lt / 2.4)
+        mov = lt < 2.4
+        pj("aldeano", 490, expr="enfermo" if u < 0.7 else "neutral", head=-8, lean=4 * math.sin(lt * 1.8), aF=-8, aB=40)
+        if u < 0.7:
+            sudor(im, 455, 380, lt)
+        pj("dong", -60 + 290 * uu, walk=1.0 if mov else 0.0, aF=28 * s9 if mov else 70, aB=-28 * s9 if mov else -8, lean=-3 if mov else -6, habla=u > 0.7)
+        if mov:
+            polvo(im, -60 + 290 * uu, PISO - 4, lt)
+    elif acc == "pago":
+        niega = u < 0.5
+        pj("aldeano", 500, expr="neutral" if niega else "sorpresa", aB=-92 + 5 * math.sin(lt * 4), aF=10, lean=3)
+        pj("dong", 220, aF=100 if niega else 84, aB=-12, head=9 * math.sin(lt * 9) if niega else 0, habla=True, lean=3 if niega else -5)
+        if niega:
+            monedas(im, 400, 300, lt, ph(0.2, 0.32))
+        else:
+            k = rebote(ph(0.5, 0.65))
+            _elip(im, 360, 505, 30 * k, 22 * k, (176, 112, 76), (100, 56, 36), 5)
+            arbol(im, 360, 500, 0.55 * k, frutos=False, sway=sway)
+            pop_label(im, "Un albaricoquero", 360, 270, ph(0.55, 0.72))
+    elif acc == "cuantos":
+        pop_label(im, "Mal grave", 250, 170, ph(0.02, 0.14), fill=(255, 110, 96), fg=(255, 255, 255), size=34)
+        for i, (x, y) in enumerate(((95, 440), (250, 440), (405, 440), (170, 660), (330, 660))):
+            arbol(im, x, y, 0.8 * rebote(ph(0.08 + i * 0.07, 0.22 + i * 0.07)), sway=sway)
+        pop_label(im, "5 árboles", 250, 725, ph(0.4, 0.52), size=32)
+        pop_label(im, "Mal leve", 640, 170, ph(0.55, 0.67), fill=(96, 190, 120), fg=(255, 255, 255), size=34)
+        arbol(im, 640, 660, 1.0 * rebote(ph(0.62, 0.8)), sway=sway)
+        pop_label(im, "1 árbol", 640, 725, ph(0.72, 0.84), size=32)
+    elif acc == "bosque":
+        filas = ((470, 0.55, (75, 165, 260, 350, 450, 545, 635, 725)), (560, 0.75, (90, 190, 300, 460, 600, 710)), (690, 1.0, (110, 240, 580, 690)))
+        i = 0
+        for y, sz, xs in filas:
+            for x in xs:
+                arbol(im, x, y, sz * rebote(ph(0.02 + ((i * 7) % 18) * 0.028, 0.16 + ((i * 7) % 18) * 0.028)), sway=sway)
+                i += 1
+        pj("dong", 410, aF=130 * ph(0.5, 0.7), aB=-130 * ph(0.5, 0.7), expr="neutral", head=3 * math.sin(lt * 2))
+        astros(im, lt)
+    elif acc == "canje":
+        arbol(im, 130, 640, 1.1, sway=sway)
+        arbol(im, 685, 640, 1.1, sway=sway)
+        va = ease(lt / 1.8)
+        x = 760 - 280 * va
+        pj("aldeano", x, walk=1.0 if lt < 1.8 else 0.0, aF=14, aB=-50 - 20 * ph(0.55, 0.7), habla=False)
+        saco(im, 240, 660, 1.1 * rebote(ph(0.35, 0.5)))
+        cesta(im, x - 105 + 0, 540) if u > 0.58 else None
+        if u <= 0.5:
+            saco(im, x - 70, 545, 0.9)
+        pop_label(im, "Dejas grano", 240, 250, ph(0.35, 0.47))
+        pop_label(im, "Llevas fruta", 540, 250, ph(0.6, 0.72), fill=(255, 150, 60), fg=(255, 255, 255))
+    elif acc == "tigre":
+        arbol(im, 120, 600, 0.8, sway=sway)
+        arbol(im, 700, 600, 0.8, sway=sway)
+        va = ph(0.22, 1.0)
+        x = 400 - 200 * va
+        pj("aldeano", x, walk=1.0 if u > 0.22 else 0.0, expr="sorpresa" if u > 0.18 else "neutral", aF=30 * s9 if u > 0.22 else 60, aB=-70, lean=8 if u > 0.22 else 0)
+        cesta(im, x - 78, 545, 8)
+        for j in range(5):
+            f = (lt * 1.3 + j / 5) % 1.0
+            if u > 0.3:
+                _fruto(im, x - 20 + 120 * f + j * 8, 540 + 150 * min(1.0, f * 1.6), 13)
+        if u > 0.2:
+            tigre(im, 960 - 340 * ease(ph(0.2, 0.55)) - 90 * ph(0.55, 1.0), 600, lt)
+            sudor(im, x - 40, 370, lt)
+        pop_label(im, "¡De más!", x, 270, ph(0.1, 0.22), fill=(255, 110, 96), fg=(255, 255, 255))
+    elif acc == "reparto":
+        arbol(im, 710, 600, 0.8, sway=sway)
+        feliz = u > 0.4
+        pj("vecina", 480, expr="neutral" if feliz else "triste", aB=-80 * ph(0.2, 0.4), aF=10, head=0 if feliz else -8)
+        pj("aldeano", 650, expr="neutral" if u > 0.6 else "triste", aB=-60 * ph(0.5, 0.65), aF=8)
+        pj("dong", 180, aF=88 + 5 * math.sin(lt * 3), aB=-14, lean=-5, habla=True)
+        px = ease(ph(0.15, 0.45))
+        saco(im, 270 + 130 * px, 535 - 40 * math.sin(math.pi * px), 1.0)
+        saco(im, 70, 665, 0.9)
+        pop_label(im, "Grano para quien lo necesita", 400, 250, ph(0.35, 0.5), size=30)
+    elif acc == "xinglin":
+        for i, x in enumerate((110, 210, 590, 690)):
+            arbol(im, x, 690, 0.95, sway=sway)
+        for i, x in enumerate((300, 400, 500)):
+            arbol(im, x, 650, 0.55, sway=sway)
+        k = max(0.01, rebote(ph(0.08, 0.28)))
+        lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        dl = ImageDraw.Draw(lay)
+        dl.rounded_rectangle((sp((400 - 170 * k, 270 - 115 * k)), sp((400 + 170 * k, 270 + 115 * k))), 36 * SS, fill=(18, 16, 10, 240), outline=(214, 170, 60, 255), width=5 * SS)
+        dl.text(sp((400, 268)), "杏林", font=ImageFont.truetype(CJK, int(140 * SS * min(1.1, k))), fill=(255, 214, 90, 255), anchor="mm")
+        im.alpha_composite(halo(lay, r=14, k=0.5))
+        pop_label(im, "Xìnglín: bosque de albaricoqueros", 400, 455, ph(0.3, 0.45), size=28)
+    else:                                             # siembra
+        arbol(im, 105, 620, 0.9, sway=sway)
+        arbol(im, 695, 620, 0.9, sway=sway)
+        pj("dong", 230, aF=62 + 8 * math.sin(lt * 3), aB=-10, lean=-6)
+        pj("vecina", 570, aB=-62 - 8 * math.sin(lt * 3), aF=10, lean=6)
+        _elip(im, 400, 668, 62, 24, (150, 100, 66), (82, 50, 32), 8)
+        arbol(im, 400, 660, 0.25 + 0.75 * ease(ph(0.05, 0.75)), frutos=u > 0.55, sway=sway)
+    if sc.get("etiqueta"):
+        label(ImageDraw.Draw(im), sc["etiqueta"], 210, 40)
     return im
 
 

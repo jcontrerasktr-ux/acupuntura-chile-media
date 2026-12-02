@@ -1,0 +1,21 @@
+{
+ "tag": "CUENTO DE MEDICINA CHINA",
+ "hook": "Este médico *no cobraba* con dinero.",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "voz_velocidad": 0.95,
+ "cierre_texto": "Guarda y comparte este cuento",
+ "escenas": [
+  {"voz": "Este médico no cobraba con dinero. Pedía algo muy distinto.", "ilu": "cuento", "historia": "dong", "accion": "gancho", "fondo": "calido"},
+  {"voz": "Cuenta la tradición que Dong Feng vivía en la montaña y atendía a los enfermos.", "ilu": "cuento", "historia": "dong", "accion": "llega", "etiqueta": "Cuento clásico"},
+  {"voz": "No les pedía monedas. Les pedía plantar albaricoqueros.", "ilu": "cuento", "historia": "dong", "accion": "pago", "fondo": "verde", "etiqueta": "El pago"},
+  {"voz": "Cinco árboles si el mal había sido grave. Uno solo, si había sido leve.", "ilu": "cuento", "historia": "dong", "accion": "cuantos", "etiqueta": "Según el cuento"},
+  {"voz": "Pasaron los años y, según el relato, creció un bosque de más de cien mil árboles.", "ilu": "cuento", "historia": "dong", "accion": "bosque", "fondo": "verde", "etiqueta": "El bosque"},
+  {"voz": "Cuando había fruta, cualquiera podía dejar grano y llevarse albaricoques.", "ilu": "cuento", "historia": "dong", "accion": "canje", "fondo": "calido", "etiqueta": "El canje"},
+  {"voz": "Pero si alguien se llevaba de más, dice la leyenda que un tigre lo perseguía.", "ilu": "cuento", "historia": "dong", "accion": "tigre", "fondo": "calido", "etiqueta": "La leyenda"},
+  {"voz": "Y con ese grano, Dong Feng ayudaba a quienes lo necesitaban.", "ilu": "cuento", "historia": "dong", "accion": "reparto", "etiqueta": "Compartir"},
+  {"voz": "Por eso, en China, el bosque de albaricoqueros todavía recuerda a la buena medicina.", "ilu": "cuento", "historia": "dong", "accion": "xinglin", "fondo": "verde", "etiqueta": "Hasta hoy"},
+  {"voz": "La enseñanza del cuento: el cuidado se cultiva de a poco, con constancia.", "ilu": "cuento", "historia": "dong", "accion": "siembra", "fondo": "verde", "etiqueta": "La enseñanza", "callout": "Cuidarse es sembrar", "callout_tipo": "ok"},
+  {"voz": "Es una leyenda antigua, no un consejo médico.", "ilu": "cierre"}
+ ]
+}
