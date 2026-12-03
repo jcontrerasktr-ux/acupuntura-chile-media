@@ -1,0 +1,58 @@
+{
+ "tag": "TIP DEL JUEVES",
+ "hook": "3 hábitos para cuidar tu *cabeza*",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "cierre_texto": "Guarda y comparte esta historia",
+ "escenas": [
+  {
+   "voz": "¿Seguido te duele la cabeza? Prueba estos tres hábitos simples.",
+   "ilu": "tarjeta",
+   "icono": "head",
+   "chip": "Tip del jueves",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Uno: acuéstate y levántate a horas parecidas, también el fin de semana.",
+   "ilu": "tarjeta",
+   "icono": "moon",
+   "chip": "1 · Horario de sueño",
+   "guia": "quieta"
+  },
+  {
+   "voz": "Dos: ten agua a mano y no te saltes las comidas.",
+   "ilu": "taza",
+   "callout": "2 · Agua y comidas",
+   "callout_tipo": "ok",
+   "fondo": "verde"
+  },
+  {
+   "voz": "Tres: haz pausas de pantalla, mira lejos y suelta los hombros.",
+   "ilu": "tarjeta",
+   "icono": "body",
+   "chip": "3 · Pausas de pantalla",
+   "fondo": "calido",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Anotar cuándo aparece el dolor puede ayudarte a conocer tus patrones.",
+   "ilu": "tarjeta",
+   "icono": "leaf",
+   "chip": "Anótalo",
+   "fondo": "verde",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Si el dolor es intenso, nuevo o distinto, consulta a un profesional de salud.",
+   "ilu": "tarjeta",
+   "icono": "head",
+   "chip": "Consulta a tiempo",
+   "guia": "quieta"
+  },
+  {
+   "voz": "Cada persona responde distinto. Agenda tu hora en AcupunturaChile.",
+   "ilu": "cierre"
+  }
+ ],
+ "voz_velocidad": 0.95
+}
