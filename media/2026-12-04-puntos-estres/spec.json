@@ -1,0 +1,15 @@
+{
+  "tag": "PUNTOS DE ACUPUNTURA · ESTRÉS",
+  "hook": "¿Fin de año a *mil*? Haz esta pausa",
+  "web": "acupuntura-chile.cl",
+  "voz_id": 28,
+  "voz_velocidad": 0.95,
+  "cierre_texto": "Guárdalo y envíaselo a alguien que ande a mil",
+  "escenas": [
+    {"voz": "¿Fin de año a mil? Haz esta pausa conmigo, ahora.", "ilu": "tarjeta", "icono": "wave", "chip": "PAUSA GUIADA", "guia": "saluda"},
+    {"voz": "Uno: Yintang, entre las cejas. Masajea suave, en círculos, y respira lento.", "ilu": "punto", "zona": "cara", "puntos": ["Yintang"], "etiqueta": "Medicina china", "fondo": "verde", "cuenta": 6},
+    {"voz": "Dos: Shenmen, arriba en la oreja. Presiona suave, sin que duela.", "ilu": "punto", "zona": "oreja", "puntos": ["Shenmen"], "etiqueta": "Medicina china", "cuenta": 6},
+    {"voz": "En medicina china se usan como apoyo. Si tu estrés es intenso o nuevo, consulta.", "ilu": "tarjeta", "icono": "leaf", "chip": "Importante", "fondo": "verde", "guia": "quieta"},
+    {"voz": "Guárdalo y envíaselo a alguien que ande a mil.", "ilu": "cierre"}
+  ]
+}

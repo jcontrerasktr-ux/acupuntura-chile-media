@@ -15,7 +15,7 @@ Spec:
     {"voz": "...", "ilu": "cierre"}
   ]
 }
-Ilustraciones de objetos con luz: taza (infusión con planta), moxa, ventosas, agujas; cualquier escena admite "callout": "TEXTO" con "callout_tipo": ok|no|info (etiqueta con insignia) o "dato": "Texto con *número* amarillo". Ilustraciones: tarjeta (ícono de la marca "icono": leaf|moon|body|head|wave|curve y "chip": MITO|VERDAD|texto), pergamino (texto antiguo que se escribe) y yinyang (con los cinco elementos) para datos históricos; punto (con "zona": cara|mano|pierna|oreja y opcional "puntos": ["Yintang"]), columna (vértebras 0-23: cervical 0-6, dorsal 7-18, lumbar 19-23), movimiento, meridianos, cierre (logo + web).
+Ilustraciones de objetos con luz: taza (infusión con planta), moxa, ventosas, agujas; cualquier escena ilustrada admite "cuenta": segundos (cuenta regresiva tras la voz, para pausas guiadas) y "callout": "TEXTO" con "callout_tipo": ok|no|info (etiqueta con insignia) o "dato": "Texto con *número* amarillo". Ilustraciones: tarjeta (ícono de la marca "icono": leaf|moon|body|head|wave|curve y "chip": MITO|VERDAD|texto), pergamino (texto antiguo que se escribe) y yinyang (con los cinco elementos) para datos históricos; punto (con "zona": cara|mano|pierna|oreja y opcional "puntos": ["Yintang"]), columna (vértebras 0-23: cervical 0-6, dorsal 7-18, lumbar 19-23), movimiento, meridianos, cierre (logo + web).
 Todos los dibujos son originales y usan la paleta de la marca. Nunca copiar ilustraciones de otras cuentas.
 """
 import json
@@ -869,6 +869,17 @@ def con_aviso(out, sc):
         box.alpha_composite(tl, (35, 6))
         box = box.resize((int(box.width * f), int(box.height * f)), Image.LANCZOS)
         out.alpha_composite(box, (int(CW * SS / 2 - box.width / 2), int(735 * SS - box.height / 2)))
+    return out
+
+
+def con_cuenta(out, u, total):
+    """Cuenta regresiva (anillo que se vacía y número grande) arriba a la derecha de la ilustración."""
+    cx, cy, r = 690 * SS, 120 * SS, 92 * SS
+    d = ImageDraw.Draw(out)
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=TEAL_D + (235,))
+    resta = max(0.0, total - u)
+    d.arc((cx - r, cy - r, cx + r, cy + r), -90, -90 + 360 * resta / total, fill=YEL + (255,), width=14 * SS)
+    d.text((cx, cy), str(max(0, math.ceil(resta))), font=font(88 * SS), fill=(255, 255, 255, 255), anchor="mm")
     return out
 
 
@@ -1894,6 +1905,9 @@ def main():
         a0, a1 = trim_voz(x, sr)
         e["words"], e["starts"] = tiempos_palabras(e["voz"], a0, a1)
         dur = OFF + len(x) / sr + (0.9 if e["ilu"] == "cierre" else 0.8)
+        if e.get("cuenta"):   # pausa guiada: la cuenta regresiva corre después de la voz
+            e["cuenta_desde"] = OFF + len(x) / sr + 0.2
+            dur = e["cuenta_desde"] + float(e["cuenta"]) + 0.3
         e["start"], e["end"] = t, t + max(3.2, dur)
         t = e["end"]
     total = t
@@ -1946,6 +1960,8 @@ def main():
             if sc.get("rotulo"):
                 label(ImageDraw.Draw(ill), sc["rotulo"], 480, 765)
             ill = con_aviso(ill, sc)
+            if sc.get("cuenta") and lt >= sc["cuenta_desde"]:
+                ill = con_cuenta(ill, lt - sc["cuenta_desde"], float(sc["cuenta"]))
             # motion graphics: entrada con rebote, zoom lento de cámara y barrido de luz al cambiar de escena
             s = ((1.0 if sc["ilu"] == "cuento" else 0.80 + 0.20 * rebote(lt / 0.6))) * (1 + 0.045 * lt / max(1.0, sc["end"] - sc["start"]))
             ill = ill.resize((int(CW * k * s), int(CH * k * s)), Image.LANCZOS)
