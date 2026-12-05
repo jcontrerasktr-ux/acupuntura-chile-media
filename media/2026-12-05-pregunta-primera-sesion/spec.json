@@ -1,0 +1,17 @@
+{
+ "tag": "PREGUNTA DEL SÁBADO",
+ "hook": "¿Qué duda tienes de tu *primera* sesión?",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "cierre_texto": "Guarda y comparte esta historia",
+ "escenas": [
+  {"voz": "¿Quieres probar la acupuntura, pero tienes dudas antes de ir?", "ilu": "tarjeta", "icono": "head", "chip": "¿Primera vez?", "guia": "saluda"},
+  {"voz": "Primero conversamos sobre tu historia, tus molestias y lo que buscas.", "ilu": "tarjeta", "icono": "body", "chip": "Primero conversamos", "fondo": "calido", "guia": "quieta"},
+  {"voz": "Las agujas son muy finas, estériles y de un solo uso.", "ilu": "agujas", "callout": "Estériles y de un solo uso", "callout_tipo": "ok"},
+  {"voz": "Ven con ropa cómoda, come algo liviano antes y llega con calma.", "ilu": "taza", "callout": "Come algo liviano", "callout_tipo": "ok", "fondo": "verde"},
+  {"voz": "Avisa si tomas remedios, tienes alguna enfermedad o podrías estar embarazada.", "ilu": "tarjeta", "icono": "wave", "chip": "Cuéntanos todo", "guia": "quieta"},
+  {"voz": "Ahora tú: ¿qué duda tienes? Respóndenos por mensaje directo.", "ilu": "tarjeta", "icono": "curve", "chip": "Responde por mensaje", "fondo": "calido", "guia": "saluda"},
+  {"voz": "En AcupunturaChile te leemos y evaluamos tu caso.", "ilu": "cierre"}
+ ],
+ "voz_velocidad": 0.95
+}
