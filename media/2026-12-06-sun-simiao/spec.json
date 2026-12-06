@@ -1,0 +1,53 @@
+{
+  "tag": "MEDICINA CHINA · HISTORIA",
+  "hook": "¿Cuánto vale una vida? Un médico chino respondió: *más que el oro*",
+  "web": "acupuntura-chile.cl",
+  "voz_id": 28,
+  "cierre_texto": "Guarda y comparte esta historia",
+  "escenas": [
+    {
+      "voz": "¿Cuánto vale una vida? Un médico chino de hace más de mil trescientos años dijo que más que el oro.",
+      "ilu": "pergamino",
+      "etiqueta": "Historia",
+      "guia": "saluda"
+    },
+    {
+      "voz": "Se llamaba Sun Simiao, de la dinastía Tang. Hacia el año seiscientos cincuenta y dos publicó una gran obra.",
+      "ilu": "pergamino",
+      "etiqueta": "Historia",
+      "rotulo": "Sun Simiao · año 652",
+      "guia": "quieta"
+    },
+    {
+      "voz": "Se llama Beiji Qianjin Yaofang y tiene treinta volúmenes.",
+      "ilu": "pergamino",
+      "etiqueta": "Historia",
+      "rotulo": "30 volúmenes",
+      "guia": "quieta"
+    },
+    {
+      "voz": "Su nombre alude a mil piezas de oro: para él, una vida pesa más que el oro.",
+      "ilu": "pergamino",
+      "etiqueta": "Historia",
+      "rotulo": "Mil piezas de oro",
+      "guia": "saluda"
+    },
+    {
+      "voz": "Incluye un código de conducta: el médico debe actuar con respeto y buena fe.",
+      "ilu": "pergamino",
+      "etiqueta": "Historia",
+      "guia": "quieta"
+    },
+    {
+      "voz": "Habla de acupuntura, moxibustión, y de cuidar la calma y comer con moderación.",
+      "ilu": "yinyang",
+      "etiqueta": "Medicina china",
+      "guia": "saluda"
+    },
+    {
+      "voz": "Una mirada vigente: cuidar a las personas con respeto. Conoce más en AcupunturaChile.",
+      "ilu": "cierre"
+    }
+  ],
+  "voz_velocidad": 0.95
+}
