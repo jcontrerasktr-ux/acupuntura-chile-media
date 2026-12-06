@@ -235,6 +235,13 @@
    "subtipo": "pregunta-semana",
    "id_tema": "primera-sesion",
    "resultado": "publicado media_id 18104322995059803 (video 35,1 s, URL GitHub Pages; pregunta sobre dudas antes de la primera sesión)"
+  },
+  {
+   "fecha": "2026-12-06",
+   "tipo": "historia",
+   "subtipo": "dato-historico",
+   "id_tema": "historia-sun-simiao",
+   "resultado": "publicado media_id 18577598167076182 (video 42,7 s, URL GitHub Pages; Sun Simiao y el Beiji Qianjin Yaofang, 652, 30 volúmenes; fuentes Wikipedia y ChinaCulture)"
   }
  ]
 }
