@@ -242,6 +242,13 @@
    "subtipo": "dato-historico",
    "id_tema": "historia-sun-simiao",
    "resultado": "publicado media_id 18577598167076182 (video 42,7 s, URL GitHub Pages; Sun Simiao y el Beiji Qianjin Yaofang, 652, 30 volúmenes; fuentes Wikipedia y ChinaCulture)"
+  },
+  {
+   "fecha": "2026-12-07",
+   "tipo": "historia",
+   "subtipo": "servicios-sedes",
+   "id_tema": "sedes",
+   "resultado": "publicado media_id 18089292500330640 (video 37,1 s, URL GitHub Pages; cómo elegir tu sede y agendar)"
   }
  ]
 }
