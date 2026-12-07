@@ -1,0 +1,17 @@
+{
+  "tag": "SEDES · AGENDA TU HORA",
+  "hook": "¿Cuál es tu *sede* más cercana?",
+  "web": "acupuntura-chile.cl",
+  "voz_id": 28,
+  "cierre_texto": "Guarda y comparte esta historia",
+  "escenas": [
+    {"voz": "Antes de que se acabe el año, ¿ya sabes cuál sede te queda más cerca?", "ilu": "tarjeta", "icono": "leaf", "chip": "TU SEDE", "guia": "saluda"},
+    {"voz": "Si estás en la zona central, nos encuentras en Santiago y en Viña del Mar.", "ilu": "tarjeta", "icono": "wave", "chip": "Santiago · Viña del Mar", "fondo": "calido", "guia": "quieta"},
+    {"voz": "Si vives en el norte chico, te esperamos en La Serena.", "ilu": "tarjeta", "icono": "curve", "chip": "La Serena", "fondo": "verde", "guia": "saluda"},
+    {"voz": "Y en la región del Maule, atendemos en Talca y en Curicó.", "ilu": "tarjeta", "icono": "moon", "chip": "Talca · Curicó", "guia": "quieta"},
+    {"voz": "Primero, elige tu ciudad y revisa qué terapias están disponibles en esa sede.", "ilu": "tarjeta", "icono": "head", "chip": "1 · Elige tu ciudad", "fondo": "verde", "guia": "quieta"},
+    {"voz": "Después, cuéntanos qué te molesta, para evaluar tu caso con calma.", "ilu": "tarjeta", "icono": "body", "chip": "2 · Cuéntanos tu caso", "fondo": "calido", "guia": "saluda"},
+    {"voz": "Agenda tu hora en acupuntura-chile.cl, o escríbenos por mensaje directo.", "ilu": "cierre"}
+  ],
+  "voz_velocidad": 0.95
+}
