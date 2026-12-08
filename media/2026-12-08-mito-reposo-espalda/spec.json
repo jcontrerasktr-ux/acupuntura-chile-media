@@ -1,0 +1,17 @@
+{
+ "tag": "MITO O VERDAD",
+ "hook": "¿Dolor de espalda? ¿Hay que *quedarse en cama*?",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "cierre_texto": "Guarda y comparte esta historia",
+ "escenas": [
+  {"voz": "Mito o verdad: si te duele la espalda, hay que quedarse en cama.", "ilu": "tarjeta", "icono": "body", "chip": "MITO O VERDAD", "guia": "saluda"},
+  {"voz": "Mito: mientras menos te muevas, mejor se va a sentir tu espalda.", "ilu": "tarjeta", "icono": "moon", "chip": "MITO", "callout": "Reposo en cama", "callout_tipo": "no", "fondo": "calido", "guia": "quieta"},
+  {"voz": "Verdad: en general, se recomienda seguir activo, con movimientos suaves y a tu ritmo.", "ilu": "tarjeta", "icono": "body", "chip": "VERDAD", "callout": "Moverte suave", "callout_tipo": "ok", "fondo": "verde", "guia": "saluda"},
+  {"voz": "Caminar un poco y cambiar de postura durante el día puede ayudar.", "ilu": "movimiento", "chip": "VERDAD", "callout": "Camina y cambia de postura", "callout_tipo": "ok", "guia": "quieta"},
+  {"voz": "La kinesiología puede acompañarte para volver a moverte con más confianza.", "ilu": "columna", "chip": "VERDAD", "callout": "Apoyo de kinesiología", "callout_tipo": "ok", "fondo": "verde", "guia": "quieta"},
+  {"voz": "Si el dolor es intenso o nuevo, viene de un golpe o baja a la pierna, consulta.", "ilu": "tarjeta", "icono": "wave", "chip": "Importante", "callout": "Consulta a un profesional", "callout_tipo": "ok", "fondo": "calido", "guia": "quieta"},
+  {"voz": "Cada persona es distinta. Escríbenos y evaluamos tu caso en AcupunturaChile.", "ilu": "cierre"}
+ ],
+ "voz_velocidad": 0.95
+}
