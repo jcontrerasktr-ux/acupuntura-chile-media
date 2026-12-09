@@ -912,6 +912,8 @@ PJ = {
     "doc": dict(rl=(160, 206, 170), rd=(56, 108, 84), faja=((214, 170, 112), (132, 88, 52)), trim=(255, 226, 150)),
     "duque": dict(rl=(214, 70, 76), rd=(112, 24, 38), faja=((255, 214, 96), (186, 130, 30)), trim=(255, 214, 96)),
     "dong": dict(rl=(124, 176, 214), rd=(40, 82, 122), faja=((214, 170, 112), (132, 88, 52)), trim=(255, 226, 150)),
+    "huatuo": dict(rl=(150, 130, 200), rd=(64, 48, 110), faja=((214, 170, 112), (132, 88, 52)), trim=(255, 226, 150)),
+    "wupu": dict(rl=(120, 190, 170), rd=(36, 100, 92), faja=((240, 206, 150), (160, 116, 66)), trim=(250, 224, 190)),
     "aldeano": dict(rl=(206, 156, 100), rd=(112, 74, 46), faja=((120, 150, 110), (62, 88, 60)), trim=(226, 200, 160)),
     "vecina": dict(rl=(190, 130, 180), rd=(98, 56, 104), faja=((240, 206, 150), (160, 116, 66)), trim=(250, 224, 190)),
 }
@@ -943,7 +945,7 @@ def spr_torso(kind):
         fm2 = _msk(R)
         ImageDraw.Draw(fm2).polygon([_cc(R, *q) for q in [(-85, 80), (85, 80), (86, 98), (-86, 98)]], fill=255)
         im.alpha_composite(shaded(fm2, light=(255, 226, 130), dark=(190, 134, 36), r=4))
-    elif kind in ("doc", "dong"):
+    elif kind in ("doc", "dong", "huatuo"):
         # morral de hierbas
         d.line([_cc(R, -38, -140), _cc(R, 52, 36)], fill=(120, 80, 48, 255), width=int(9 * K * SS))
         for ang, ln in ((100, 40), (70, 46), (125, 34)):
@@ -1005,15 +1007,15 @@ def spr_cabeza(kind, expr, ab=False, bl=False):
         # cara encima del pelo (frente)
         ell(0, cy + 4, 38, 40, SKIN_L, SKIN_D, 10)
         d = ImageDraw.Draw(im)
-    elif kind in ("dong", "aldeano", "vecina"):
-        pelo = ((84, 70, 76), (24, 18, 24))
+    elif kind in ("dong", "aldeano", "vecina", "huatuo", "wupu"):
+        pelo = ((150, 146, 156), (70, 66, 76)) if kind == "huatuo" else ((84, 70, 76), (24, 18, 24))
         ell(0, cy - 30, 48, 36, pelo[0], pelo[1], 8)
         ell(0, cy - 66, 20, 18, pelo[0], pelo[1], 6)
         if kind == "vecina":
             for sx in (-40, 40):
                 ell(sx, cy + 6, 12, 34, pelo[0], pelo[1], 5)
             ell(18, cy - 70, 7, 7, (255, 150, 150), (190, 60, 80), 2)
-        cinta = {"dong": ((255, 214, 96), (186, 130, 30)), "aldeano": ((200, 150, 100), (120, 80, 50)), "vecina": ((240, 206, 150), (160, 116, 66))}[kind]
+        cinta = {"dong": ((255, 214, 96), (186, 130, 30)), "aldeano": ((200, 150, 100), (120, 80, 50)), "vecina": ((240, 206, 150), (160, 116, 66)), "huatuo": ((150, 110, 210), (70, 44, 120)), "wupu": ((96, 190, 120), (46, 120, 78))}[kind]
         ell(0, cy - 48, 30, 6, cinta[0], cinta[1], 3)
         ell(0, cy + 4, 38, 40, SKIN_L, SKIN_D, 10)
         d = ImageDraw.Draw(im)
@@ -1049,7 +1051,7 @@ def spr_cabeza(kind, expr, ab=False, bl=False):
         d.ellipse((C(px - 5, py - 5)[0], C(px - 5, py - 5)[1], C(px - 1, py - 1)[0], C(px - 1, py - 1)[1]), fill=(255, 255, 255, 255))
     # cejas
     bc = (236, 236, 244, 255) if kind == "doc" else (30, 22, 24, 255)
-    if kind in ("dong", "aldeano", "vecina"):
+    if kind in ("dong", "aldeano", "vecina", "huatuo", "wupu"):
         bc = (40, 30, 32, 255)
     bw = int((5 if kind == "duque" else 4) * K * SS)
     for sgn in (-1, 1):
@@ -1089,14 +1091,18 @@ def spr_cabeza(kind, expr, ab=False, bl=False):
         d = ImageDraw.Draw(im)
         d.arc((C(-22, 10)[0], C(-22, 10)[1], C(0, 26)[0], C(0, 26)[1]), 200, 340, fill=(226, 226, 236, 255), width=int(5 * K * SS))
         d.arc((C(0, 10)[0], C(0, 10)[1], C(22, 26)[0], C(22, 26)[1]), 200, 340, fill=(226, 226, 236, 255), width=int(5 * K * SS))
-    elif kind == "dong":
+    elif kind in ("dong", "huatuo"):
         bm2 = _msk(R)
-        ImageDraw.Draw(bm2).polygon([C(-13, 36), C(13, 36), C(6, 56), C(0, 64), C(-6, 56)], fill=255)
-        im.alpha_composite(shaded(bm2, light=(84, 70, 76), dark=(24, 18, 24), r=4))
+        if kind == "huatuo":
+            ImageDraw.Draw(bm2).polygon([C(-15, 32), C(15, 32), C(8, 66), C(0, 80), C(-8, 66)], fill=255)
+            im.alpha_composite(shaded(bm2, light=(170, 166, 176), dark=(80, 76, 88), r=4))
+        else:
+            ImageDraw.Draw(bm2).polygon([C(-13, 36), C(13, 36), C(6, 56), C(0, 64), C(-6, 56)], fill=255)
+            im.alpha_composite(shaded(bm2, light=(84, 70, 76), dark=(24, 18, 24), r=4))
         d = ImageDraw.Draw(im)
         d.arc((C(-20, 11)[0], C(-20, 11)[1], C(0, 25)[0], C(0, 25)[1]), 200, 340, fill=(46, 34, 38, 255), width=int(4 * K * SS))
         d.arc((C(0, 11)[0], C(0, 11)[1], C(20, 25)[0], C(20, 25)[1]), 200, 340, fill=(46, 34, 38, 255), width=int(4 * K * SS))
-    elif kind in ("aldeano", "vecina"):
+    elif kind in ("aldeano", "vecina", "wupu"):
         pass
     else:
         d.arc((C(-26, 8)[0], C(-26, 8)[1], C(0, 24)[0], C(0, 24)[1]), 200, 345, fill=(30, 22, 24, 255), width=int(6 * K * SS))
@@ -1379,6 +1385,8 @@ def ilu_cuento(t, lt, sc):
     """Escena actuada del cuento. "accion": gancho | llega | aviso | rechazo | visita | remedios | huida | medula | final | senal."""
     if sc.get("historia") == "dong":
         return ilu_dong(t, lt, sc)
+    if sc.get("historia") == "huatuo":
+        return ilu_huatuo(t, lt, sc)
     acc = sc.get("accion", "llega")
     dur = max(1.0, sc["end"] - sc["start"])
     u = lt / dur
@@ -1812,6 +1820,145 @@ def ilu_dong(t, lt, sc):
         pj("vecina", 570, aB=-62 - 8 * math.sin(lt * 3), aF=10, lean=6)
         _elip(im, 400, 668, 62, 24, (150, 100, 66), (82, 50, 32), 8)
         arbol(im, 400, 660, 0.25 + 0.75 * ease(ph(0.05, 0.75)), frutos=u > 0.55, sway=sway)
+    if sc.get("etiqueta"):
+        label(ImageDraw.Draw(im), sc["etiqueta"], 210, 40)
+    return im
+
+
+ANIMALES = (("虎", "Tigre"), ("鹿", "Ciervo"), ("熊", "Oso"), ("猿", "Mono"), ("鳥", "Ave"))
+POSES = ((112, -112, 6), (165, -35, -4), (42, -42, 9), (150, -150, 0), (95, -95, 0))   # aF, aB, lean por animal
+
+
+def carta_animal(im, cx, cy, i, k, activa=False):
+    """Tarjeta propia con el carácter chino del animal y su nombre (k: animación de entrada 0..1)."""
+    if k <= 0.02:
+        return
+    ch, nom = ANIMALES[i]
+    w, h = 66 * k, 82 * k
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    dl = ImageDraw.Draw(lay)
+    dl.rounded_rectangle((sp((cx - w, cy - h)), sp((cx + w, cy + h))), 22 * SS, fill=(18, 16, 10, 235),
+                         outline=(255, 214, 90, 255) if activa else (170, 130, 50, 255), width=(6 if activa else 4) * SS)
+    dl.text(sp((cx, cy - 16 * k)), ch, font=ImageFont.truetype(CJK, max(8, int(70 * SS * k))), fill=(255, 214, 90, 255), anchor="mm")
+    dl.text(sp((cx, cy + 50 * k)), nom, font=ImageFont.truetype(CJK, max(8, int(24 * SS * k))), fill=(255, 255, 255, 255), anchor="mm")
+    im.alpha_composite(halo(lay, r=12, k=0.7 if activa else 0.35))
+
+
+def puerta(im, x, y, ang, brillo=0.0):
+    """Puerta de madera con su eje (gozne) a la izquierda; ang en radianes (0 = cerrada). (x, y) es la base del eje."""
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((sp((x - 18, y - 330)), sp((x + 200, y + 6))), 10 * SS, fill=(40, 28, 22, 255))
+    m = mask_new()
+    ImageDraw.Draw(m).rectangle((sp((x - 30, y - 345)), sp((x - 6, y + 6))), fill=255)
+    ImageDraw.Draw(m).rectangle((sp((x - 30, y - 345)), sp((x + 214, y - 322))), fill=255)
+    ImageDraw.Draw(m).rectangle((sp((x + 192, y - 345)), sp((x + 214, y + 6))), fill=255)
+    im.alpha_composite(shaded(m, light=(176, 120, 76), dark=(92, 58, 34), r=8))
+    w = 186 * max(0.08, abs(math.cos(ang)))
+    m = mask_new()
+    ImageDraw.Draw(m).rounded_rectangle((sp((x - 4, y - 318)), sp((x - 4 + w, y))), 6 * SS, fill=255)
+    im.alpha_composite(shaded(m, light=(214, 160, 100), dark=(120, 76, 42), r=10))
+    d = ImageDraw.Draw(im)
+    for f in (0.12, 0.5, 0.88):
+        d.line([sp((x + w * f, y - 300)), sp((x + w * f, y - 18))], fill=(130, 84, 48, 200), width=3 * SS)
+    if w > 60:
+        _elip(im, x - 4 + w * 0.82, y - 160, 9, 9, (255, 226, 120), (190, 130, 30), 3)
+    if brillo > 0:
+        lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        dl = ImageDraw.Draw(lay)
+        for yy in (y - 280, y - 50):
+            r_ = 16 + 6 * brillo
+            dl.ellipse((sp((x - 6 - r_, yy - r_)), sp((x - 6 + r_, yy + r_))), fill=(255, 214, 90, int(255 * brillo)))
+        im.alpha_composite(halo(lay, r=16, k=0.9))
+    for yy in (y - 280, y - 50):
+        _elip(im, x - 6, yy, 12, 18, (255, 226, 120), (170, 110, 30), 4)
+
+
+def ilu_huatuo(t, lt, sc):
+    """"historia": "huatuo". "accion": gancho | llega | consejo | puerta | animales | practica | herencia | moraleja."""
+    acc = sc.get("accion", "llega")
+    dur = max(1.0, sc["end"] - sc["start"])
+    u = lt / dur
+
+    def ph(a, b):
+        return max(0.0, min(1.0, (u - a) / (b - a)))
+
+    HIP = PISO - 122 * K
+    s9 = math.sin(lt * 9.0)
+    sway = 3 * math.sin(lt * 1.5)
+    im = new_canvas()
+    im.alpha_composite(_campo(acc in ("llega", "consejo")))
+    chispas(im, lt)
+
+    def pj(kind, x, **kw):
+        im.alpha_composite(personaje(kind, x, HIP, lt, **kw))
+
+    def pose(kind, x, i, amp=1.0, fase=0.0, **kw):
+        aF, aB, ln = POSES[i]
+        osc = math.sin(lt * 3.2 + fase)
+        if i == 4:                                   # ave: aletea
+            aF, aB = aF + 24 * osc, aB - 24 * osc
+        else:
+            aF, aB = aF + 8 * osc, aB - 8 * osc
+        pj(kind, x, aF=aF * amp, aB=aB * amp, lean=ln * amp + (5 * osc if i == 2 else 0), **kw)
+
+    if acc == "gancho":
+        tigre(im, 930 - 330 * ease(ph(0.05, 0.4)), 590, lt, correr=1.0 if u < 0.4 else 0.25)
+        pose("huatuo", 220, 0, amp=ease(ph(0.35, 0.6)), habla=lt < 2.6)
+        if u > 0.55:
+            exclama(im, 300, 250, lt, ph(0.55, 0.7))
+        pop_label(im, "¿Aprender del tigre?", 400, 150, ph(0.2, 0.34), size=32)
+    elif acc == "llega":
+        uu = ease(lt / 2.4)
+        mov = lt < 2.4
+        pj("wupu", 500, aB=-90 * ph(0.6, 0.75), aF=8, head=-4 + 6 * ph(0.6, 0.75))
+        pj("huatuo", -60 + 290 * uu, walk=1.0 if mov else 0.0, aF=28 * s9 if mov else 70, aB=-28 * s9 if mov else -8, lean=-3 if mov else -6, habla=u > 0.7)
+        if mov:
+            polvo(im, -60 + 290 * uu, PISO - 4, lt)
+        pop_label(im, "Hua Tuo", 230, 230, ph(0.45, 0.58), size=30)
+        pop_label(im, "Wu Pu, su discípulo", 520, 230, ph(0.62, 0.75), fill=(96, 190, 120), fg=(255, 255, 255), size=28)
+    elif acc == "consejo":
+        cansado = u > 0.55
+        pj("wupu", 540, expr="sorpresa" if u < 0.5 else ("enfermo" if cansado else "neutral"), aF=12, aB=-30 + 18 * math.sin(lt * 6) * (1 - ph(0.5, 0.6)), lean=6 * ph(0.55, 0.7))
+        if cansado:
+            sudor(im, 505, 380, lt)
+        pj("huatuo", 220, aF=96 + 6 * math.sin(lt * 3), aB=-12, habla=True, lean=-4)
+        pop_label(im, "El cuerpo pide moverse", 400, 160, ph(0.05, 0.18), size=32)
+        pop_label(im, "…sin agotarse", 400, 250, ph(0.5, 0.62), fill=(255, 150, 60), fg=(255, 255, 255), size=32)
+    elif acc == "puerta":
+        ang = 1.15 * (0.5 - 0.5 * math.cos(lt * 2.4))
+        puerta(im, 500, 690, ang, brillo=0.5 + 0.5 * math.sin(lt * 4) if u > 0.3 else 0.0)
+        pj("huatuo", 220, aF=92 + 4 * math.sin(lt * 3), aB=-12, habla=True, lean=-4)
+        pop_label(im, "Gira cada día", 600, 200, ph(0.25, 0.38), size=30)
+        pop_label(im, "y no se pudre", 600, 270, ph(0.55, 0.68), fill=(96, 190, 120), fg=(255, 255, 255), size=30)
+    elif acc == "animales":
+        act = min(4, int(u * 5.6))
+        xs = (100, 250, 400, 550, 700)
+        for i, x in enumerate(xs):
+            carta_animal(im, x, 200, i, rebote(ph(0.02 + i * 0.16, 0.12 + i * 0.16)), activa=(i == act and u > 0.02 + i * 0.16))
+        pose("huatuo", 400, act, amp=ease(min(1.0, (u * 5.6 - act) * 2.5)) if act < 4 or u < 0.9 else 1.0)
+    elif acc == "practica":
+        i = min(4, int(lt / 1.3) % 5)
+        pose("huatuo", 230, i)
+        pose("wupu", 560, i, fase=0.6)
+        carta_animal(im, 400, 170, i, 1.0, activa=True)
+        pop_label(im, "Wu Pu lo transmitió", 400, 295, ph(0.45, 0.58), size=30)
+    elif acc == "herencia":
+        for x in (110, 690):
+            arbol(im, x, 690, 0.9, frutos=False, sway=sway)
+        k = max(0.01, rebote(ph(0.06, 0.26)))
+        lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        dl = ImageDraw.Draw(lay)
+        dl.rounded_rectangle((sp((400 - 230 * k, 270 - 115 * k)), sp((400 + 230 * k, 270 + 115 * k))), 36 * SS, fill=(18, 16, 10, 240), outline=(214, 170, 60, 255), width=5 * SS)
+        dl.text(sp((400, 268)), "五禽戲", font=ImageFont.truetype(CJK, int(120 * SS * min(1.1, k))), fill=(255, 214, 90, 255), anchor="mm")
+        im.alpha_composite(halo(lay, r=14, k=0.5))
+        pop_label(im, "Wuqinxi: juego de los cinco animales", 400, 455, ph(0.3, 0.45), size=27)
+        pop_label(im, "Patrimonio cultural de China", 400, 530, ph(0.55, 0.68), fill=(96, 190, 120), fg=(255, 255, 255), size=27)
+    else:                                             # moraleja
+        arbol(im, 105, 620, 0.9, frutos=False, sway=sway)
+        arbol(im, 695, 620, 0.9, frutos=False, sway=sway)
+        st = 0.5 - 0.5 * math.cos(lt * 1.8)
+        pj("huatuo", 260, aF=40 + 110 * st, aB=-40 - 110 * st, lean=-3 * st)
+        pj("wupu", 540, aF=40 + 110 * st, aB=-40 - 110 * st, lean=3 * st)
     if sc.get("etiqueta"):
         label(ImageDraw.Draw(im), sc["etiqueta"], 210, 40)
     return im

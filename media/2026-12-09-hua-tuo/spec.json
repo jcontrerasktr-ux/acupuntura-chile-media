@@ -1,0 +1,19 @@
+{
+ "tag": "CUENTO DE MEDICINA CHINA",
+ "hook": "Este médico aprendió *de los animales*.",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "voz_velocidad": 0.95,
+ "cierre_texto": "Guarda y comparte este cuento",
+ "escenas": [
+  {"voz": "Este médico aprendió a cuidar el cuerpo mirando a los animales.", "ilu": "cuento", "historia": "huatuo", "accion": "gancho", "fondo": "calido"},
+  {"voz": "Cuenta la historia que Hua Tuo, un médico de la China antigua, tenía un discípulo llamado Wu Pu.", "ilu": "cuento", "historia": "huatuo", "accion": "llega", "etiqueta": "Relato clásico"},
+  {"voz": "Según el relato, le dijo: el cuerpo necesita moverse, pero sin llegar al agotamiento.", "ilu": "cuento", "historia": "huatuo", "accion": "consejo", "etiqueta": "El consejo"},
+  {"voz": "Es como el eje de una puerta: se abre y se cierra a diario, y por eso no se pudre.", "ilu": "cuento", "historia": "huatuo", "accion": "puerta", "fondo": "calido", "etiqueta": "La puerta"},
+  {"voz": "Por eso creó un juego de cinco animales: tigre, ciervo, oso, mono y ave.", "ilu": "cuento", "historia": "huatuo", "accion": "animales", "etiqueta": "Cinco animales"},
+  {"voz": "Wu Pu lo practicaba y, según la tradición, lo fue enseñando a otros.", "ilu": "cuento", "historia": "huatuo", "accion": "practica", "fondo": "verde", "etiqueta": "Practicar"},
+  {"voz": "Hoy se conoce como Wuqinxi, y en China es parte de su patrimonio cultural.", "ilu": "cuento", "historia": "huatuo", "accion": "herencia", "fondo": "verde", "etiqueta": "Hasta hoy"},
+  {"voz": "La enseñanza del cuento: moverte un poco cada día, a tu ritmo y sin agotarte.", "ilu": "cuento", "historia": "huatuo", "accion": "moraleja", "fondo": "verde", "etiqueta": "La enseñanza", "callout": "Moverse, sin agotarse", "callout_tipo": "ok"},
+  {"voz": "Es una historia antigua: si tienes dolor, consulta antes de empezar.", "ilu": "cierre"}
+ ]
+}
