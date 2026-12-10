@@ -1,0 +1,58 @@
+{
+ "tag": "TIP DEL JUEVES",
+ "hook": "3 pasos para *después* de tu sesión",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "cierre_texto": "Guarda y comparte esta historia",
+ "escenas": [
+  {
+   "voz": "¿Saliste de tu sesión y no sabes qué hacer después? Te cuento tres pasos simples.",
+   "ilu": "tarjeta",
+   "icono": "leaf",
+   "chip": "Tip del jueves",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Uno: toma agua y, si te da hambre, come algo liviano.",
+   "ilu": "taza",
+   "callout": "1 · Agua y algo liviano",
+   "callout_tipo": "ok",
+   "fondo": "verde"
+  },
+  {
+   "voz": "Dos: date un rato de calma. Si puedes, deja el ejercicio intenso para otro día.",
+   "ilu": "tarjeta",
+   "icono": "moon",
+   "chip": "2 · Un rato de calma",
+   "guia": "quieta"
+  },
+  {
+   "voz": "Una caminata suave o estirarte con calma suele ser una buena opción.",
+   "ilu": "tarjeta",
+   "icono": "curve",
+   "chip": "Movimiento suave",
+   "fondo": "calido",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Tres: fíjate cómo te sientes esos días y cuéntaselo a tu terapeuta en la próxima sesión.",
+   "ilu": "tarjeta",
+   "icono": "head",
+   "chip": "3 · Observa y cuéntalo",
+   "fondo": "verde",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Si notas una molestia intensa o nueva, consulta a un profesional de salud.",
+   "ilu": "tarjeta",
+   "icono": "body",
+   "chip": "Consulta a tiempo",
+   "guia": "quieta"
+  },
+  {
+   "voz": "Cada persona responde distinto. Agenda tu hora en AcupunturaChile.",
+   "ilu": "cierre"
+  }
+ ],
+ "voz_velocidad": 0.95
+}
