@@ -1,0 +1,53 @@
+{
+ "tag": "KINESIOLOGÍA · LISTA DE 3",
+ "hook": "¿Todo el día sentado? Haz estos *3* gestos",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "voz_velocidad": 0.95,
+ "cierre_texto": "Guárdalo y envíaselo a alguien que pasa el día sentado",
+ "escenas": [
+  {
+   "voz": "¿Todo el día sentado? Haz estos tres gestos de movimiento.",
+   "ilu": "tarjeta",
+   "icono": "body",
+   "chip": "KINESIOLOGÍA",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Uno: levántate y camina un rato. La kinesiología trabaja el movimiento.",
+   "ilu": "movimiento",
+   "etiqueta": "Uno · Camina"
+  },
+  {
+   "voz": "Dos: sube los hombros hacia las orejas y suéltalos despacio.",
+   "ilu": "tarjeta",
+   "icono": "wave",
+   "chip": "DOS",
+   "callout": "Sube y suelta",
+   "callout_tipo": "ok",
+   "fondo": "calido",
+   "guia": "quieta"
+  },
+  {
+   "voz": "Tres: gira el cuello suave hacia cada lado, sin forzar y sin dolor.",
+   "ilu": "tarjeta",
+   "icono": "head",
+   "chip": "TRES",
+   "callout": "Suave y sin dolor",
+   "callout_tipo": "ok",
+   "fondo": "verde",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Es un apoyo y no reemplaza una evaluación. Si tu dolor es intenso o nuevo, consulta.",
+   "ilu": "tarjeta",
+   "icono": "leaf",
+   "chip": "Importante",
+   "guia": "quieta"
+  },
+  {
+   "voz": "Guárdalo y envíaselo a alguien que pasa el día sentado.",
+   "ilu": "cierre"
+  }
+ ]
+}
