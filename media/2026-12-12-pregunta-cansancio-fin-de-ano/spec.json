@@ -1,0 +1,17 @@
+{
+ "tag": "PREGUNTA DEL SÁBADO",
+ "hook": "¿Dónde sientes el *cansancio* de fin de año?",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "cierre_texto": "Guarda y comparte esta historia",
+ "escenas": [
+  {"voz": "Se acaba el año. ¿Dónde sientes tú el cansancio de estas semanas?", "ilu": "tarjeta", "icono": "head", "chip": "Fin de año", "guia": "saluda"},
+  {"voz": "Algunas personas lo notan en el cuello y los hombros, tensos al final del día.", "ilu": "tarjeta", "icono": "body", "chip": "Cuello y hombros", "fondo": "calido", "guia": "quieta"},
+  {"voz": "A otras les cuesta apagar la mente y conciliar el sueño en la noche.", "ilu": "tarjeta", "icono": "moon", "chip": "El sueño", "guia": "quieta"},
+  {"voz": "Una pausa para respirar, moverte un poco y tomar algo tibio puede ayudar.", "ilu": "taza", "callout": "Date una pausa", "callout_tipo": "ok", "fondo": "verde"},
+  {"voz": "Si el dolor es intenso, nuevo o no se quita, consulta a un profesional.", "ilu": "tarjeta", "icono": "wave", "chip": "Pon atención", "fondo": "calido", "guia": "quieta"},
+  {"voz": "Ahora tú: ¿dónde se te acumula el cansancio? Respóndenos por mensaje directo.", "ilu": "tarjeta", "icono": "curve", "chip": "Responde por mensaje", "guia": "saluda"},
+  {"voz": "En AcupunturaChile te leemos y evaluamos tu caso.", "ilu": "cierre"}
+ ],
+ "voz_velocidad": 0.95
+}
