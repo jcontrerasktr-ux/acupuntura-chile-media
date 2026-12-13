@@ -1,0 +1,17 @@
+{
+  "tag": "MEDICINA CHINA · HISTORIA",
+  "hook": "¿Un examen de acupuntura con una figura de *bronce*?",
+  "web": "acupuntura-chile.cl",
+  "voz_id": 28,
+  "cierre_texto": "Guarda y comparte esta historia",
+  "escenas": [
+    {"voz": "¿Te imaginas dar un examen de acupuntura frente a una figura de bronce?", "ilu": "meridianos", "etiqueta": "Historia", "guia": "saluda", "fondo": "calido"},
+    {"voz": "En China, en el siglo once, el médico Wang Weiyi dirigió su fundición.", "ilu": "pergamino", "etiqueta": "Historia", "rotulo": "Dinastía Song · siglo XI", "guia": "quieta"},
+    {"voz": "Eran figuras de tamaño humano, marcadas con los recorridos que describe esta tradición.", "ilu": "meridianos", "etiqueta": "Medicina china", "guia": "quieta", "fondo": "verde"},
+    {"voz": "Según los relatos, para el examen se cubrían con cera y se llenaban de agua.", "ilu": "pergamino", "etiqueta": "El examen", "rotulo": "Cera y agua", "guia": "saluda", "fondo": "calido"},
+    {"voz": "Si la aguja llegaba al lugar correcto, salía agua. Si no, nada.", "ilu": "agujas", "etiqueta": "El examen", "guia": "quieta"},
+    {"voz": "Una idea que sigue vigente: antes de atender, hay que estudiar y practicar.", "ilu": "pergamino", "etiqueta": "Historia", "rotulo": "Estudiar y practicar", "guia": "saluda", "fondo": "verde"},
+    {"voz": "Conoce más en AcupunturaChile, y guarda esta historia.", "ilu": "cierre"}
+  ],
+  "voz_velocidad": 0.95
+}
