@@ -284,6 +284,13 @@
       "subtipo": "pregunta-semana",
       "id_tema": "estres-sueno",
       "resultado": "publicado media_id 18363237121171350 (video 38,2 s, URL GitHub Pages; pregunta sobre dónde se acumula el cansancio de fin de año, otro ángulo)"
+    },
+    {
+      "fecha": "2026-12-13",
+      "tipo": "historia",
+      "subtipo": "dato-historico",
+      "id_tema": "historia-figura-bronce",
+      "resultado": "publicado media_id 18147126961731358 (video 38,3 s, URL raw tras error de procesamiento con la URL de GitHub Pages; Wang Weiyi y las figuras de bronce, dinastía Song, siglo XI; fuentes Wikipedia y ChinaCulture)"
     }
   ]
 }
