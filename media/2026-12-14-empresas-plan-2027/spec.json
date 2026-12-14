@@ -1,0 +1,17 @@
+{
+  "tag": "EMPRESAS · PLAN 2027",
+  "hook": "¿Tu equipo llega *agotado* a diciembre?",
+  "web": "acupuntura-chile.cl",
+  "voz_id": 28,
+  "cierre_texto": "Guarda y comparte esta historia",
+  "escenas": [
+    {"voz": "¿Tu equipo está llegando agotado al cierre de año? No eres el único.", "ilu": "tarjeta", "icono": "head", "chip": "CIERRE DE AÑO", "fondo": "calido", "guia": "saluda"},
+    {"voz": "Diciembre es un buen momento para planificar el bienestar de tu equipo en 2027.", "ilu": "tarjeta", "icono": "leaf", "chip": "Plan 2027", "fondo": "verde", "guia": "quieta"},
+    {"voz": "Primero, pregunta qué molesta más: espalda, cuello, estrés o cansancio.", "ilu": "tarjeta", "icono": "body", "chip": "1 · Escuchar", "guia": "quieta"},
+    {"voz": "Segundo, elige un momento de la jornada para moverse, aunque sea breve.", "ilu": "tarjeta", "icono": "moon", "chip": "2 · Pausas activas", "fondo": "verde", "guia": "quieta"},
+    {"voz": "Tercero, combina las pausas con apoyo profesional, como kinesiología o masaje terapéutico.", "ilu": "tarjeta", "icono": "wave", "chip": "3 · Apoyo profesional", "fondo": "calido", "guia": "saluda"},
+    {"voz": "En AcupunturaChile armamos programas de bienestar según el tamaño de tu empresa.", "ilu": "tarjeta", "icono": "curve", "chip": "A tu medida", "guia": "saluda"},
+    {"voz": "Escríbenos por mensaje directo o en acupuntura-chile.cl y conversemos tu plan.", "ilu": "cierre"}
+  ],
+  "voz_velocidad": 0.95
+}
