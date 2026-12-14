@@ -1,0 +1,14 @@
+{
+ "web": "acupuntura-chile.cl",
+ "laminas": [
+  {"tipo":"portada","tag":"GUÍA PARA GUARDAR","icono":"leaf","titulo":"Antes de tu sesión: *5 cosas* que revisar","sub":"Desliza"},
+  {"tipo":"dato","tag":"DATO","numero":"113","unidad":"países","texto":"miembros de la OMS reconocen el uso de la acupuntura, según su informe mundial de 2019.","fuente":"OMS, Benchmarks de práctica de acupuntura (2020)","guia":"quieta"},
+  {"tipo":"dato","tag":"SEGURIDAD","numero":"1 uso","tam":150,"unidad":"por aguja","texto":"La OMS recomienda firmemente agujas estériles y desechables, que no se reutilicen.","fuente":"OMS, Benchmarks de práctica de acupuntura (2020)","guia":"saluda"},
+  {"tipo":"paso","n":1,"icono":"body","titulo":"Cuenta tu historia","texto":"Anota tus molestias y remedios. Avisa si hay embarazo, anticoagulantes o marcapasos.","guia":"saluda"},
+  {"tipo":"paso","n":2,"icono":"leaf","titulo":"Come algo liviano","texto":"No llegues en ayunas ni justo después de una comida abundante.","guia":"quieta"},
+  {"tipo":"paso","n":3,"icono":"body","titulo":"Ropa cómoda","texto":"Que permita descubrir con facilidad brazos, piernas o espalda.","guia":"saluda"},
+  {"tipo":"paso","n":4,"icono":"moon","titulo":"Llega con calma","texto":"Unos minutos antes y sin correr. Deja el celular en silencio.","guia":"quieta"},
+  {"tipo":"paso","n":5,"icono":"head","titulo":"Pregunta todo","texto":"Antes de empezar, pide que te expliquen beneficios y riesgos. Tu consentimiento importa.","guia":"saluda"},
+  {"tipo":"cierre","titulo":"Guárdalo y envíaselo a quien va a su primera sesión","texto":"La acupuntura es complementaria y no reemplaza una evaluación médica. Ante síntomas intensos o nuevos, consulta a un profesional de salud.","guia":"quieta"}
+ ]
+}
