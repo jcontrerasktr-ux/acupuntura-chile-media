@@ -305,6 +305,13 @@
       "subtipo": "guia",
       "id_tema": "preparar-sesion",
       "resultado": "publicado media_id 18133430500878788 (9 láminas, URLs raw; checklist antes de tu sesión; fuente OMS, Benchmarks de práctica de acupuntura 2020)"
+    },
+    {
+      "fecha": "2026-12-15",
+      "tipo": "historia",
+      "subtipo": "mito-verdad",
+      "id_tema": "peso-ansiedad",
+      "resultado": "publicado media_id 18138785866746546 (video 40,8 s, URL GitHub Pages; mito o verdad: la acupuntura no baja de peso sola, apoyo complementario junto a hábitos)"
     }
   ]
 }
