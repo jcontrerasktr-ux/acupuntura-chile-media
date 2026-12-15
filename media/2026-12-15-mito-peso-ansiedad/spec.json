@@ -1,0 +1,17 @@
+{
+ "tag": "MITO O VERDAD",
+ "hook": "¿La acupuntura *baja de peso* sola?",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "cierre_texto": "Guarda y comparte esta historia",
+ "escenas": [
+  {"voz": "Mito o verdad: la acupuntura te hace bajar de peso sin cambiar nada más.", "ilu": "tarjeta", "icono": "body", "chip": "MITO O VERDAD", "guia": "saluda"},
+  {"voz": "Mito: ninguna terapia por sí sola hace bajar de peso, ni tampoco hay dietas milagro.", "ilu": "tarjeta", "icono": "curve", "chip": "MITO", "callout": "Bajar de peso sin cambios", "callout_tipo": "no", "fondo": "calido", "guia": "quieta"},
+  {"voz": "Verdad: el peso se cuida con hábitos, como comer con calma, moverte y dormir bien.", "ilu": "tarjeta", "icono": "leaf", "chip": "VERDAD", "callout": "Hábitos de todos los días", "callout_tipo": "ok", "fondo": "verde", "guia": "saluda"},
+  {"voz": "Según la medicina china, el estrés y la ansiedad también influyen en cómo comemos.", "ilu": "yinyang", "chip": "VERDAD", "callout": "Estrés y ansiedad por comer", "callout_tipo": "ok", "guia": "quieta"},
+  {"voz": "Por eso la acupuntura puede ser un apoyo complementario, junto a tus hábitos.", "ilu": "tarjeta", "icono": "wave", "chip": "VERDAD", "callout": "Apoyo complementario", "callout_tipo": "ok", "fondo": "verde", "guia": "quieta"},
+  {"voz": "Si quieres bajar de peso, consulta primero con un profesional de salud.", "ilu": "tarjeta", "icono": "head", "chip": "Importante", "callout": "Consulta a un profesional", "callout_tipo": "ok", "fondo": "calido", "guia": "quieta"},
+  {"voz": "Cada persona es distinta. Escríbenos y evaluamos tu caso en AcupunturaChile.", "ilu": "cierre"}
+ ],
+ "voz_velocidad": 0.95
+}
