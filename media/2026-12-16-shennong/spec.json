@@ -1,0 +1,18 @@
+{
+ "tag": "CUENTO DE MEDICINA CHINA",
+ "hook": "Probó *cientos de plantas*, dice el cuento.",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "voz_velocidad": 0.95,
+ "cierre_texto": "Guarda y comparte este cuento",
+ "escenas": [
+  {"voz": "Según la tradición, había alguien que probaba plantas para conocerlas.", "ilu": "cuento", "historia": "shennong", "accion": "gancho", "fondo": "verde"},
+  {"voz": "Es Shennong, el Agricultor Divino, una figura legendaria de la China antigua.", "ilu": "cuento", "historia": "shennong", "accion": "llega", "etiqueta": "Figura legendaria"},
+  {"voz": "Cuenta el relato que probó cientos de hierbas para saber para qué servían.", "ilu": "cuento", "historia": "shennong", "accion": "prueba", "fondo": "verde", "etiqueta": "Las hierbas"},
+  {"voz": "Pero no todas eran amigables, y la historia dice que algunas lo hicieron sentir mal.", "ilu": "cuento", "historia": "shennong", "accion": "cuidado", "fondo": "calido", "etiqueta": "Con cuidado"},
+  {"voz": "Y una leyenda cuenta que unas hojas cayeron en su agua hirviendo: así habría nacido el té.", "ilu": "cuento", "historia": "shennong", "accion": "te", "fondo": "calido", "etiqueta": "La leyenda del té"},
+  {"voz": "Siglos después, un texto antiguo, el Shennong Bencao Jing, se le atribuyó a él.", "ilu": "cuento", "historia": "shennong", "accion": "libro", "etiqueta": "Texto antiguo"},
+  {"voz": "La enseñanza del cuento: conocer las plantas con curiosidad, pero también con mucho cuidado.", "ilu": "cuento", "historia": "shennong", "accion": "moraleja", "fondo": "verde", "etiqueta": "La enseñanza", "callout": "Curiosidad con cuidado", "callout_tipo": "ok"},
+  {"voz": "Es una historia antigua: consulta a un profesional antes de usar cualquier hierba.", "ilu": "cierre"}
+ ]
+}
