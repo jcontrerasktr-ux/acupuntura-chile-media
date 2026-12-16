@@ -2081,9 +2081,13 @@ def _edades_dots(n):
     return per, -(-n // per)
 
 
-def edades_t_oro(sc):
+def edades_rel_oro(sc):
     n = int(sc.get("dias", 4))
     return 0.6 + n * min(0.09, 1.6 / n) + 0.1
+
+
+def edades_t_oro(sc):
+    return float(sc.get("resp_t", 0.0)) + edades_rel_oro(sc)
 
 
 def ilu_edades(t, lt, sc):
@@ -2107,7 +2111,8 @@ def ilu_edades(t, lt, sc):
     sepx, sepy, r0 = (66, 62, 22) if per > 4 else (96, 62, 28)
     x0 = 400 - (per - 1) * sepx / 2
     y0 = 500 + (3 - rows) * 22
-    t_oro = edades_t_oro(sc)
+    t_oro = edades_rel_oro(sc)
+    lt = lt - float(sc.get("resp_t", 0.0))      # los días corren desde que empieza la respuesta
     for i in range(n):
         ta = 0.6 + i * step
         v = rebote((lt - ta) / 0.3)
@@ -2219,11 +2224,34 @@ def main():
     import voz as vozmod
     sid = int(spec.get("voz_id", 28))
     escenas = spec["escenas"]
-    clips = [vozmod.sintetizar(e["voz"], sid=sid, velocidad=float(spec.get("voz_velocidad", 1.0))) for e in escenas]
+    vel = float(spec.get("voz_velocidad", 1.0))
+    clips = []
+    for e in escenas:
+        if not e.get("respuesta"):
+            clips.append(vozmod.sintetizar(e["voz"], sid=sid, velocidad=vel))
+            continue
+        # pregunta y, un momento después, la respuesta (para captar la atención)
+        x1, sr1 = vozmod.sintetizar(e["voz"], sid=sid, velocidad=vel)
+        x2, _ = vozmod.sintetizar(e["respuesta"], sid=sid, velocidad=vel)
+        a0, a1 = trim_voz(x1, sr1)
+        b0, b1 = trim_voz(x2, sr1)
+        q = x1[int(a0 * sr1):int(a1 * sr1)]
+        r = x2[int(b0 * sr1):int(b1 * sr1)]
+        lead, gap = 0.05, float(e.get("pausa", 1.0))
+        x = np.concatenate([np.zeros(int(lead * sr1), np.float32), q, np.zeros(int(gap * sr1), np.float32), r]).astype(np.float32)
+        wq, sq = tiempos_palabras(e["voz"], lead, lead + len(q) / sr1)
+        r0 = lead + len(q) / sr1 + gap
+        wr, sr_ = tiempos_palabras(e["respuesta"], r0, r0 + len(r) / sr1)
+        e["_qa"] = (wq + wr, sq + sr_)
+        e["resp_t"] = OFF + r0
+        clips.append((x, sr1))
     t = 0.0
     for e, (x, sr) in zip(escenas, clips):
         a0, a1 = trim_voz(x, sr)
-        e["words"], e["starts"] = tiempos_palabras(e["voz"], a0, a1)
+        if e.get("_qa"):
+            e["words"], e["starts"] = e["_qa"]
+        else:
+            e["words"], e["starts"] = tiempos_palabras(e["voz"], a0, a1)
         dur = OFF + len(x) / sr + (0.9 if e["ilu"] == "cierre" else 0.8)
         if e.get("cuenta"):   # pausa guiada: la cuenta regresiva corre después de la voz
             e["cuenta_desde"] = OFF + len(x) / sr + 0.2
@@ -2255,6 +2283,9 @@ def main():
                 if e["ilu"] == "edades":
                     ev.append((e["start"] + 0.35, "pop", 0.38))
                     ev.append((e["start"] + edades_t_oro(e), "ding", 0.32))
+                elif e.get("resp_t") and e["ilu"] != "cierre":
+                    ev.append((e["start"] + 0.45, "pop", 0.30))
+                    ev.append((e["start"] + e["resp_t"], "ding", 0.30))
                 elif e["ilu"] != "cierre" and (e.get("chip") or e.get("callout") or e.get("dato") or e.get("rotulo")):
                     ev.append((e["start"] + 0.45, "ding" if e.get("callout_tipo") == "ok" else "pop", 0.32))
             ev.append((escenas[-1]["start"] + 0.2, "cierre", 0.30))
@@ -2310,7 +2341,12 @@ def main():
                 ill.alpha_composite(guia_layer(lt, sc["guia"]))
             if sc.get("rotulo"):
                 label(ImageDraw.Draw(ill), sc["rotulo"], 480, 765)
-            ill = con_aviso(ill, sc)
+            ill = con_aviso(ill, dict(sc, dato=None, callout=None) if lt < sc.get("resp_t", 0) else sc)
+            if sc.get("resp_t") and 0.25 < lt < sc["resp_t"] + 0.25:
+                uq = min(rebote((lt - 0.25) / 0.45), 1.0) * (1 - ease((lt - sc["resp_t"]) / 0.25))
+                qm = text_layer("?", 320, color=YEL, maxw=400, stroke=0)
+                qm = qm.resize((max(2, int(qm.width * uq * (1 + 0.07 * math.sin(lt * 7)))), max(2, int(qm.height * uq * (1 + 0.07 * math.sin(lt * 7))))), Image.LANCZOS)
+                ill.alpha_composite(qm, (int(CW * SS * 0.84 - qm.width / 2), int(CH * SS * 0.30 - qm.height / 2)))
             if sc.get("cuenta") and lt >= sc["cuenta_desde"]:
                 ill = con_cuenta(ill, lt - sc["cuenta_desde"], float(sc["cuenta"]))
             # motion graphics: entrada con rebote, zoom lento de cámara y barrido de luz al cambiar de escena
