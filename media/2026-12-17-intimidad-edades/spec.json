@@ -1,0 +1,84 @@
+{
+ "tag": "MEDICINA CHINA · INTIMIDAD",
+ "hook": "Medicina china: ¿cada cuánto según tu *edad*?",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "voz_velocidad": 0.97,
+ "cierre_texto": "Guárdalo y envíaselo a tu pareja",
+ "sfx": true,
+ "musica": true,
+ "musica_vol": 0.55,
+ "escenas": [
+  {
+   "voz": "¿Cuántas veces recomienda la medicina china la intimidad en pareja, según la edad?",
+   "ilu": "tarjeta",
+   "icono": "body",
+   "chip": "MEDICINA CHINA",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Viene de un texto de Sun Simiao, médico de la dinastía Tang, de hace más de mil trescientos años.",
+   "ilu": "pergamino",
+   "rotulo": "Sun Simiao · año 652",
+   "fondo": "calido"
+  },
+  {
+   "voz": "Según la tradición, el jing, la energía de reserva del riñón, se cuida con moderación.",
+   "ilu": "tarjeta",
+   "icono": "moon",
+   "chip": "JING · RIÑÓN",
+   "fondo": "verde",
+   "guia": "quieta"
+  },
+  {
+   "voz": "A los veinte: una vez cada cuatro días, unas dos veces por semana.",
+   "ilu": "edades",
+   "edad": "20",
+   "dias": 4,
+   "dato": "Cada 4 días"
+  },
+  {
+   "voz": "A los treinta: cada ocho días, casi una vez por semana.",
+   "ilu": "edades",
+   "edad": "30",
+   "dias": 8,
+   "dato": "Cada 8 días",
+   "fondo": "verde"
+  },
+  {
+   "voz": "A los cuarenta: cada dieciséis días, más o menos cada dos semanas.",
+   "ilu": "edades",
+   "edad": "40",
+   "dias": 16,
+   "dato": "Cada 16 días"
+  },
+  {
+   "voz": "A los cincuenta: cada veinte días, cerca de tres semanas.",
+   "ilu": "edades",
+   "edad": "50",
+   "dias": 20,
+   "dato": "Cada 20 días",
+   "fondo": "calido"
+  },
+  {
+   "voz": "Desde los sesenta, aún más espaciado: una vez al mes, si hay mucho vigor.",
+   "ilu": "edades",
+   "edad": "60",
+   "dias": 30,
+   "dato": "Aún más espaciado"
+  },
+  {
+   "voz": "Ojo: es una guía antigua, pensada para varones. No es una norma; cada pareja es distinta.",
+   "ilu": "tarjeta",
+   "icono": "leaf",
+   "chip": "OJO",
+   "callout": "No es una norma",
+   "callout_tipo": "info",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Ante dudas o molestias, consulta a un profesional. En AcupunturaChile evaluamos tu caso.",
+   "ilu": "cierre"
+  }
+ ]
+}

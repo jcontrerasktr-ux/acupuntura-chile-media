@@ -2075,8 +2075,70 @@ def ilu_shennong(t, lt, sc):
     return im
 
 
+# ---------------------------------------------------------------- edades: insignia con la década y fila de días (una vez cada N días)
+def _edades_dots(n):
+    per = n if n <= 8 else (8 if n <= 16 else 10)
+    return per, -(-n // per)
+
+
+def edades_t_oro(sc):
+    n = int(sc.get("dias", 4))
+    return 0.6 + n * min(0.09, 1.6 / n) + 0.1
+
+
+def ilu_edades(t, lt, sc):
+    """Insignia con la edad y una fila de días: se llenan de a uno y el último, dorado, es 'la vez'."""
+    im = Image.new("RGBA", (CW * SS, CH * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    u = max(0.001, rebote(lt / 0.7))
+    cx, cy, R = 400, 235, 150 * u
+    glow = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse((sp((cx - R - 26, cy - R - 26)), sp((cx + R + 26, cy + R + 26))), fill=(255, 205, 80, 120))
+    im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(30 * SS)))
+    d.ellipse((sp((cx - R, cy - R)), sp((cx + R, cy + R))), fill=(16, 38, 60, 255), outline=YEL + (255,), width=int(9 * SS))
+    if R > 40:
+        d.ellipse((sp((cx - R + 16, cy - R + 16)), sp((cx + R - 16, cy + R - 16))), outline=(120, 170, 210, 200), width=int(3 * SS))
+    if u > 0.5:
+        d.text((sp((cx, cy - 18))), str(sc.get("edad", "20")), font=font(int(150 * SS * min(1, u))), fill=(255, 255, 255, 255), anchor="mm")
+        d.text((sp((cx, cy + 92))), "años", font=font(int(40 * SS)), fill=YEL + (255,), anchor="mm")
+    n = int(sc.get("dias", 4))
+    per, rows = _edades_dots(n)
+    step = min(0.09, 1.6 / n)
+    sepx, sepy, r0 = (66, 62, 22) if per > 4 else (96, 62, 28)
+    x0 = 400 - (per - 1) * sepx / 2
+    y0 = 500 + (3 - rows) * 22
+    t_oro = edades_t_oro(sc)
+    for i in range(n):
+        ta = 0.6 + i * step
+        v = rebote((lt - ta) / 0.3)
+        if lt < ta:
+            continue
+        x, y = x0 + (i % per) * sepx, y0 + (i // per) * sepy
+        if i == n - 1:
+            continue
+        rr = r0 * max(0.05, v)
+        d.ellipse((sp((x - rr, y - rr)), sp((x + rr, y + rr))), fill=(190, 218, 240, 235), outline=(255, 255, 255, 255), width=int(3 * SS))
+    if lt >= t_oro - 0.1:
+        i = n - 1
+        x, y = x0 + (i % per) * sepx, y0 + (i // per) * sepy
+        v = max(0.05, rebote((lt - (t_oro - 0.1)) / 0.4))
+        pulse = 1 + 0.12 * math.sin((lt - t_oro) * 6)
+        rr = (r0 + 8) * v * pulse
+        g = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        ImageDraw.Draw(g).ellipse((sp((x - rr - 18, y - rr - 18)), sp((x + rr + 18, y + rr + 18))), fill=(255, 205, 80, 190))
+        im.alpha_composite(g.filter(ImageFilter.GaussianBlur(16 * SS)))
+        d.ellipse((sp((x - rr, y - rr)), sp((x + rr, y + rr))), fill=(255, 200, 60, 255), outline=(255, 244, 190, 255), width=int(4 * SS))
+        w = (lt - t_oro) * 1.6
+        if 0 < w < 1:
+            rw = rr + 70 * w
+            d.ellipse((sp((x - rw, y - rw)), sp((x + rw, y + rw))), outline=(255, 214, 90, int(200 * (1 - w))), width=int(4 * SS))
+    if sc.get("etiqueta"):
+        label(ImageDraw.Draw(im), sc["etiqueta"], 190, 40)
+    return im
+
+
 ILU = {"cuento": ilu_cuento, "taza": ilu_taza, "moxa": ilu_moxa, "ventosas": ilu_ventosas, "agujas": ilu_agujas, "punto": ilu_punto, "columna": ilu_columna, "movimiento": ilu_movimiento, "meridianos": ilu_meridianos,
-       "pergamino": ilu_pergamino, "yinyang": ilu_yinyang, "tarjeta": ilu_tarjeta}
+       "pergamino": ilu_pergamino, "edades": ilu_edades, "yinyang": ilu_yinyang, "tarjeta": ilu_tarjeta}
 
 
 # ---------------------------------------------------------------- subtítulos
@@ -2177,6 +2239,37 @@ def main():
     wav = os.path.join(tempfile.mkdtemp(), "voz.wav")
     vozmod.guardar_wav(pista, sr, wav)
 
+    if spec.get("sfx") or spec.get("musica"):
+        from editar_video import mezcla_sonora, SRA
+        vozp = wav.replace("voz.wav", "voz48.wav")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-af", "highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=7", "-ar", str(SRA), "-ac", "1", vozp], check=True)
+        import wave as _wave
+        wv = _wave.open(vozp)
+        vz = np.frombuffer(wv.readframes(wv.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+        wv.close()
+        ev = []
+        if spec.get("sfx"):
+            for k, e in enumerate(escenas):
+                if k > 0:
+                    ev.append((e["start"], "whoosh", 0.30))
+                if e["ilu"] == "edades":
+                    ev.append((e["start"] + 0.35, "pop", 0.38))
+                    ev.append((e["start"] + edades_t_oro(e), "ding", 0.32))
+                elif e["ilu"] != "cierre" and (e.get("chip") or e.get("callout") or e.get("dato") or e.get("rotulo")):
+                    ev.append((e["start"] + 0.45, "ding" if e.get("callout_tipo") == "ok" else "pop", 0.32))
+            ev.append((escenas[-1]["start"] + 0.2, "cierre", 0.30))
+        mx = mezcla_sonora(vz, ev, total, bool(spec.get("musica")), float(spec.get("musica_vol", 0.55)))
+        wav = wav.replace("voz.wav", "mezcla.wav")
+        wm = _wave.open(wav, "wb")
+        wm.setnchannels(1)
+        wm.setsampwidth(2)
+        wm.setframerate(SRA)
+        wm.writeframes((np.clip(mx, -1, 1) * 32767).astype(np.int16).tobytes())
+        wm.close()
+        af = "alimiter=limit=0.95,aresample=48000"
+    else:
+        af = "highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=7,aresample=48000"
+
     web = spec.get("web", "acupuntura-chile.cl")
     tag = pill_layer(spec.get("tag", "ACUPUNTURA · BIENESTAR"), 34, fill=TEAL_M)
     if cover:
@@ -2185,7 +2278,7 @@ def main():
 
     ff = subprocess.Popen(
         ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-         "-i", wav, "-af", "highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=7,aresample=48000", "-ac", "2", "-t", f"{total:.2f}",
+         "-i", wav, "-af", af, "-ac", "2", "-t", f"{total:.2f}",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-profile:v", "high",
          "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", out],
         stdin=subprocess.PIPE)
