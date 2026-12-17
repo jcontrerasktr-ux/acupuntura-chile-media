@@ -1,0 +1,59 @@
+{
+ "tag": "TIP DEL JUEVES",
+ "hook": "3 pasos para *apagar* el día antes de dormir",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "cierre_texto": "Guarda y comparte esta historia",
+ "escenas": [
+  {
+   "voz": "¿Te cuesta soltar el día cuando llega la noche? Prueba estos tres pasos simples.",
+   "ilu": "tarjeta",
+   "icono": "moon",
+   "chip": "Tip del jueves",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Paso uno: baja las luces y deja el celular lejos de la cama, media hora antes.",
+   "ilu": "tarjeta",
+   "icono": "moon",
+   "chip": "Paso 1 · Baja la luz",
+   "callout": "Luz suave, sin pantallas",
+   "callout_tipo": "ok",
+   "guia": "quieta"
+  },
+  {
+   "voz": "Paso dos: prepara una infusión tibia, sin cafeína, y tómala con calma.",
+   "ilu": "taza",
+   "fondo": "verde",
+   "etiqueta": "Paso 2 · Infusión tibia",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Paso tres: respira lento. Inhala por la nariz y suelta el aire largo.",
+   "ilu": "tarjeta",
+   "icono": "wave",
+   "chip": "Paso 3 · Respira lento",
+   "cuenta": 5,
+   "guia": "quieta"
+  },
+  {
+   "voz": "Repite el ritual cada noche. La constancia ayuda más que la perfección.",
+   "ilu": "tarjeta",
+   "icono": "curve",
+   "chip": "Mismo ritual cada noche",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Si el insomnio es frecuente o nuevo, consulta a un profesional de salud.",
+   "ilu": "tarjeta",
+   "icono": "head",
+   "chip": "Consulta si persiste",
+   "guia": "quieta"
+  },
+  {
+   "voz": "Cada persona responde distinto. Agenda tu hora en AcupunturaChile.",
+   "ilu": "cierre"
+  }
+ ],
+ "voz_velocidad": 1.0
+}
