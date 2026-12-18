@@ -1,0 +1,15 @@
+{
+  "tag": "PUNTOS DE ACUPUNTURA · DIGESTIÓN",
+  "hook": "Califica tu *digestión* del 1 al 10",
+  "web": "acupuntura-chile.cl",
+  "voz_id": 28,
+  "voz_velocidad": 0.95,
+  "cierre_texto": "Guárdalo y envíaselo a alguien que come apurado",
+  "escenas": [
+    {"voz": "Califica tu digestión del 1 al 10. Ahora prueba este punto.", "ilu": "tarjeta", "icono": "body", "chip": "DEL 1 AL 10", "guia": "saluda"},
+    {"voz": "Zusanli, cuatro dedos bajo la rodilla, por fuera. Masajea suave en círculos y respira lento.", "ilu": "punto", "zona": "pierna", "puntos": ["Zusanli"], "etiqueta": "Medicina china", "fondo": "verde", "cuenta": 8},
+    {"voz": "En medicina china se usa como apoyo. Comer despacio y masticar bien también suma.", "ilu": "tarjeta", "icono": "leaf", "chip": "Hábito", "fondo": "verde", "guia": "quieta"},
+    {"voz": "Vuelve a calificar. Si la molestia es intensa o nueva, consulta.", "ilu": "tarjeta", "icono": "wave", "chip": "Importante", "guia": "quieta"},
+    {"voz": "Guárdalo y envíaselo a alguien que come apurado.", "ilu": "cierre"}
+  ]
+}
