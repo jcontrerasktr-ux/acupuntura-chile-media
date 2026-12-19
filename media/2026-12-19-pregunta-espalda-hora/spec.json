@@ -1,0 +1,17 @@
+{
+ "tag": "PREGUNTA DEL SÁBADO",
+ "hook": "¿A qué hora se te *tensa* la espalda?",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "cierre_texto": "Guarda y comparte esta historia",
+ "escenas": [
+  {"voz": "Pregunta del sábado: ¿a qué hora del día se te tensa la espalda o el cuello?", "ilu": "tarjeta", "icono": "body", "chip": "Espalda y cuello", "guia": "saluda"},
+  {"voz": "Para algunas personas ocurre en la mañana, apenas se sientan frente al computador.", "ilu": "tarjeta", "icono": "head", "chip": "En la mañana", "guia": "quieta"},
+  {"voz": "Otras lo notan después del almuerzo, o al final de la tarde, cuando el día pesa.", "ilu": "tarjeta", "icono": "curve", "chip": "En la tarde", "fondo": "calido", "guia": "quieta"},
+  {"voz": "Ponerte de pie, estirar suave y respirar un minuto cada tanto puede ayudar.", "ilu": "movimiento", "fondo": "verde"},
+  {"voz": "Si el dolor es intenso, nuevo o no se quita, consulta a un profesional de salud.", "ilu": "tarjeta", "icono": "wave", "chip": "Pon atención", "fondo": "calido", "guia": "quieta"},
+  {"voz": "Ahora tú: ¿a qué hora se te tensa? Respóndenos por mensaje directo.", "ilu": "tarjeta", "icono": "leaf", "chip": "Responde por mensaje", "guia": "saluda"},
+  {"voz": "En AcupunturaChile te leemos y evaluamos tu caso.", "ilu": "cierre"}
+ ],
+ "voz_velocidad": 0.95
+}
