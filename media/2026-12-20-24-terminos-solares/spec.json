@@ -1,0 +1,17 @@
+{
+  "tag": "MEDICINA CHINA · HISTORIA",
+  "hook": "¿Sabías que China divide el año en *24* partes?",
+  "web": "acupuntura-chile.cl",
+  "voz_id": 28,
+  "cierre_texto": "Guarda y comparte esta historia",
+  "escenas": [
+    {"voz": "¿Sabías que el calendario tradicional chino divide el año en veinticuatro partes?", "ilu": "yinyang", "etiqueta": "Historia", "guia": "saluda", "fondo": "calido"},
+    {"voz": "Se llaman los veinticuatro términos solares, y nacen de observar el movimiento del sol.", "ilu": "pergamino", "etiqueta": "Historia", "rotulo": "24 términos solares", "guia": "quieta"},
+    {"voz": "Cada término marca un cambio de la naturaleza: lluvias, calor, frío, cosechas.", "ilu": "pergamino", "etiqueta": "Calendario", "rotulo": "Observar la naturaleza", "guia": "quieta", "fondo": "verde"},
+    {"voz": "Según la tradición, el primero que se fijó fue el solsticio de invierno, llamado Dongzhi.", "ilu": "yinyang", "etiqueta": "Dongzhi", "rotulo": "Solsticio de invierno", "guia": "saluda", "fondo": "calido"},
+    {"voz": "En 2016, la UNESCO reconoció este sistema como patrimonio cultural inmaterial.", "ilu": "pergamino", "etiqueta": "UNESCO", "rotulo": "Patrimonio · 2016", "guia": "quieta"},
+    {"voz": "La medicina china conserva esa idea: mirar las estaciones y ajustar rutinas con calma.", "ilu": "yinyang", "etiqueta": "Medicina china", "guia": "saluda", "fondo": "verde"},
+    {"voz": "Conoce más en AcupunturaChile, y guarda esta historia.", "ilu": "cierre"}
+  ],
+  "voz_velocidad": 0.95
+}
