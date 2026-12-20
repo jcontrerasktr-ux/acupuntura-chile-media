@@ -340,7 +340,13 @@
    "subtipo": "pregunta-semana",
    "id_tema": "dolor-espalda-oficina",
    "resultado": "publicado media_id 18135976786837690 (video 38,4 s, URL GitHub Pages; pregunta: ¿a qué hora se te tensa la espalda o el cuello?, pausa de 1 minuto, aviso prudente)"
+  },
+  {
+   "fecha": "2026-12-20",
+   "tipo": "historia",
+   "subtipo": "dato-historico",
+   "id_tema": "historia-24-terminos-solares",
+   "resultado": "publicado media_id 18097275722204533 (video 41,3 s, URL GitHub Pages; los 24 términos solares y Dongzhi, UNESCO 2016; fuentes Wikipedia Solar term y UNESCO Hong Kong)"
   }
-
  ]
 }
