@@ -1,0 +1,68 @@
+{
+ "web": "acupuntura-chile.cl",
+ "laminas": [
+  {
+   "tipo": "portada",
+   "tag": "DATO EDUCATIVO",
+   "icono": "head",
+   "titulo": "¿Sabías que tu oreja es *un mapa*?",
+   "sub": "Desliza"
+  },
+  {
+   "tipo": "dato",
+   "tag": "HISTORIA",
+   "numero": "1957",
+   "unidad": "Lyon",
+   "texto": "El médico francés Paul Nogier publicó su primer mapa de la oreja y la comparó con un feto invertido.",
+   "fuente": "Revisión en PubMed Central",
+   "guia": "quieta"
+  },
+  {
+   "tipo": "dato",
+   "tag": "DATO",
+   "numero": "39",
+   "unidad": "puntos",
+   "texto": "de la oreja fueron adoptados en reuniones de la OMS entre 1982 y 1990.",
+   "fuente": "Revisión en PubMed Central",
+   "guia": "saluda"
+  },
+  {
+   "tipo": "paso",
+   "n": 1,
+   "icono": "head",
+   "titulo": "La idea del mapa",
+   "texto": "Según Nogier, el lóbulo se asocia a la cabeza y el resto de la oreja a otras zonas del cuerpo.",
+   "guia": "quieta"
+  },
+  {
+   "tipo": "paso",
+   "n": 2,
+   "icono": "body",
+   "titulo": "Mirada de la tradición",
+   "texto": "Según la medicina china, la oreja se vincula con todo el cuerpo.",
+   "guia": "saluda"
+  },
+  {
+   "tipo": "paso",
+   "n": 3,
+   "icono": "leaf",
+   "titulo": "Cómo se usa hoy",
+   "texto": "La auriculoterapia estimula puntos de la oreja con agujas finas o semillas, aplicadas por un profesional.",
+   "guia": "quieta"
+  },
+  {
+   "tipo": "paso",
+   "n": 4,
+   "icono": "wave",
+   "titulo": "Un apoyo, no una cura",
+   "texto": "Puede ayudar como complemento. No reemplaza una evaluación de salud.",
+   "guia": "saluda"
+  },
+  {
+   "tipo": "cierre",
+   "titulo": "Guárdalo y envíaselo a alguien curioso de la medicina china",
+   "texto": "Si el dolor es intenso o nuevo, consulta a un profesional de salud. En AcupunturaChile evaluamos tu caso y armamos un plan a tu medida.",
+   "guia": "quieta"
+  }
+ ]
+}
