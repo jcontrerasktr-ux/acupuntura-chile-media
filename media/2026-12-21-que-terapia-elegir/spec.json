@@ -1,0 +1,17 @@
+{
+  "tag": "TERAPIAS · TU PLAN",
+  "hook": "¿No sabes por *dónde* empezar a cuidarte?",
+  "web": "acupuntura-chile.cl",
+  "voz_id": 28,
+  "cierre_texto": "Guarda y comparte esta historia",
+  "escenas": [
+    {"voz": "¿Quieres cuidarte, pero no sabes con qué terapia partir? Es una duda muy común.", "ilu": "tarjeta", "icono": "body", "chip": "TU PRIMER PASO", "fondo": "calido", "guia": "saluda"},
+    {"voz": "Si lo que más sientes es estrés o mal dormir, la acupuntura puede ser un apoyo.", "ilu": "tarjeta", "icono": "moon", "chip": "Estrés y sueño", "fondo": "verde", "guia": "quieta"},
+    {"voz": "Si te cuesta moverte o cuidas tu postura, la kinesiología trabaja el movimiento.", "ilu": "tarjeta", "icono": "wave", "chip": "Movimiento", "guia": "quieta"},
+    {"voz": "Si hay tensión en espalda o cuello, el masaje terapéutico puede ayudarte a soltar.", "ilu": "tarjeta", "icono": "curve", "chip": "Tensión", "fondo": "calido", "guia": "saluda"},
+    {"voz": "Y si no estás segura, no te preocupes: en la primera sesión conversamos y evaluamos tu caso.", "ilu": "tarjeta", "icono": "leaf", "chip": "Evaluación", "fondo": "verde", "guia": "quieta"},
+    {"voz": "Atendemos en Santiago, Viña del Mar, La Serena, Talca y Curicó. Ante dolor intenso o nuevo, consulta a un profesional.", "ilu": "tarjeta", "icono": "head", "chip": "5 sedes", "guia": "saluda"},
+    {"voz": "Agenda tu hora en acupuntura-chile.cl y armamos un plan a tu medida.", "ilu": "cierre"}
+  ],
+  "voz_velocidad": 0.95
+}
