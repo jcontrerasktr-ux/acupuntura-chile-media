@@ -1,0 +1,17 @@
+{
+ "tag": "MITO O VERDAD",
+ "hook": "¿Todas las personas necesitan *las mismas sesiones*?",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "cierre_texto": "Guarda y comparte esta historia",
+ "escenas": [
+  {"voz": "Mito o verdad: todas las personas necesitan el mismo número de sesiones.", "ilu": "tarjeta", "icono": "wave", "chip": "MITO O VERDAD", "guia": "saluda"},
+  {"voz": "Mito: no existe un número mágico de sesiones que sirva para todos.", "ilu": "tarjeta", "icono": "curve", "chip": "MITO", "callout": "Un número igual para todos", "callout_tipo": "no", "fondo": "calido", "guia": "quieta"},
+  {"voz": "Verdad: cada cuerpo es distinto, y también cambia lo que te molesta y desde cuándo.", "ilu": "tarjeta", "icono": "body", "chip": "VERDAD", "callout": "Cada caso es distinto", "callout_tipo": "ok", "guia": "saluda"},
+  {"voz": "Por eso en la primera sesión conversamos y evaluamos tu caso con calma.", "ilu": "tarjeta", "icono": "head", "chip": "VERDAD", "callout": "Evaluación en la primera sesión", "callout_tipo": "ok", "fondo": "verde", "guia": "quieta"},
+  {"voz": "Después se arma un plan a tu medida, y se va ajustando según cómo te sientas.", "ilu": "tarjeta", "icono": "leaf", "chip": "VERDAD", "callout": "Plan a tu medida", "callout_tipo": "ok", "fondo": "verde", "guia": "saluda"},
+  {"voz": "La acupuntura es un apoyo complementario. Ante síntomas intensos o nuevos, consulta a un profesional de salud.", "ilu": "tarjeta", "icono": "moon", "chip": "Importante", "callout": "Consulta a un profesional", "callout_tipo": "ok", "fondo": "calido", "guia": "quieta"},
+  {"voz": "Escríbenos y agenda tu evaluación en AcupunturaChile.", "ilu": "cierre"}
+ ],
+ "voz_velocidad": 0.95
+}
