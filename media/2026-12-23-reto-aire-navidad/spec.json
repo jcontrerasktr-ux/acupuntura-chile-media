@@ -12,7 +12,17 @@
  "musica_vol": 0.55,
  "escenas": [
   {
-   "voz": "Reto de Navidad: ¿cuántos segundos aguantas el aire? Pruébalo ahora.",
+   "voz": "¿Cuántos segundos aguantas?",
+   "ilu": "arbol",
+   "cuenta": 2.2,
+   "cuenta_tipo": "sube",
+   "cuenta_escala": 13.7,
+   "cuenta_inicio": 0.3,
+   "chip": "RETO DE NAVIDAD",
+   "fondo": "verde"
+  },
+  {
+   "voz": "Es un reto de Navidad, y lo puedes probar ahora mismo.",
    "ilu": "arbol",
    "luces": 0.35,
    "chip": "RETO NAVIDEÑO",

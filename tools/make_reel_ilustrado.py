@@ -2218,7 +2218,7 @@ def ilu_arbol(t, lt, sc):
         _estrella(d, 400, sy, 40, (70, 100, 120, 255), (130, 170, 190, 255), 3 * SS)
     # reloj
     if sc.get("cuenta") and sc.get("cuenta_tipo") == "sube":
-        txt = str(int(seg))
+        txt = str(int(seg * float(sc.get("cuenta_escala", 1))))
         d.text(sp((400 - 18, 70)), txt, font=font(int(120 * SS)), fill=YEL + (255,), anchor="mm")
         d.text(sp((400 + 38 * len(txt) + 10, 100)), "seg", font=font(int(44 * SS)), fill=(255, 255, 255, 235), anchor="lm")
     if sc.get("etiqueta"):
@@ -2353,7 +2353,9 @@ def main():
         dur = OFF + len(x) / sr + (0.9 if e["ilu"] == "cierre" else 0.8)
         if e.get("cuenta"):   # pausa guiada: la cuenta regresiva corre después de la voz
             e["cuenta_desde"] = OFF + len(x) / sr + 0.2
-            dur = e["cuenta_desde"] + float(e["cuenta"]) + 0.3
+            if e.get("cuenta_inicio") is not None:      # adelanto (teaser): la cuenta corre junto con la voz
+                e["cuenta_desde"] = float(e["cuenta_inicio"])
+            dur = max(dur, e["cuenta_desde"] + float(e["cuenta"]) + 0.3) if e.get("cuenta_inicio") is not None else e["cuenta_desde"] + float(e["cuenta"]) + 0.3
         e["start"], e["end"] = t, t + max(3.2, dur)
         t = e["end"]
     total = t
@@ -2383,8 +2385,11 @@ def main():
                     ev.append((e["start"] + edades_t_oro(e), "ding", 0.32))
                 elif e["ilu"] == "arbol" and e.get("cuenta_tipo") == "sube":
                     ev.append((e["start"] + e["cuenta_desde"], "pop", 0.40))
-                    for kk in range(5, int(e["cuenta"]) + 1, 5):
+                    paso = 5.0 / float(e.get("cuenta_escala", 1))
+                    kk = paso
+                    while kk <= float(e["cuenta"]) + 1e-6:
                         ev.append((e["start"] + e["cuenta_desde"] + kk, "ding", 0.22))
+                        kk += paso
                     ev.append((e["start"] + e["cuenta_desde"] + float(e["cuenta"]), "cierre", 0.34))
                 elif e.get("resp_t") and e["ilu"] != "cierre":
                     ev.append((e["start"] + 0.45, "pop", 0.30))
