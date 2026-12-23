@@ -1,0 +1,75 @@
+{
+ "tag": "CUENTO DE MEDICINA CHINA",
+ "hook": "Un *tigre* abrió la boca, dice el cuento.",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "voz_velocidad": 0.95,
+ "cierre_texto": "Guarda y comparte este cuento",
+ "escenas": [
+  {
+   "voz": "Según el cuento, un tigre se acercó a un médico con la boca bien abierta.",
+   "ilu": "cuento",
+   "historia": "simiao",
+   "accion": "gancho",
+   "fondo": "calido"
+  },
+  {
+   "voz": "Es Sun Simiao, llamado el Rey de la Medicina, un médico de la China antigua.",
+   "ilu": "cuento",
+   "historia": "simiao",
+   "accion": "llega",
+   "etiqueta": "Médico de la China antigua"
+  },
+  {
+   "voz": "Cuenta la leyenda que, en la montaña, un tigre se le acercó y se echó frente a él.",
+   "ilu": "cuento",
+   "historia": "simiao",
+   "accion": "tigre",
+   "etiqueta": "La leyenda"
+  },
+  {
+   "voz": "Tenía un hueso atravesado en la garganta. Sun Simiao puso un anillo para mantener su boca abierta, y lo sacó.",
+   "ilu": "cuento",
+   "historia": "simiao",
+   "accion": "hueso",
+   "fondo": "calido",
+   "etiqueta": "El hueso"
+  },
+  {
+   "voz": "Dicen que el tigre asintió varias veces, como dando las gracias.",
+   "ilu": "cuento",
+   "historia": "simiao",
+   "accion": "gracias",
+   "etiqueta": "Gracias"
+  },
+  {
+   "voz": "Y que ese anillo se volvió una campanilla que llevaban quienes recogían hierbas.",
+   "ilu": "cuento",
+   "historia": "simiao",
+   "accion": "campana",
+   "fondo": "calido",
+   "etiqueta": "La campanilla"
+  },
+  {
+   "voz": "A él se le atribuye un texto sobre la sinceridad de los médicos: atender a todos por igual.",
+   "ilu": "cuento",
+   "historia": "simiao",
+   "accion": "libro",
+   "etiqueta": "Texto atribuido"
+  },
+  {
+   "voz": "La enseñanza del cuento: cuidar a cada persona con calma, respeto y sin hacer distinciones.",
+   "ilu": "cuento",
+   "historia": "simiao",
+   "accion": "moraleja",
+   "fondo": "verde",
+   "etiqueta": "La enseñanza",
+   "callout": "Trato igual para todos",
+   "callout_tipo": "ok"
+  },
+  {
+   "voz": "Es una historia antigua: ante una molestia, consulta a un profesional.",
+   "ilu": "cierre"
+  }
+ ]
+}

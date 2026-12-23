@@ -914,6 +914,7 @@ PJ = {
     "dong": dict(rl=(124, 176, 214), rd=(40, 82, 122), faja=((214, 170, 112), (132, 88, 52)), trim=(255, 226, 150)),
     "huatuo": dict(rl=(150, 130, 200), rd=(64, 48, 110), faja=((214, 170, 112), (132, 88, 52)), trim=(255, 226, 150)),
     "shennong": dict(rl=(120, 190, 110), rd=(40, 100, 60), faja=((214, 170, 112), (132, 88, 52)), trim=(255, 226, 150)),
+    "simiao": dict(rl=(236, 190, 96), rd=(150, 96, 36), faja=((120, 150, 110), (62, 88, 60)), trim=(255, 236, 170)),
     "wupu": dict(rl=(120, 190, 170), rd=(36, 100, 92), faja=((240, 206, 150), (160, 116, 66)), trim=(250, 224, 190)),
     "aldeano": dict(rl=(206, 156, 100), rd=(112, 74, 46), faja=((120, 150, 110), (62, 88, 60)), trim=(226, 200, 160)),
     "vecina": dict(rl=(190, 130, 180), rd=(98, 56, 104), faja=((240, 206, 150), (160, 116, 66)), trim=(250, 224, 190)),
@@ -946,7 +947,7 @@ def spr_torso(kind):
         fm2 = _msk(R)
         ImageDraw.Draw(fm2).polygon([_cc(R, *q) for q in [(-85, 80), (85, 80), (86, 98), (-86, 98)]], fill=255)
         im.alpha_composite(shaded(fm2, light=(255, 226, 130), dark=(190, 134, 36), r=4))
-    elif kind in ("doc", "dong", "huatuo", "shennong"):
+    elif kind in ("doc", "dong", "huatuo", "shennong", "simiao"):
         # morral de hierbas
         d.line([_cc(R, -38, -140), _cc(R, 52, 36)], fill=(120, 80, 48, 255), width=int(9 * K * SS))
         for ang, ln in ((100, 40), (70, 46), (125, 34)):
@@ -1008,7 +1009,7 @@ def spr_cabeza(kind, expr, ab=False, bl=False):
         # cara encima del pelo (frente)
         ell(0, cy + 4, 38, 40, SKIN_L, SKIN_D, 10)
         d = ImageDraw.Draw(im)
-    elif kind in ("dong", "aldeano", "vecina", "huatuo", "wupu", "shennong"):
+    elif kind in ("dong", "aldeano", "vecina", "huatuo", "wupu", "shennong", "simiao"):
         pelo = ((150, 146, 156), (70, 66, 76)) if kind == "huatuo" else ((84, 70, 76), (24, 18, 24))
         ell(0, cy - 30, 48, 36, pelo[0], pelo[1], 8)
         ell(0, cy - 66, 20, 18, pelo[0], pelo[1], 6)
@@ -1016,7 +1017,7 @@ def spr_cabeza(kind, expr, ab=False, bl=False):
             for sx in (-40, 40):
                 ell(sx, cy + 6, 12, 34, pelo[0], pelo[1], 5)
             ell(18, cy - 70, 7, 7, (255, 150, 150), (190, 60, 80), 2)
-        cinta = {"dong": ((255, 214, 96), (186, 130, 30)), "aldeano": ((200, 150, 100), (120, 80, 50)), "vecina": ((240, 206, 150), (160, 116, 66)), "huatuo": ((150, 110, 210), (70, 44, 120)), "wupu": ((96, 190, 120), (46, 120, 78)), "shennong": ((120, 200, 100), (46, 120, 60))}[kind]
+        cinta = {"dong": ((255, 214, 96), (186, 130, 30)), "aldeano": ((200, 150, 100), (120, 80, 50)), "vecina": ((240, 206, 150), (160, 116, 66)), "huatuo": ((150, 110, 210), (70, 44, 120)), "wupu": ((96, 190, 120), (46, 120, 78)), "shennong": ((120, 200, 100), (46, 120, 60)), "simiao": ((255, 214, 96), (186, 130, 30))}[kind]
         ell(0, cy - 48, 30, 6, cinta[0], cinta[1], 3)
         ell(0, cy + 4, 38, 40, SKIN_L, SKIN_D, 10)
         d = ImageDraw.Draw(im)
@@ -1092,7 +1093,7 @@ def spr_cabeza(kind, expr, ab=False, bl=False):
         d = ImageDraw.Draw(im)
         d.arc((C(-22, 10)[0], C(-22, 10)[1], C(0, 26)[0], C(0, 26)[1]), 200, 340, fill=(226, 226, 236, 255), width=int(5 * K * SS))
         d.arc((C(0, 10)[0], C(0, 10)[1], C(22, 26)[0], C(22, 26)[1]), 200, 340, fill=(226, 226, 236, 255), width=int(5 * K * SS))
-    elif kind in ("dong", "huatuo", "shennong"):
+    elif kind in ("dong", "huatuo", "shennong", "simiao"):
         bm2 = _msk(R)
         if kind == "huatuo":
             ImageDraw.Draw(bm2).polygon([C(-15, 32), C(15, 32), C(8, 66), C(0, 80), C(-8, 66)], fill=255)
@@ -1390,6 +1391,8 @@ def ilu_cuento(t, lt, sc):
         return ilu_huatuo(t, lt, sc)
     if sc.get("historia") == "shennong":
         return ilu_shennong(t, lt, sc)
+    if sc.get("historia") == "simiao":
+        return ilu_simiao(t, lt, sc)
     acc = sc.get("accion", "llega")
     dur = max(1.0, sc["end"] - sc["start"])
     u = lt / dur
@@ -2070,6 +2073,134 @@ def ilu_shennong(t, lt, sc):
         arbol(im, 695, 620, 0.9, frutos=False, sway=sway)
         pj("shennong", 400, aF=100 + 8 * math.sin(lt * 3), aB=-10, lean=-2, habla=u < 0.9)
         hoja_grande(im, 560, 400 + 8 * math.sin(lt * 2.5), 1.2)
+    if sc.get("etiqueta"):
+        label(ImageDraw.Draw(im), sc["etiqueta"], 210, 40)
+    return im
+
+def _boca_tigre(im, x, y, lt, abre=1.0, hueso=1.0, anillo=1.0):
+    """Boca abierta sobre la cabeza del tigre (misma posición que `tigre`), con hueso y anillo opcionales."""
+    hx, hy = x - 85, y - 32 + 22
+    d = ImageDraw.Draw(im)
+    rx, ry = 30 * abre, 24 * abre
+    if abre > 0.05:
+        d.ellipse((sp((hx - rx, hy - ry * 0.6)), sp((hx + rx, hy + ry * 1.2))), fill=(110, 28, 36, 255))
+        if abre > 0.5:
+            for ex in (-1, 1):
+                d.polygon([sp((hx + ex * 18, hy - 8)), sp((hx + ex * 9, hy - 8)), sp((hx + ex * 13, hy + 6))], fill=(255, 250, 236, 255))
+    if hueso > 0.05:
+        bx, by = hx - 4, hy + 4
+        thick(d, [(bx - 24 * hueso, by - 2), (bx + 24 * hueso, by + 4)], 9, (250, 244, 226, 255))
+        for sg in (-1, 1):
+            _elip(im, bx + sg * 26 * hueso, by + (1 + 3 * (sg > 0)) , 8, 8, (255, 250, 236), (214, 200, 170), 3)
+    if anillo > 0.05:
+        d = ImageDraw.Draw(im)
+        d.ellipse((sp((hx - 36 * anillo, hy - 20 * anillo)), sp((hx + 36 * anillo, hy + 30 * anillo))), outline=(214, 150, 70, 255), width=int(6 * SS))
+
+
+def campanilla(im, cx, cy, s=1.0, rot=0.0):
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    import math as _m
+    a = _m.radians(rot)
+    def R(px, py):
+        return (cx + s * (px * _m.cos(a) - py * _m.sin(a)), cy + s * (px * _m.sin(a) + py * _m.cos(a)))
+    top = R(0, -120)
+    d.line([sp(top), sp(R(0, -170))], fill=(214, 170, 60, 255), width=int(8 * SS))
+    d.ellipse((sp(R(-14, -190)), sp(R(14, -162))), outline=(255, 214, 90, 255), width=int(7 * SS))
+    pts = [R(-30, -110), R(30, -110), R(70, 40), R(100, 70), R(-100, 70), R(-70, 40)]
+    d.polygon([sp(q) for q in pts], fill=(222, 156, 70, 255), outline=(255, 226, 150, 255))
+    d.line([sp(R(-100, 70)), sp(R(100, 70))], fill=(255, 226, 150, 255), width=int(8 * SS))
+    d.ellipse((sp(R(-16, 66)), sp(R(16, 98))), fill=(150, 96, 40, 255))
+    im.alpha_composite(halo(lay, r=14, k=0.6))
+
+
+def ilu_simiao(t, lt, sc):
+    """"historia": "simiao". "accion": gancho | llega | tigre | hueso | gracias | campana | libro | moraleja."""
+    acc = sc.get("accion", "llega")
+    dur = max(1.0, sc["end"] - sc["start"])
+    u = lt / dur
+
+    def ph(a, b):
+        return max(0.0, min(1.0, (u - a) / (b - a)))
+
+    HIP = PISO - 122 * K
+    s9 = math.sin(lt * 9.0)
+    sway = 3 * math.sin(lt * 1.5)
+    im = new_canvas()
+    im.alpha_composite(_campo(False))
+    chispas(im, lt)
+
+    def pj(kind, x, **kw):
+        im.alpha_composite(personaje(kind, x, HIP, lt, **kw))
+
+    if acc == "gancho":
+        arbol(im, 110, 640, 0.8, frutos=False, sway=sway)
+        pj("simiao", 230, expr="sorpresa", aF=40, aB=-20, lean=-2, habla=lt < 2.0)
+        tigre(im, 590, 610, lt, correr=0.0)
+        _boca_tigre(im, 590, 610, lt, abre=rebote(ph(0.2, 0.4)), hueso=0, anillo=0)
+        pop_label(im, "¿Un tigre con la boca abierta?", 400, 150, ph(0.25, 0.4), size=30)
+        if u > 0.5:
+            exclama(im, 270, 300, lt, ph(0.5, 0.64))
+    elif acc == "llega":
+        uu = ease(lt / 2.4)
+        mov = lt < 2.4
+        for x in (110, 700):
+            arbol(im, x, 690, 0.8, frutos=False, sway=sway)
+        pj("simiao", -60 + 330 * uu, walk=1.0 if mov else 0.0, aF=28 * s9 if mov else 60, aB=-28 * s9 if mov else -8, lean=-3, habla=u > 0.7)
+        if mov:
+            polvo(im, -60 + 330 * uu, PISO - 4, lt)
+        pop_label(im, "Sun Simiao", 400, 175, ph(0.45, 0.6), size=34)
+        pop_label(im, "El Rey de la Medicina", 400, 255, ph(0.6, 0.75), fill=(255, 214, 90), size=28)
+    elif acc == "tigre":
+        arbol(im, 110, 620, 0.85, frutos=False, sway=sway)
+        arbol(im, 700, 560, 0.7, frutos=False, sway=sway)
+        va = ease(ph(0.1, 0.7))
+        pj("simiao", 220, expr="sorpresa", aF=30, aB=-24, lean=-4 * va, head=-4)
+        tigre(im, 980 - 400 * va, 610, lt, correr=1.0 if va < 1 else 0.0)
+        pop_label(im, "En la montaña", 400, 150, ph(0.05, 0.2), size=30)
+        pop_label(im, "Se acercó a él", 400, 235, ph(0.65, 0.8), fill=(255, 150, 60), fg=(255, 255, 255), size=28)
+    elif acc == "hueso":
+        arbol(im, 110, 620, 0.85, frutos=False, sway=sway)
+        tigre(im, 590, 610, lt, correr=0.0)
+        _boca_tigre(im, 590, 610, lt, abre=1.0, hueso=1.0 - ph(0.65, 0.85), anillo=rebote(ph(0.3, 0.45)) * (1.0 - ph(0.85, 0.95)))
+        mano = 70 + 55 * ph(0.25, 0.5)
+        pj("simiao", 255, aF=mano, aB=-18, lean=3 * ph(0.25, 0.5), habla=u < 0.25)
+        if u > 0.65:
+            d = ImageDraw.Draw(im)
+            bx, by = 470 - 150 * ph(0.65, 0.95), 505 - 60 * ph(0.65, 0.95)
+            thick(d, [(bx - 24, by), (bx + 24, by + 6)], 9, (250, 244, 226, 255))
+        pop_label(im, "Un hueso en la garganta", 400, 140, ph(0.05, 0.2), fill=(255, 110, 96), fg=(255, 255, 255), size=29)
+        pop_label(im, "Un anillo de cobre", 400, 225, ph(0.3, 0.45), size=29)
+    elif acc == "gracias":
+        arbol(im, 110, 620, 0.85, frutos=False, sway=sway)
+        asent = 10 * math.sin(lt * 5) * (1 if u < 0.8 else 0.3)
+        tigre(im, 590, 610 + asent, lt, correr=0.0)
+        pj("simiao", 255, aF=90 + 6 * math.sin(lt * 3), aB=-14, lean=-3, habla=True)
+        for j in range(4):
+            pp = (lt * 0.8 + j / 4) % 1.0
+            _elip(im, 480 + 20 * j + 10 * math.sin(pp * 6), 380 - 200 * pp, 11, 11, (255, 226, 120), (255, 170, 60), 3)
+        pop_label(im, "El tigre asintió", 400, 150, ph(0.1, 0.25), size=32)
+        pop_label(im, "Agradecido, dice el cuento", 400, 235, ph(0.55, 0.7), fill=(255, 150, 60), fg=(255, 255, 255), size=27)
+    elif acc == "campana":
+        k = rebote(ph(0.05, 0.3))
+        campanilla(im, 400, 400, 1.55 * k, rot=14 * math.sin(lt * 4.5) * (1 - 0.3 * u))
+        pop_label(im, "El anillo, hecho campanilla", 400, 150, ph(0.25, 0.4), size=29)
+        pop_label(im, "La llevaban quienes recogían hierbas", 400, 700, ph(0.55, 0.7), fill=(96, 190, 120), fg=(255, 255, 255), size=24)
+    elif acc == "libro":
+        for x in (105, 695):
+            arbol(im, x, 690, 0.85, frutos=False, sway=sway)
+        k = max(0.01, rebote(ph(0.06, 0.26)))
+        lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        dl = ImageDraw.Draw(lay)
+        dl.rounded_rectangle((sp((400 - 300 * k, 270 - 115 * k)), sp((400 + 300 * k, 270 + 115 * k))), 36 * SS, fill=(18, 16, 10, 240), outline=(214, 170, 60, 255), width=5 * SS)
+        dl.text(sp((400, 268)), "大醫精誠", font=ImageFont.truetype(CJK, int(110 * SS * min(1.1, k))), fill=(255, 214, 90, 255), anchor="mm")
+        im.alpha_composite(halo(lay, r=14, k=0.5))
+        pop_label(im, "Sinceridad de los grandes médicos", 400, 440, ph(0.3, 0.45), size=26)
+        pop_label(im, "Atender a todos por igual", 400, 515, ph(0.55, 0.68), fill=(96, 190, 120), fg=(255, 255, 255), size=27)
+    else:                                             # moraleja
+        arbol(im, 105, 620, 0.9, frutos=False, sway=sway)
+        arbol(im, 695, 620, 0.9, frutos=False, sway=sway)
+        pj("simiao", 400, aF=100 + 8 * math.sin(lt * 3), aB=-10, lean=-2, habla=u < 0.9)
     if sc.get("etiqueta"):
         label(ImageDraw.Draw(im), sc["etiqueta"], 210, 40)
     return im
