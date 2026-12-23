@@ -2142,8 +2142,106 @@ def ilu_edades(t, lt, sc):
     return im
 
 
+# ---------------------------------------------------------------- Navidad: árbol que se enciende mientras corre el reloj
+_ADORNOS = [(400, 260, "oro"), (350, 335, "rojo"), (452, 345, "azul"), (310, 420, "azul"), (400, 405, "oro"), (490, 430, "rojo"),
+            (270, 505, "rojo"), (352, 500, "oro"), (448, 515, "azul"), (535, 505, "oro"), (230, 600, "oro"), (320, 590, "azul"),
+            (405, 610, "rojo"), (495, 595, "oro"), (580, 612, "azul")]
+_COL = {"oro": (255, 205, 80), "rojo": (255, 96, 96), "azul": (110, 190, 255)}
+
+
+def _estrella(d, cx, cy, r, fill, outline=None, w=0):
+    pts = []
+    for i in range(10):
+        ang = -math.pi / 2 + i * math.pi / 5
+        rr = r if i % 2 == 0 else r * 0.45
+        pts.append(sp((cx + rr * math.cos(ang), cy + rr * math.sin(ang))))
+    d.polygon(pts, fill=fill, outline=outline, width=w)
+
+
+def ilu_arbol(t, lt, sc):
+    """Árbol de Navidad propio. 'luces': 0..1 (fijo) o, con "cuenta" y "cuenta_tipo": "sube", se enciende con el reloj."""
+    im = Image.new("RGBA", (CW * SS, CH * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    u = rebote(lt / 0.7)
+    seg = 0.0
+    if sc.get("cuenta") and sc.get("cuenta_tipo") == "sube":
+        total = float(sc["cuenta"])
+        seg = max(0.0, min(total, lt - sc["cuenta_desde"]))
+        frac = seg / total
+    else:
+        frac = float(sc.get("luces", 0.0))
+    N = len(_ADORNOS)
+    orden = sorted(range(N), key=lambda i: -_ADORNOS[i][1])
+    encendidos = {orden[k] for k in range(int(frac * N + 1e-6))}
+    sc_y = 0.82 + 0.18 * u
+    def Y(y):
+        return 420 + (y - 420) * sc_y
+    # tronco y capas
+    d.rounded_rectangle((sp((372, Y(668))), sp((428, Y(745)))), 10 * SS, fill=(118, 78, 46, 255))
+    for (ay, by, hw, col, rim) in ((196, 385, 155, (30, 128, 78), (80, 190, 120)), (285, 525, 200, (24, 112, 70), (70, 176, 112)), (390, 680, 252, (18, 96, 62), (60, 160, 100))):
+        poly = [sp((400, Y(ay))), sp((400 + hw, Y(by))), sp((400 - hw, Y(by)))]
+        d.polygon(poly, fill=col + (255,))
+        d.line(poly + [poly[0]], fill=rim + (255,), width=4 * SS, joint="curve")
+    # guirnalda
+    for k, (y0, hw) in enumerate(((330, 92), (445, 140), (565, 190))):
+        pts = [sp((400 - hw + 2 * hw * i / 24, Y(y0 + 26 * math.sin(math.pi * i / 24) ** 1 + 0))) for i in range(25)]
+        d.line(pts, fill=(255, 226, 150, 200), width=5 * SS, joint="curve")
+    # adornos
+    glow = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    for i, (x, y, c) in enumerate(_ADORNOS):
+        yy = Y(y)
+        if i in encendidos:
+            col = _COL[c]
+            gd.ellipse((sp((x - 38, yy - 38)), sp((x + 38, yy + 38))), fill=col + (150,))
+    im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(14 * SS)))
+    d = ImageDraw.Draw(im)
+    for i, (x, y, c) in enumerate(_ADORNOS):
+        yy = Y(y)
+        pulso = 1 + (0.10 * math.sin(lt * 6 + i) if i in encendidos else 0)
+        r = 17 * pulso
+        if i in encendidos:
+            d.ellipse((sp((x - r, yy - r)), sp((x + r, yy + r))), fill=_COL[c] + (255,), outline=(255, 255, 255, 255), width=2 * SS)
+            d.ellipse((sp((x - r * 0.45, yy - r * 0.55)), sp((x - r * 0.05, yy - r * 0.15))), fill=(255, 255, 255, 200))
+        else:
+            d.ellipse((sp((x - r, yy - r)), sp((x + r, yy + r))), fill=(40, 86, 70, 255), outline=(90, 140, 120, 255), width=2 * SS)
+    # estrella
+    sy = Y(178)
+    if frac >= 0.999:
+        pulso = 1 + 0.12 * math.sin(lt * 7)
+        g = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        ImageDraw.Draw(g).ellipse((sp((400 - 90, sy - 90)), sp((400 + 90, sy + 90))), fill=(255, 214, 90, 200))
+        im.alpha_composite(g.filter(ImageFilter.GaussianBlur(22 * SS)))
+        d = ImageDraw.Draw(im)
+        _estrella(d, 400, sy, 44 * pulso, (255, 214, 70, 255), (255, 246, 190, 255), 3 * SS)
+    else:
+        _estrella(d, 400, sy, 40, (70, 100, 120, 255), (130, 170, 190, 255), 3 * SS)
+    # reloj
+    if sc.get("cuenta") and sc.get("cuenta_tipo") == "sube":
+        txt = str(int(seg))
+        d.text(sp((400 - 18, 70)), txt, font=font(int(120 * SS)), fill=YEL + (255,), anchor="mm")
+        d.text(sp((400 + 38 * len(txt) + 10, 100)), "seg", font=font(int(44 * SS)), fill=(255, 255, 255, 235), anchor="lm")
+    if sc.get("etiqueta"):
+        label(ImageDraw.Draw(im), sc["etiqueta"], 190, 40)
+    return im
+
+
+def nieve_layer(tt, n=70):
+    """Copos que caen (determinista según el tiempo), para todo el video."""
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    rng = np.random.default_rng(7)
+    xs, ys, vs, rs, ph = rng.random(n), rng.random(n), 70 + 140 * rng.random(n), 2 + 6 * rng.random(n), rng.random(n) * 6.28
+    for i in range(n):
+        y = (ys[i] * H + vs[i] * tt) % (H + 20) - 10
+        x = (xs[i] * W + 28 * math.sin(tt * 0.9 + ph[i])) % W
+        r = rs[i]
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, int(120 + 100 * (r / 8))))
+    return lay
+
+
 ILU = {"cuento": ilu_cuento, "taza": ilu_taza, "moxa": ilu_moxa, "ventosas": ilu_ventosas, "agujas": ilu_agujas, "punto": ilu_punto, "columna": ilu_columna, "movimiento": ilu_movimiento, "meridianos": ilu_meridianos,
-       "pergamino": ilu_pergamino, "edades": ilu_edades, "yinyang": ilu_yinyang, "tarjeta": ilu_tarjeta}
+       "pergamino": ilu_pergamino, "edades": ilu_edades, "arbol": ilu_arbol, "yinyang": ilu_yinyang, "tarjeta": ilu_tarjeta}
 
 
 # ---------------------------------------------------------------- subtítulos
@@ -2283,6 +2381,11 @@ def main():
                 if e["ilu"] == "edades":
                     ev.append((e["start"] + 0.35, "pop", 0.38))
                     ev.append((e["start"] + edades_t_oro(e), "ding", 0.32))
+                elif e["ilu"] == "arbol" and e.get("cuenta_tipo") == "sube":
+                    ev.append((e["start"] + e["cuenta_desde"], "pop", 0.40))
+                    for kk in range(5, int(e["cuenta"]) + 1, 5):
+                        ev.append((e["start"] + e["cuenta_desde"] + kk, "ding", 0.22))
+                    ev.append((e["start"] + e["cuenta_desde"] + float(e["cuenta"]), "cierre", 0.34))
                 elif e.get("resp_t") and e["ilu"] != "cierre":
                     ev.append((e["start"] + 0.45, "pop", 0.30))
                     ev.append((e["start"] + e["resp_t"], "ding", 0.30))
@@ -2314,6 +2417,7 @@ def main():
          "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", out],
         stdin=subprocess.PIPE)
     logo_l = logo(420)
+    logo_s = logo(300)
     web_l = text_layer(web, 46, color=YEL, bold=False, maxw=800)
     save_l = text_layer(spec.get("cierre_texto", "Guarda y comparte este Reel"), 40, maxw=800)
     aviso = text_layer("Ante síntomas intensos o nuevos, consulta a un profesional de salud", 30, color=(205, 222, 236), bold=False, maxw=860, line_h=1.2)
@@ -2327,6 +2431,10 @@ def main():
         a_in = ease(lt / 0.45)
         a_out = min(1.0, (sc["end"] - tt) / 0.3) if sc is not escenas[-1] else 1.0
         al = a_in * a_out
+        if spec.get("nieve"):
+            f.alpha_composite(nieve_layer(tt))
+        if spec.get("logo_arriba") and sc["ilu"] != "cierre":
+            paste_center(f, logo_s, 175, ease(tt / 0.5) * a_out)
         paste_center(f, tag, 330, ease(tt / 0.5))
         paste_center(f, caption_layer(sc["words"], sc["starts"], lt), 520, al)
         if sc["ilu"] == "cierre":
@@ -2347,7 +2455,7 @@ def main():
                 qm = text_layer("?", 320, color=YEL, maxw=400, stroke=0)
                 qm = qm.resize((max(2, int(qm.width * uq * (1 + 0.07 * math.sin(lt * 7)))), max(2, int(qm.height * uq * (1 + 0.07 * math.sin(lt * 7))))), Image.LANCZOS)
                 ill.alpha_composite(qm, (int(CW * SS * 0.84 - qm.width / 2), int(CH * SS * 0.30 - qm.height / 2)))
-            if sc.get("cuenta") and lt >= sc["cuenta_desde"]:
+            if sc.get("cuenta") and sc.get("cuenta_tipo") != "sube" and lt >= sc["cuenta_desde"]:
                 ill = con_cuenta(ill, lt - sc["cuenta_desde"], float(sc["cuenta"]))
             # motion graphics: entrada con rebote, zoom lento de cámara y barrido de luz al cambiar de escena
             s = ((1.0 if sc["ilu"] == "cuento" else 0.80 + 0.20 * rebote(lt / 0.6))) * (1 + 0.045 * lt / max(1.0, sc["end"] - sc["start"]))

@@ -1,0 +1,82 @@
+{
+ "tag": "NAVIDAD · RESPIRACIÓN",
+ "hook": "¿Cuántos segundos *aguantas* el aire?",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "voz_velocidad": 0.97,
+ "cierre_texto": "Feliz Navidad · guarda y comparte",
+ "nieve": true,
+ "logo_arriba": true,
+ "sfx": true,
+ "musica": true,
+ "musica_vol": 0.55,
+ "escenas": [
+  {
+   "voz": "Reto de Navidad: ¿cuántos segundos aguantas el aire? Pruébalo ahora.",
+   "ilu": "arbol",
+   "luces": 0.35,
+   "chip": "RETO NAVIDEÑO",
+   "fondo": "verde",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Siéntate cómodo y respira normal. No tomes aire de más ni hagas respiraciones forzadas.",
+   "ilu": "tarjeta",
+   "icono": "wave",
+   "chip": "ANTES DE EMPEZAR",
+   "callout": "Respira normal, sin forzar",
+   "callout_tipo": "ok",
+   "fondo": "calido",
+   "guia": "quieta"
+  },
+  {
+   "voz": "Si te mareas o sientes molestia, suelta y respira normal. Nunca lo hagas manejando ni en el agua.",
+   "ilu": "tarjeta",
+   "icono": "body",
+   "chip": "TU SEGURIDAD",
+   "callout": "Si te mareas, suelta",
+   "callout_tipo": "info",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Listo: toma aire normal y aguanta. Yo cuento. Empieza ahora.",
+   "ilu": "arbol",
+   "cuenta": 30,
+   "cuenta_tipo": "sube",
+   "fondo": "verde"
+  },
+  {
+   "voz": "Suelta el aire con calma. ¿Cuántos segundos fueron? Anota tu marca de hoy.",
+   "ilu": "arbol",
+   "luces": 1.0,
+   "chip": "TU MARCA",
+   "callout": "Anota tus segundos",
+   "callout_tipo": "ok",
+   "fondo": "calido",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Respirar bien también se entrena. En kinesiología trabajamos tu respiración con ejercicios guiados.",
+   "ilu": "tarjeta",
+   "icono": "wave",
+   "chip": "KINESIOLOGÍA",
+   "callout": "Ejercicios para tu respiración",
+   "callout_tipo": "ok",
+   "guia": "quieta"
+  },
+  {
+   "voz": "Y la acupuntura puede ser un apoyo complementario para tu bienestar respiratorio.",
+   "ilu": "tarjeta",
+   "icono": "leaf",
+   "chip": "ACUPUNTURA",
+   "callout": "Apoyo complementario",
+   "callout_tipo": "ok",
+   "fondo": "verde",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Es un reto informal, no un examen médico. Feliz Navidad desde AcupunturaChile. Agenda tu hora.",
+   "ilu": "cierre"
+  }
+ ]
+}
