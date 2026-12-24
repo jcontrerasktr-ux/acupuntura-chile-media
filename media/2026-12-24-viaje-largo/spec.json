@@ -1,0 +1,17 @@
+{
+ "tag": "TIP DEL JUEVES",
+ "hook": "3 pasos para cuidar tu *espalda* en un viaje largo",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "cierre_texto": "Guarda y comparte esta historia",
+ "escenas": [
+  {"voz": "¿Viajas estas fiestas por varias horas? Te dejo tres pasos para cuidar tu espalda en el camino.", "ilu": "columna", "etiqueta": "Tip del jueves", "guia": "saluda"},
+  {"voz": "Paso uno: haz una parada cada dos horas, si puedes. Baja, camina unos minutos y cambia de posición.", "ilu": "movimiento", "etiqueta": "Paso 1 · Parada y camina", "guia": "quieta"},
+  {"voz": "Paso dos: al bajar, lleva los hombros atrás y abajo, y respira lento tres veces.", "ilu": "movimiento", "etiqueta": "Paso 2 · Hombros", "guia": "saluda"},
+  {"voz": "Paso tres: toma agua y apoya bien la espalda en el asiento, con los pies firmes.", "ilu": "tarjeta", "icono": "body", "chip": "Paso 3 · Agua y apoyo", "guia": "quieta"},
+  {"voz": "Si manejas, la parada también te ayuda a descansar la vista y a estar más atento.", "ilu": "tarjeta", "icono": "leaf", "chip": "Viaja con calma", "guia": "saluda"},
+  {"voz": "Si tu dolor es intenso o nuevo, consulta a un profesional de salud.", "ilu": "tarjeta", "icono": "head", "chip": "Consulta si es intenso", "guia": "quieta"},
+  {"voz": "Cada persona responde distinto. Feliz Navidad de parte de AcupunturaChile.", "ilu": "cierre"}
+ ],
+ "voz_velocidad": 0.95
+}
