@@ -1,0 +1,55 @@
+{
+ "tag": "MEDICINA CHINA · PAUSA GUIADA",
+ "hook": "¿Cansado a media tarde? Haz esta *pausa* de 30 segundos",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "voz_velocidad": 0.95,
+ "cierre_texto": "Guárdalo y envíaselo a alguien que termina el día agotado",
+ "escenas": [
+  {
+   "voz": "¿Cansado a media tarde? Haz esta pausa de treinta segundos.",
+   "ilu": "tarjeta",
+   "icono": "wave",
+   "chip": "30 SEGUNDOS",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Suelta los hombros. Inhala lento por la nariz.",
+   "ilu": "tarjeta",
+   "icono": "body",
+   "chip": "INHALA",
+   "callout": "Hombros sueltos",
+   "callout_tipo": "ok",
+   "fondo": "verde",
+   "cuenta": 4,
+   "guia": "quieta"
+  },
+  {
+   "voz": "Exhala despacio, sin forzar.",
+   "ilu": "tarjeta",
+   "icono": "moon",
+   "chip": "EXHALA",
+   "callout": "Sin forzar",
+   "callout_tipo": "ok",
+   "cuenta": 4,
+   "guia": "quieta"
+  },
+  {
+   "voz": "Según la medicina china, el Qi es la energía que circula por el cuerpo.",
+   "ilu": "meridianos",
+   "etiqueta": "Medicina china",
+   "fondo": "calido"
+  },
+  {
+   "voz": "Es un apoyo, no reemplaza una evaluación. Si es intenso o nuevo, consulta.",
+   "ilu": "tarjeta",
+   "icono": "leaf",
+   "chip": "Importante",
+   "guia": "quieta"
+  },
+  {
+   "voz": "Guárdalo y envíaselo a alguien que termina el día agotado.",
+   "ilu": "cierre"
+  }
+ ]
+}
