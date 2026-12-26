@@ -1,0 +1,17 @@
+{
+ "tag": "PREGUNTA DEL SÁBADO",
+ "hook": "¿Cómo has *dormido* en estas fiestas?",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "cierre_texto": "Guarda y comparte esta historia",
+ "escenas": [
+  {"voz": "Pregunta del sábado: ¿cómo has dormido en estos días de fiestas?", "ilu": "tarjeta", "icono": "moon", "chip": "Sueño y fiestas", "guia": "saluda"},
+  {"voz": "Con cenas tardías, visitas y horarios cambiados, la rutina de sueño se mueve bastante.", "ilu": "tarjeta", "icono": "curve", "chip": "Rutina distinta", "fondo": "calido", "guia": "quieta"},
+  {"voz": "Algunas personas se acuestan muy tarde. Otras despiertan en la madrugada y cuesta volver a dormir.", "ilu": "tarjeta", "icono": "head", "chip": "Despertares", "guia": "quieta"},
+  {"voz": "Volver a una hora parecida cada noche, bajar las luces y respirar lento puede ayudar.", "ilu": "tarjeta", "icono": "leaf", "chip": "Rutina suave", "fondo": "verde"},
+  {"voz": "Si el mal dormir se repite por semanas, conversa con un profesional de salud.", "ilu": "tarjeta", "icono": "wave", "chip": "Pon atención", "fondo": "calido", "guia": "quieta"},
+  {"voz": "Ahora tú: ¿cómo ha estado tu sueño? Respóndenos por mensaje directo.", "ilu": "tarjeta", "icono": "moon", "chip": "Responde por mensaje", "guia": "saluda"},
+  {"voz": "En AcupunturaChile te leemos y evaluamos tu caso.", "ilu": "cierre"}
+ ],
+ "voz_velocidad": 0.95
+}
