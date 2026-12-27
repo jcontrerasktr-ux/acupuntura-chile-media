@@ -1,0 +1,17 @@
+{
+ "tag": "TIP DE DESCANSO",
+ "hook": "¿Cómo despides este *año* con calma?",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "cierre_texto": "Guarda y comparte esta historia",
+ "escenas": [
+  {"voz": "Se acaba el año y la cabeza va a mil. ¿Cómo lo despides con calma?", "ilu": "tarjeta", "icono": "moon", "chip": "Fin de año", "guia": "saluda"},
+  {"voz": "Según la medicina china, el invierno es una estación para guardar energía y bajar el ritmo.", "ilu": "yinyang", "etiqueta": "Medicina china", "guia": "quieta", "fondo": "calido"},
+  {"voz": "Primero, tómate cinco minutos en silencio, sin pantallas, con una bebida tibia.", "ilu": "tarjeta", "icono": "leaf", "chip": "Cinco minutos", "guia": "quieta", "fondo": "verde"},
+  {"voz": "Segundo, respira lento: inhala por la nariz y suelta el aire despacio, varias veces.", "ilu": "tarjeta", "icono": "wave", "chip": "Respira lento", "guia": "saluda"},
+  {"voz": "Tercero, anota tres cosas del año que quieres agradecer y una que prefieres soltar.", "ilu": "pergamino", "etiqueta": "Cierre del año", "rotulo": "3 gracias · 1 soltar", "guia": "quieta", "fondo": "calido"},
+  {"voz": "Es un gesto simple de descanso. Si el cansancio o el dolor persisten, consulta a un profesional.", "ilu": "tarjeta", "icono": "body", "chip": "Escucha tu cuerpo", "guia": "quieta"},
+  {"voz": "Conoce más en AcupunturaChile, y guarda esta historia.", "ilu": "cierre"}
+ ],
+ "voz_velocidad": 0.95
+}
