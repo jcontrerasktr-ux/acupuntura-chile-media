@@ -403,6 +403,20 @@
    "subtipo": "servicios-empresas",
    "id_tema": "enfoque-integral",
    "resultado": "publicado media_id 18003639186101079 (video 43,0 s, URL GitHub Pages; terapias del centro para empezar 2027, 5 sedes, plan a tu medida y programas para empresas; otro ángulo)"
+  },
+  {
+   "fecha": "2026-12-21",
+   "tipo": "carrusel",
+   "subtipo": "dato-educativo",
+   "id_tema": "auriculoterapia",
+   "resultado": "publicado media_id 17923182408555809 (8 láminas, URLs raw; la oreja como mapa; fuente PubMed Central; registrado tarde el 28 dic)"
+  },
+  {
+   "fecha": "2026-12-28",
+   "tipo": "carrusel",
+   "subtipo": "guia",
+   "id_tema": "habitos-suaves-2027",
+   "resultado": "publicado media_id 18143553886655007 (9 láminas, URLs raw; 5 hábitos suaves para 2027; fuente OPS/OMS Chile, 14 dic 2020)"
   }
  ]
 }
