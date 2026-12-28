@@ -1,0 +1,65 @@
+{
+ "tag": "SERVICIOS · 2027",
+ "hook": "¿Qué *terapias* tenemos para tu 2027?",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "cierre_texto": "Guarda y comparte esta historia",
+ "escenas": [
+  {
+   "voz": "Se viene un año nuevo. ¿Sabes qué terapias hay en AcupunturaChile?",
+   "ilu": "tarjeta",
+   "icono": "leaf",
+   "chip": "Año nuevo",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Acupuntura y medicina china, con una tradición de siglos.",
+   "ilu": "yinyang",
+   "etiqueta": "Medicina china",
+   "guia": "quieta",
+   "fondo": "calido"
+  },
+  {
+   "voz": "Kinesiología, osteopatía y quiropraxia, para el movimiento y la postura.",
+   "ilu": "columna",
+   "etiqueta": "Cuerpo y movimiento",
+   "guia": "quieta"
+  },
+  {
+   "voz": "Masaje terapéutico y auriculoterapia, como apoyo para soltar tensión.",
+   "ilu": "tarjeta",
+   "icono": "body",
+   "chip": "Masaje y auriculoterapia",
+   "guia": "saluda",
+   "fondo": "verde"
+  },
+  {
+   "voz": "Atendemos en Santiago, Viña del Mar, La Serena, Talca y Curicó.",
+   "ilu": "pergamino",
+   "etiqueta": "Sedes",
+   "rotulo": "5 sedes en Chile",
+   "guia": "quieta",
+   "fondo": "calido"
+  },
+  {
+   "voz": "Cada persona responde distinto: evaluamos tu caso y armamos un plan a tu medida.",
+   "ilu": "tarjeta",
+   "icono": "head",
+   "chip": "Plan a tu medida",
+   "guia": "saluda"
+  },
+  {
+   "voz": "Y también tenemos programas de bienestar para empresas.",
+   "ilu": "tarjeta",
+   "icono": "wave",
+   "chip": "Empresas",
+   "guia": "quieta",
+   "fondo": "verde"
+  },
+  {
+   "voz": "Agenda tu hora en acupuntura-chile.cl y empieza el año cuidándote.",
+   "ilu": "cierre"
+  }
+ ],
+ "voz_velocidad": 0.95
+}
