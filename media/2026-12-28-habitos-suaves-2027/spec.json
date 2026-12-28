@@ -1,0 +1,14 @@
+{
+ "web": "acupuntura-chile.cl",
+ "laminas": [
+  {"tipo":"portada","tag":"GUÍA PARA GUARDAR","icono":"wave","titulo":"2027: *5 hábitos suaves* para moverte más","sub":"Desliza"},
+  {"tipo":"dato","tag":"DATO","numero":"150 a 300","tam":130,"unidad":"minutos por semana","texto":"de actividad física moderada recomienda la OMS a adultos de 18 a 64 años.","fuente":"OPS/OMS Chile, 14 de diciembre de 2020","guia":"saluda"},
+  {"tipo":"dato","tag":"DATO","numero":"2 días","tam":150,"unidad":"por semana","texto":"de fortalecimiento muscular recomienda la OMS, y limitar el tiempo sentado.","fuente":"OPS/OMS Chile, 14 de diciembre de 2020","guia":"quieta"},
+  {"tipo":"paso","n":1,"icono":"wave","titulo":"Camina 10 minutos","texto":"Después del almuerzo o al llegar a casa. Suma de a poco, a tu ritmo.","guia":"saluda"},
+  {"tipo":"paso","n":2,"icono":"body","titulo":"Una pausa cada hora","texto":"Si trabajas sentado, párate, mueve cuello y hombros y respira lento.","guia":"quieta"},
+  {"tipo":"paso","n":3,"icono":"body","titulo":"Fortalece 2 días","texto":"Sentadillas apoyadas en una silla o pasos de escalera, sin dolor y con calma.","guia":"saluda"},
+  {"tipo":"paso","n":4,"icono":"leaf","titulo":"Elige lo que disfrutes","texto":"Caminar, bailar o andar en bicicleta. Lo mejor es lo que puedas mantener.","guia":"quieta"},
+  {"tipo":"paso","n":5,"icono":"moon","titulo":"Cierra el día con calma","texto":"Baja las pantallas y respira lento unos minutos antes de dormir.","guia":"saluda"},
+  {"tipo":"cierre","titulo":"Guárdalo y envíaselo a quien quiere empezar 2027 con calma","texto":"Esto es orientación general y no reemplaza una evaluación de salud. Si tienes dolor intenso o nuevo, consulta a un profesional.","guia":"quieta"}
+ ]
+}
