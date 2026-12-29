@@ -1,0 +1,197 @@
+{
+ "formato": "tv",
+ "recorte": [
+  0,
+  38,
+  598,
+  282
+ ],
+ "panel_y": 500,
+ "panel_h": 840,
+ "fuentes": {
+  "tv": "/mnt/user-data/uploads/0098455e-b96c-4f27-946c-1b2a8fa36528.mov"
+ },
+ "web": "acupuntura-chile.cl",
+ "sfx": true,
+ "musica": true,
+ "musica_vol": 0.32,
+ "cierre": {
+  "texto": "Guárdalo y envíaselo a alguien que lo necesite",
+  "linea": "Agenda tu hora en acupuntura-chile.cl",
+  "dur": 3.4
+ },
+ "tag": "MEDICINA CHINA",
+ "hook": "¿Salto en *bungee* o bajada de la montaña?",
+ "aviso": "Contenido educativo · no reemplaza una evaluación de salud",
+ "gancho": {
+  "titulo": "¿Salto en *bungee* o bajada lenta?",
+  "chip": "Menopausia vs andropausia",
+  "hasta": 4.6
+ },
+ "segmentos": [
+  {
+   "id": "a",
+   "fuente": "tv",
+   "ini": 389.05,
+   "fin": 394.14,
+   "texto": "Y en el caso de los hombres tenemos la andropausia.",
+   "pausa": 0.12,
+   "planos": [
+    {
+     "t": 0.0,
+     "zoom": [
+      1.25,
+      1.5
+     ],
+     "cx": 0.55,
+     "cy": 0.34
+    }
+   ],
+   "etiquetas": [
+    {
+     "desde": 0.6,
+     "hasta": 4.6,
+     "texto": "Andropausia",
+     "tipo": "info",
+     "y": 1250
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "fuente": "tv",
+   "ini": 394.75,
+   "fin": 402.74,
+   "texto": "en el cual nuestra testosterona empieza a bajar, pero en forma muy paulatina, de a poco.",
+   "pausa": 0.12,
+   "planos": [
+    {
+     "t": 0.0,
+     "zoom": [
+      1.4,
+      1.55
+     ],
+     "cx": 0.55,
+     "cy": 0.34
+    },
+    {
+     "t": 4.0,
+     "zoom": [
+      1.75,
+      1.6
+     ],
+     "cx": 0.55,
+     "cy": 0.3,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "id": "c",
+   "fuente": "tv",
+   "ini": 404.54,
+   "fin": 412.05,
+   "texto": "Uno podría decir que, por ejemplo, cuando llegue este periodo de la menopausia, para la mujer es como un salto en bungee.",
+   "pausa": 0.12,
+   "planos": [
+    {
+     "t": 0.0,
+     "zoom": [
+      1.3,
+      1.5
+     ],
+     "cx": 0.55,
+     "cy": 0.34,
+     "destello": true
+    },
+    {
+     "t": 3.6,
+     "zoom": [
+      1.7,
+      1.6
+     ],
+     "cx": 0.55,
+     "cy": 0.3,
+     "fuerte": true
+    }
+   ],
+   "etiquetas": [
+    {
+     "desde": 3.2,
+     "hasta": 7.0,
+     "texto": "Mujer: salto en bungee",
+     "tipo": "info",
+     "y": 1250
+    }
+   ]
+  },
+  {
+   "id": "d",
+   "fuente": "tv",
+   "ini": 413.62,
+   "fin": 418.55,
+   "texto": "Un poco más violento, más brusco. Son muchos cambios.",
+   "pausa": 0.12,
+   "planos": [
+    {
+     "t": 0.0,
+     "zoom": [
+      1.45,
+      1.3
+     ],
+     "cx": 0.55,
+     "cy": 0.34
+    },
+    {
+     "t": 3.0,
+     "zoom": [
+      1.3,
+      1.6
+     ],
+     "cx": 0.55,
+     "cy": 0.34,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "id": "e",
+   "fuente": "tv",
+   "ini": 418.55,
+   "fin": 427.37,
+   "texto": "En el caso del hombre, es una bajada más lenta. Vas bajando, ¿cierto?, una bajada más lenta de la montaña, por así decir.",
+   "pausa": 0.12,
+   "planos": [
+    {
+     "t": 0.0,
+     "zoom": [
+      1.3,
+      1.45
+     ],
+     "cx": 0.55,
+     "cy": 0.34
+    },
+    {
+     "t": 4.6,
+     "zoom": [
+      1.7,
+      1.55
+     ],
+     "cx": 0.55,
+     "cy": 0.3,
+     "fuerte": true,
+     "destello": true
+    }
+   ],
+   "etiquetas": [
+    {
+     "desde": 4.5,
+     "hasta": 8.5,
+     "texto": "Hombre: bajada lenta",
+     "tipo": "ok",
+     "y": 1250
+    }
+   ]
+  }
+ ]
+}

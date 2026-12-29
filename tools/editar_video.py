@@ -65,7 +65,7 @@ def audio_fuente(path):
 _SR = None
 
 
-def superres(im):
+def superres(im, forzar=False):
     """Súper-resolución x2 (FSRCNN de OpenCV) si el modelo está disponible; si no, devuelve la imagen igual."""
     global _SR
     if _SR is None:
@@ -73,14 +73,14 @@ def superres(im):
         try:
             import cv2
             m = os.environ.get("FSRCNN", "/tmp/sr/FSRCNN_x2.pb")
-            if os.path.exists(m) and im.width < 600:
+            if os.path.exists(m) and (im.width < 600 or forzar):
                 r = cv2.dnn_superres.DnnSuperResImpl_create()
                 r.readModel(m)
                 r.setModel("fsrcnn", 2)
                 _SR = r
         except Exception:
             _SR = False
-    if not _SR or im.width >= 600:
+    if not _SR or (im.width >= 600 and not forzar):
         return im
     import cv2
     a = cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2BGR)
@@ -126,6 +126,27 @@ def encuadre(src, zoom, cx, cy):
     f = ImageEnhance.Contrast(f).enhance(1.07)
     f = ImageEnhance.Color(f).enhance(1.10)
     return ImageEnhance.Brightness(f).enhance(1.04)
+
+
+def encuadre_tv(src, zoom, cx, cy, rec, PW, PH):
+    """Modo TV: la fuente es horizontal. Se recorta la zona útil `rec` (sin logos ni cintillos del canal), se toma una ventana de
+    proporción PW:PH según zoom y centro (relativos a `rec`), súper-resolución x2 y se lleva al tamaño del panel."""
+    reg = src.crop(tuple(rec))
+    rw, rh = reg.size
+    ch = rh / zoom
+    cw = ch * PW / PH
+    if cw > rw:
+        cw = rw
+        ch = cw * PH / PW
+    x0 = min(max(cx * rw - cw / 2, 0), rw - cw)
+    y0 = min(max(cy * rh - ch / 2, 0), rh - ch)
+    v = reg.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch)))
+    v = superres(v, True)
+    v = v.resize((PW, PH), Image.LANCZOS)
+    v = v.filter(ImageFilter.UnsharpMask(radius=2.0, percent=70, threshold=3))
+    v = ImageEnhance.Contrast(v).enhance(1.06)
+    v = ImageEnhance.Color(v).enhance(1.08)
+    return v
 
 
 def degradados():
@@ -359,6 +380,16 @@ def main():
     planos[-1]["b"] = total_video
 
     # ---- elementos gráficos
+    TV = spec.get("formato") == "tv"
+    if TV:
+        REC = spec["recorte"]
+        PW, PH, PY = W, int(spec.get("panel_h", 840)), int(spec.get("panel_y", 500))
+        masc_panel = Image.new("L", (PW, PH), 255)
+        marco = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        _d = ImageDraw.Draw(marco)
+        _d.rectangle((0, PY - 6, W, PY), fill=YEL + (235,))
+        _d.rectangle((0, PY + PH, W, PY + PH + 6), fill=YEL + (235,))
+        sombra = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     degr = degradados()
     BAR = barrido()
     logo_top = logo(250)
@@ -371,7 +402,8 @@ def main():
     peq = text_layer(spec.get("aviso", ""), 27, color=(235, 242, 248), bold=False, maxw=940) if spec.get("aviso") else None
     g = spec.get("gancho")
     if g:
-        g_tit = text_layer(g["titulo"], 108, maxw=940, line_h=1.08, stroke=6)
+        g_tit = text_layer(g["titulo"], 86 if TV else 108, maxw=960, line_h=1.06, stroke=6)
+        g_peq = text_layer(g["titulo"], 54, maxw=960, line_h=1.05, stroke=4) if TV else None
         g_chip = chip_layer(g["chip"], "info", 44) if g.get("chip") else None
     chips = []
     for s in segs:
@@ -436,19 +468,29 @@ def main():
             cx = plano["cx"] if not isinstance(plano.get("cx"), list) else plano["cx"][0] + (plano["cx"][1] - plano["cx"][0]) * ease(u * 1.4)
             cy = plano.get("cy", 0.5)
             cy = cy if not isinstance(cy, list) else cy[0] + (cy[1] - cy[0]) * ease(u * 1.4)
-            f = encuadre(src, z, cx, cy)
-            f = ImageEnhance.Contrast(f).enhance(1.06)
-            f = ImageEnhance.Color(f).enhance(1.10).convert("RGBA")
-            f.alpha_composite(degr)
-            paste_center(f, logo_top, 110, ease(tt / 0.5))
+            if TV:
+                v = encuadre_tv(src, z, cx, cy, REC, PW, PH).convert("RGBA")
+                v.putalpha(masc_panel)
+                f = bg_frame(tt).convert("RGBA")
+                f.alpha_composite(marco)
+                f.alpha_composite(v, (0, PY))
+                paste_center(f, logo_top, 100, ease(tt / 0.5))
+            else:
+                f = encuadre(src, z, cx, cy)
+                f = ImageEnhance.Contrast(f).enhance(1.06)
+                f = ImageEnhance.Color(f).enhance(1.10).convert("RGBA")
+                f.alpha_composite(degr)
+                paste_center(f, logo_top, 110, ease(tt / 0.5))
             seg = next((s for s in segs if s["t0"] - 0.05 <= tt <= s["t1"] + 0.10), None)
             # gancho
             if g and tt < g.get("hasta", 4.8) + 0.4:
                 ta = ease(tt / 0.25)
                 tb = min(1.0, (g.get("hasta", 4.8) + 0.4 - tt) / 0.4)
-                paste_center(f, con_alpha(con_escala(g_tit, 0.6 + 0.4 * rebote(tt / 0.5)), ta * tb), 520)
+                paste_center(f, con_alpha(con_escala(g_tit, 0.6 + 0.4 * rebote(tt / 0.5)), ta * tb), 290 if TV else 520)
                 if g_chip:
-                    paste_center(f, con_alpha(con_escala(g_chip, 0.6 + 0.4 * rebote((tt - 0.35) / 0.5)), min(1, max(0, (tt - 0.35) / 0.2)) * tb), 700)
+                    paste_center(f, con_alpha(con_escala(g_chip, 0.6 + 0.4 * rebote((tt - 0.35) / 0.5)), min(1, max(0, (tt - 0.35) / 0.2)) * tb), 455 if TV else 700)
+            if TV and g and tt >= g.get("hasta", 4.8) + 0.4:
+                paste_center(f, g_peq, 330, ease((tt - g.get("hasta", 4.8) - 0.4) / 0.4))
             # etiquetas de pasos
             for a, b, lay, yy, _tp in chips:
                 if a <= tt <= b:
@@ -459,9 +501,9 @@ def main():
             if seg:
                 cap = subtitulo(seg["words"], seg["starts"], tt)
                 if cap is not None:
-                    paste_center(f, cap, 1400, min(1.0, (tt - seg["t0"]) / 0.15 + 0.4))
+                    paste_center(f, cap, 1470 if TV else 1400, min(1.0, (tt - seg["t0"]) / 0.15 + 0.4))
             if peq:
-                paste_center(f, peq, 1560, 0.85)
+                paste_center(f, peq, 1590 if TV else 1560, 0.85)
             if lt < 0.4 and pi > 0:
                 f.alpha_composite(BAR, (0, int(-160 + (H + 160) * ease(lt / 0.4))))
             if plano.get("destello") and lt < 0.3:

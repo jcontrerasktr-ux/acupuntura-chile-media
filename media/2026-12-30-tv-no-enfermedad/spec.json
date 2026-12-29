@@ -1,0 +1,196 @@
+{
+ "formato": "tv",
+ "recorte": [
+  0,
+  38,
+  598,
+  282
+ ],
+ "panel_y": 500,
+ "panel_h": 840,
+ "fuentes": {
+  "tv": "/mnt/user-data/uploads/0098455e-b96c-4f27-946c-1b2a8fa36528.mov"
+ },
+ "web": "acupuntura-chile.cl",
+ "sfx": true,
+ "musica": true,
+ "musica_vol": 0.32,
+ "cierre": {
+  "texto": "Guárdalo y envíaselo a alguien que lo necesite",
+  "linea": "Agenda tu hora en acupuntura-chile.cl",
+  "dur": 3.4
+ },
+ "tag": "MEDICINA CHINA",
+ "hook": "Menopausia y andropausia: ¿son una *enfermedad*?",
+ "aviso": "Contenido educativo · no reemplaza una evaluación de salud",
+ "gancho": {
+  "titulo": "¿Menopausia = *enfermedad*?",
+  "chip": "Héctor Lizama · medicina china",
+  "hasta": 4.6
+ },
+ "segmentos": [
+  {
+   "id": "a",
+   "fuente": "tv",
+   "ini": 271.84,
+   "fin": 276.34,
+   "texto": "Son dos procesos en los cuales uno no habla de fallas hormonales. Son transiciones.",
+   "pausa": 0.12,
+   "planos": [
+    {
+     "t": 0.0,
+     "zoom": [
+      1.15,
+      1.27
+     ],
+     "cx": 0.77,
+     "cy": 0.5
+    },
+    {
+     "t": 2.2,
+     "zoom": [
+      1.25,
+      1.5
+     ],
+     "cx": 0.55,
+     "cy": 0.34,
+     "destello": true
+    }
+   ],
+   "etiquetas": [
+    {
+     "desde": 2.3,
+     "hasta": 4.4,
+     "texto": "Son transiciones",
+     "tipo": "ok",
+     "y": 1250
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "fuente": "tv",
+   "ini": 277.54,
+   "fin": 286.95,
+   "texto": "Son espacios, ¿cierto?, en que el cuerpo va cambiando y uno tiene que ir adaptándose, pero no es una enfermedad,",
+   "pausa": 0.12,
+   "planos": [
+    {
+     "t": 0.0,
+     "zoom": [
+      1.3,
+      1.45
+     ],
+     "cx": 0.55,
+     "cy": 0.34
+    },
+    {
+     "t": 4.6,
+     "zoom": [
+      1.75,
+      1.6
+     ],
+     "cx": 0.55,
+     "cy": 0.3,
+     "fuerte": true
+    }
+   ],
+   "etiquetas": [
+    {
+     "desde": 6.5,
+     "hasta": 9.2,
+     "texto": "No es una enfermedad",
+     "tipo": "ok",
+     "y": 1250
+    }
+   ]
+  },
+  {
+   "id": "c",
+   "fuente": "tv",
+   "ini": 286.95,
+   "fin": 290.45,
+   "texto": "porque hay gente que dice: «oh, estoy con la menopausia, estoy enfermo». No.",
+   "pausa": 0.12,
+   "planos": [
+    {
+     "t": 0.0,
+     "zoom": [
+      1.45,
+      1.3
+     ],
+     "cx": 0.55,
+     "cy": 0.34
+    }
+   ],
+   "etiquetas": [
+    {
+     "desde": 2.3,
+     "hasta": 3.6,
+     "texto": "¿Enfermo? No",
+     "tipo": "no",
+     "y": 1250
+    }
+   ]
+  },
+  {
+   "id": "d",
+   "fuente": "tv",
+   "ini": 292.12,
+   "fin": 295.95,
+   "texto": "Son transiciones hormonales y uno tiene que empezar a llevarlas.",
+   "pausa": 0.12,
+   "planos": [
+    {
+     "t": 0.0,
+     "zoom": [
+      1.3,
+      1.6
+     ],
+     "cx": 0.55,
+     "cy": 0.32,
+     "fuerte": true
+    }
+   ]
+  },
+  {
+   "id": "e",
+   "fuente": "tv",
+   "ini": 295.95,
+   "fin": 309.05,
+   "texto": "La menopausia es cuando uno tiene su última menstruación y doce meses después, no teniendo regla, ahí uno dice: estoy en el periodo de la menopausia.",
+   "pausa": 0.12,
+   "planos": [
+    {
+     "t": 0.0,
+     "zoom": [
+      1.35,
+      1.5
+     ],
+     "cx": 0.55,
+     "cy": 0.34
+    },
+    {
+     "t": 6.0,
+     "zoom": [
+      1.7,
+      1.55
+     ],
+     "cx": 0.55,
+     "cy": 0.3,
+     "fuerte": true,
+     "destello": true
+    }
+   ],
+   "etiquetas": [
+    {
+     "desde": 6.2,
+     "hasta": 10.5,
+     "texto": "12 meses sin regla",
+     "tipo": "info",
+     "y": 1250
+    }
+   ]
+  }
+ ]
+}

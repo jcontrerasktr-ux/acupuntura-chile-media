@@ -1,0 +1,202 @@
+{
+ "formato": "tv",
+ "recorte": [
+  0,
+  38,
+  598,
+  282
+ ],
+ "panel_y": 500,
+ "panel_h": 840,
+ "fuentes": {
+  "tv": "/mnt/user-data/uploads/0098455e-b96c-4f27-946c-1b2a8fa36528.mov"
+ },
+ "web": "acupuntura-chile.cl",
+ "sfx": true,
+ "musica": true,
+ "musica_vol": 0.32,
+ "cierre": {
+  "texto": "Guárdalo y envíaselo a alguien que lo necesite",
+  "linea": "Agenda tu hora en acupuntura-chile.cl",
+  "dur": 3.4
+ },
+ "tag": "ACUPUNTURA",
+ "hook": "¿Acupuntura para el *dolor de cabeza*?",
+ "aviso": "Contenido educativo · ante dolor intenso o nuevo, consulta",
+ "gancho": {
+  "titulo": "¿Acupuntura para el *dolor de cabeza*?",
+  "chip": "Héctor Lizama · medicina china",
+  "hasta": 4.6
+ },
+ "segmentos": [
+  {
+   "id": "a",
+   "fuente": "tv",
+   "ini": 142.65,
+   "fin": 151.35,
+   "texto": "Pero el común de las personas sí ayuda. Y hacer digitopuntura, shiatsu. Claro. En este punto uno tiene que preguntar",
+   "pausa": 0.12,
+   "planos": [
+    {
+     "t": 0.0,
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "cx": 0.5,
+     "cy": 0.5
+    },
+    {
+     "t": 1.0,
+     "zoom": [
+      1.3,
+      1.5
+     ],
+     "cx": 0.55,
+     "cy": 0.34
+    },
+    {
+     "t": 5.0,
+     "zoom": [
+      1.15,
+      1.3
+     ],
+     "cx": 0.27,
+     "cy": 0.45
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "fuente": "tv",
+   "ini": 152.34,
+   "fin": 156.75,
+   "texto": "cómo te sientes, qué incidencia tiene el dolor de cabeza.",
+   "pausa": 0.12,
+   "planos": [
+    {
+     "t": 0.0,
+     "zoom": [
+      1.2,
+      1.4
+     ],
+     "cx": 0.27,
+     "cy": 0.45
+    },
+    {
+     "t": 2.2,
+     "zoom": [
+      1.15,
+      1.27
+     ],
+     "cx": 0.77,
+     "cy": 0.5
+    }
+   ],
+   "etiquetas": [
+    {
+     "desde": 1.6,
+     "hasta": 4.2,
+     "texto": "Primero, evaluar tu dolor",
+     "tipo": "info",
+     "y": 1250
+    }
+   ]
+  },
+  {
+   "id": "c",
+   "fuente": "tv",
+   "ini": 160.75,
+   "fin": 172.25,
+   "texto": "Bueno, lo que hay que manipular cuando uno hace shiatsu: hay veces que justamente puede pasar lo que te pasó a ti, que aumentó el dolor de cabeza, e incluso pueden producir hasta náuseas.",
+   "pausa": 0.12,
+   "planos": [
+    {
+     "t": 0.0,
+     "zoom": [
+      1.2,
+      1.4
+     ],
+     "cx": 0.27,
+     "cy": 0.45
+    },
+    {
+     "t": 3.0,
+     "zoom": [
+      1.15,
+      1.27
+     ],
+     "cx": 0.77,
+     "cy": 0.5
+    },
+    {
+     "t": 6.5,
+     "zoom": [
+      1.3,
+      1.5
+     ],
+     "cx": 0.27,
+     "cy": 0.45,
+     "fuerte": true
+    }
+   ],
+   "etiquetas": [
+    {
+     "desde": 6.0,
+     "hasta": 11.0,
+     "texto": "Se debe manipular bien",
+     "tipo": "no",
+     "y": 1250
+    }
+   ]
+  },
+  {
+   "id": "d",
+   "fuente": "tv",
+   "ini": 173.14,
+   "fin": 179.84,
+   "texto": "Entonces, esto hay que manipularlo muy bien, tanto con digitopuntura como con agujas. Hay que manipularlo muy bien.",
+   "pausa": 0.12,
+   "planos": [
+    {
+     "t": 0.0,
+     "zoom": [
+      1.25,
+      1.45
+     ],
+     "cx": 0.27,
+     "cy": 0.45
+    },
+    {
+     "t": 3.0,
+     "zoom": [
+      1.15,
+      1.27
+     ],
+     "cx": 0.77,
+     "cy": 0.5
+    },
+    {
+     "t": 5.2,
+     "zoom": [
+      1.3,
+      1.5
+     ],
+     "cx": 0.27,
+     "cy": 0.45,
+     "fuerte": true,
+     "destello": true
+    }
+   ],
+   "etiquetas": [
+    {
+     "desde": 3.0,
+     "hasta": 6.6,
+     "texto": "Profesional capacitado",
+     "tipo": "ok",
+     "y": 1250
+    }
+   ]
+  }
+ ]
+}
