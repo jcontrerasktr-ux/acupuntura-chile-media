@@ -1,0 +1,202 @@
+{
+ "formato": "tv",
+ "recorte": [
+  0,
+  38,
+  598,
+  282
+ ],
+ "panel_y": 500,
+ "panel_h": 840,
+ "fuentes": {
+  "tv": "/mnt/user-data/uploads/0098455e-b96c-4f27-946c-1b2a8fa36528.mov"
+ },
+ "web": "acupuntura-chile.cl",
+ "sfx": true,
+ "musica": true,
+ "musica_vol": 0.32,
+ "tag": "RELATO PERSONAL",
+ "hook": "Jaqueca terrible y *acupuntura*",
+ "aviso": "Relato personal · no es garantía de resultados",
+ "gancho": {
+  "titulo": "Jaqueca terrible y *acupuntura*",
+  "chip": "Relato personal en TV",
+  "hasta": 4.6
+ },
+ "cierre": {
+  "texto": "Guárdalo y envíaselo a alguien que lo necesite",
+  "linea": "Agenda tu hora en acupuntura-chile.cl",
+  "dur": 3.4
+ },
+ "segmentos": [
+  {
+   "id": "a",
+   "fuente": "tv",
+   "ini": 8.81,
+   "fin": 14.36,
+   "texto": "Estaba sanita, sanita, sanita, y estaba con una jaqueca terrible. ¿Y qué pasó?",
+   "pausa": 0.12,
+   "planos": [
+    {
+     "t": 0,
+     "zoom": [
+      1.4,
+      1.7
+     ],
+     "cx": 0.33,
+     "cy": 0.4,
+     "destello": true
+    },
+    {
+     "t": 3.3,
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "cx": 0.5,
+     "cy": 0.5
+    }
+   ]
+  },
+  {
+   "id": "c",
+   "fuente": "tv",
+   "ini": 42.3,
+   "fin": 52.61,
+   "texto": "Mi querido Héctor trajo las agujitas, y yo, quince minutos antes del programa, me las puso con mucho cariño. Primero me puso alcohol en las partes donde me las iba a poner, la cabecita, y estuve quince minutitos descansando.",
+   "pausa": 0.12,
+   "planos": [
+    {
+     "t": 0,
+     "zoom": [
+      1.4,
+      1.6
+     ],
+     "cx": 0.33,
+     "cy": 0.4
+    },
+    {
+     "t": 4.0,
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "cx": 0.5,
+     "cy": 0.5
+    },
+    {
+     "t": 6.5,
+     "zoom": [
+      1.5,
+      1.75
+     ],
+     "cx": 0.33,
+     "cy": 0.4,
+     "fuerte": true
+    }
+   ],
+   "etiquetas": [
+    {
+     "desde": 0.6,
+     "hasta": 3.6,
+     "texto": "Relato personal",
+     "tipo": "info",
+     "y": 1250
+    },
+    {
+     "desde": 6.5,
+     "hasta": 9.8,
+     "texto": "Unos 15 minutos de descanso",
+     "tipo": "info",
+     "y": 1250
+    }
+   ]
+  },
+  {
+   "id": "d",
+   "fuente": "tv",
+   "ini": 53.78,
+   "fin": 59.6,
+   "texto": "Y resulta que no había pasado una hora del programa y se me pasó el dolor, y no me vino nunca más, y llevaba tres días seguidos con el dolor.",
+   "pausa": 0.12,
+   "planos": [
+    {
+     "t": 0,
+     "zoom": [
+      1.4,
+      1.6
+     ],
+     "cx": 0.33,
+     "cy": 0.4
+    },
+    {
+     "t": 3.2,
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "cx": 0.5,
+     "cy": 0.5,
+     "destello": true
+    }
+   ],
+   "etiquetas": [
+    {
+     "desde": 1.6,
+     "hasta": 5.8,
+     "texto": "Experiencia personal",
+     "tipo": "info",
+     "y": 1250
+    }
+   ]
+  },
+  {
+   "id": "e",
+   "fuente": "tv",
+   "ini": 66.7,
+   "fin": 76.9,
+   "texto": "Igual fue un tiempo acotado, fueron como diez minutos. Pero funcionó muy bien. Ocupamos puntos específicos para la jaqueca y el dolor de cabeza.",
+   "pausa": 0.12,
+   "planos": [
+    {
+     "t": 0,
+     "zoom": [
+      1.3,
+      1.5
+     ],
+     "cx": 0.55,
+     "cy": 0.34
+    },
+    {
+     "t": 4.5,
+     "zoom": [
+      1.7,
+      1.55
+     ],
+     "cx": 0.55,
+     "cy": 0.3,
+     "fuerte": true,
+     "destello": true
+    },
+    {
+     "t": 8.5,
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "cx": 0.5,
+     "cy": 0.5
+    }
+   ],
+   "etiquetas": [
+    {
+     "desde": 4.6,
+     "hasta": 9.5,
+     "texto": "Puntos específicos",
+     "tipo": "ok",
+     "y": 1250
+    }
+   ]
+  }
+ ]
+}
