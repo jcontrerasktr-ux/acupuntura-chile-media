@@ -15,12 +15,12 @@
  "sfx": true,
  "musica": true,
  "musica_vol": 0.32,
- "tag": "RELATO PERSONAL",
+ "tag": "ACUPUNTURA",
  "hook": "Jaqueca terrible y *acupuntura*",
- "aviso": "Relato personal · no es garantía de resultados",
+ "aviso": "Cada persona responde distinto · no es garantía de resultados",
  "gancho": {
   "titulo": "Jaqueca terrible y *acupuntura*",
-  "chip": "Relato personal en TV",
+  "chip": "Héctor Lizama · medicina china",
   "hasta": 4.6
  },
  "cierre": {
@@ -211,15 +211,7 @@
      "destello": true
     }
    ],
-   "etiquetas": [
-    {
-     "desde": 1.6,
-     "hasta": 5.8,
-     "texto": "Experiencia personal",
-     "tipo": "info",
-     "y": 1250
-    }
-   ]
+   "etiquetas": []
   },
   {
    "id": "e",
