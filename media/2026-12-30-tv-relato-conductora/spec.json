@@ -86,34 +86,25 @@
   {
    "id": "c1",
    "fuente": "tv",
-   "ini": 42.3,
-   "fin": 45.28,
+   "ini": 39.8,
+   "fin": 42.25,
    "pausa": 0.12,
-   "texto": "Mi querido Héctor trajo las agujitas, y yo, quince minutos antes del programa, me las puso.",
+   "texto": "Y mi querido Héctor trajo las agujitas,",
    "planos": [
     {
      "t": 0,
      "zoom": [
       1.18,
-      1.225
+      1.248
      ],
      "cx": 0.3,
      "cy": 0.4
-    },
-    {
-     "t": 1.7,
-     "zoom": [
-      1.135,
-      1.202
-     ],
-     "cx": 0.55,
-     "cy": 0.34
     }
    ],
    "etiquetas": [
     {
      "desde": 0.2,
-     "hasta": 2.95,
+     "hasta": 2.4,
      "texto": "Héctor Lizama, terapeuta",
      "tipo": "info",
      "y": 1250
@@ -124,9 +115,37 @@
    "id": "c2",
    "fuente": "tv",
    "ini": 47.0,
+   "fin": 48.28,
+   "pausa": 0.12,
+   "texto": "primero me puso alcohol,",
+   "planos": [
+    {
+     "t": 0,
+     "zoom": [
+      1.18,
+      1.27
+     ],
+     "cx": 0.28,
+     "cy": 0.4
+    }
+   ],
+   "etiquetas": [
+    {
+     "desde": 0.0,
+     "hasta": 1.2,
+     "texto": "Agujas de acupuntura",
+     "tipo": "info",
+     "y": 1250
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "fuente": "tv",
+   "ini": 49.4,
    "fin": 52.61,
    "pausa": 0.12,
-   "texto": "Primero me puso alcohol en las partes donde me las iba a poner, la cabecita, y estuve quince minutitos descansando.",
+   "texto": "la cabecita, que sé yo, y estuve quince minutitos descansando.",
    "planos": [
     {
      "t": 0,
@@ -138,7 +157,7 @@
      "cy": 0.4
     },
     {
-     "t": 4.0,
+     "t": 2.4,
      "zoom": [
       1.0,
       1.045
@@ -150,15 +169,15 @@
    "etiquetas": [
     {
      "desde": 0.2,
-     "hasta": 3.0,
-     "texto": "Le colocó agujas de acupuntura",
+     "hasta": 2.2,
+     "texto": "En la cabeza",
      "tipo": "info",
      "y": 1250
     },
     {
-     "desde": 3.2,
-     "hasta": 5.5,
-     "texto": "Unos 15 min de descanso",
+     "desde": 2.3,
+     "hasta": 3.1,
+     "texto": "15 min de descanso",
      "tipo": "info",
      "y": 1250
     }
