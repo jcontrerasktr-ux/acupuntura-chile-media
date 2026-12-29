@@ -84,12 +84,12 @@
    ]
   },
   {
-   "id": "c",
+   "id": "c1",
    "fuente": "tv",
    "ini": 42.3,
-   "fin": 52.61,
-   "texto": "Mi querido Héctor trajo las agujitas, y yo, quince minutos antes del programa, me las puso con mucho cariño. Primero me puso alcohol en las partes donde me las iba a poner, la cabecita, y estuve quince minutitos descansando.",
+   "fin": 45.28,
    "pausa": 0.12,
+   "texto": "Mi querido Héctor trajo las agujitas, y yo, quince minutos antes del programa, me las puso.",
    "planos": [
     {
      "t": 0,
@@ -108,19 +108,37 @@
      ],
      "cx": 0.55,
      "cy": 0.34
-    },
+    }
+   ],
+   "etiquetas": [
     {
-     "t": 3.7,
+     "desde": 0.2,
+     "hasta": 2.95,
+     "texto": "Héctor Lizama, terapeuta",
+     "tipo": "info",
+     "y": 1250
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fuente": "tv",
+   "ini": 47.0,
+   "fin": 52.61,
+   "pausa": 0.12,
+   "texto": "Primero me puso alcohol en las partes donde me las iba a poner, la cabecita, y estuve quince minutitos descansando.",
+   "planos": [
+    {
+     "t": 0,
      "zoom": [
       1.18,
       1.315
      ],
      "cx": 0.28,
-     "cy": 0.4,
-     "destello": true
+     "cy": 0.4
     },
     {
-     "t": 8.0,
+     "t": 4.0,
      "zoom": [
       1.0,
       1.045
@@ -132,21 +150,14 @@
    "etiquetas": [
     {
      "desde": 0.2,
-     "hasta": 3.6,
-     "texto": "Héctor Lizama, terapeuta",
-     "tipo": "info",
-     "y": 1250
-    },
-    {
-     "desde": 3.8,
-     "hasta": 7.2,
+     "hasta": 3.0,
      "texto": "Le colocó agujas de acupuntura",
      "tipo": "info",
      "y": 1250
     },
     {
-     "desde": 7.5,
-     "hasta": 10.2,
+     "desde": 3.2,
+     "hasta": 5.5,
      "texto": "Unos 15 min de descanso",
      "tipo": "info",
      "y": 1250
