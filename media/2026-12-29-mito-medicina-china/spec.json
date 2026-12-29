@@ -1,0 +1,17 @@
+{
+ "tag": "MITO O VERDAD",
+ "hook": "¿La medicina china es *solo hierbas*?",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "cierre_texto": "Guarda y comparte esta historia",
+ "escenas": [
+  {"voz": "Mito o verdad: la medicina china es solo hierbas e infusiones.", "ilu": "tarjeta", "icono": "leaf", "chip": "MITO O VERDAD", "fondo": "verde", "guia": "saluda"},
+  {"voz": "Mito: las hierbas son solo una parte de una tradición mucho más amplia.", "ilu": "tarjeta", "icono": "curve", "chip": "MITO", "callout": "Solo hierbas", "callout_tipo": "no", "fondo": "calido", "guia": "quieta"},
+  {"voz": "Verdad: según la tradición, también incluye acupuntura, masajes, ejercicios y hábitos de alimentación.", "ilu": "tarjeta", "icono": "body", "chip": "VERDAD", "callout": "Una mirada amplia", "callout_tipo": "ok", "guia": "saluda"},
+  {"voz": "Todo gira en torno a una idea: cuidar el equilibrio entre cuerpo, descanso y emociones.", "ilu": "tarjeta", "icono": "wave", "chip": "VERDAD", "callout": "Cuidar el equilibrio", "callout_tipo": "ok", "guia": "quieta"},
+  {"voz": "Hoy se usa como apoyo complementario, junto con la atención de salud que necesites.", "ilu": "tarjeta", "icono": "head", "chip": "VERDAD", "callout": "Apoyo complementario", "callout_tipo": "ok", "fondo": "verde", "guia": "saluda"},
+  {"voz": "Ante síntomas intensos o nuevos, consulta a un profesional de salud.", "ilu": "tarjeta", "icono": "moon", "chip": "Importante", "callout": "Consulta a un profesional", "callout_tipo": "ok", "fondo": "calido", "guia": "quieta"},
+  {"voz": "Conoce más y agenda tu evaluación en AcupunturaChile.", "ilu": "cierre"}
+ ],
+ "voz_velocidad": 0.95
+}
