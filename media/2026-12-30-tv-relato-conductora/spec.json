@@ -65,6 +65,22 @@
      "cx": 0.3,
      "cy": 0.4
     }
+   ],
+   "etiquetas": [
+    {
+     "desde": 0.5,
+     "hasta": 2.9,
+     "texto": "Conductora con jaqueca",
+     "tipo": "info",
+     "y": 1250
+    },
+    {
+     "desde": 3.1,
+     "hasta": 5.4,
+     "texto": "Recurrió a la acupuntura",
+     "tipo": "info",
+     "y": 1250
+    }
    ]
   },
   {
@@ -115,16 +131,23 @@
    ],
    "etiquetas": [
     {
-     "desde": 4.0,
-     "hasta": 7.0,
-     "texto": "Relato personal",
+     "desde": 0.2,
+     "hasta": 3.6,
+     "texto": "Héctor Lizama, terapeuta",
      "tipo": "info",
      "y": 1250
     },
     {
-     "desde": 7.3,
+     "desde": 3.8,
+     "hasta": 7.2,
+     "texto": "Le colocó agujas de acupuntura",
+     "tipo": "info",
+     "y": 1250
+    },
+    {
+     "desde": 7.5,
      "hasta": 10.2,
-     "texto": "Unos 15 minutos de descanso",
+     "texto": "Unos 15 min de descanso",
      "tipo": "info",
      "y": 1250
     }
