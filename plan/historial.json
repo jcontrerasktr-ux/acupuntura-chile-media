@@ -431,6 +431,13 @@
    "subtipo": "video-tv",
    "id_tema": "tv-relato-conductora",
    "resultado": "publicado media_id 18107311235548136 (video 33 s, URL GitHub Pages; Reel de la entrevista de TV con el relato de la conductora y Héctor Lizama; autorizaciones confirmadas por Julio el 29 dic)"
+  },
+  {
+   "fecha": "2026-12-30",
+   "tipo": "reel",
+   "subtipo": "cuento",
+   "id_tema": "cuento-huangdi-qi-bo",
+   "resultado": "publicado media_id 17993413847878529 (55,9 s; URL raw, Pages falló sin publicar; el Emperador Amarillo y Qi Bo, Huangdi Neijing atribuido, Suwen y Lingshu 81 capítulos; moraleja: curiosidad y hábitos suaves)"
   }
  ]
 }
