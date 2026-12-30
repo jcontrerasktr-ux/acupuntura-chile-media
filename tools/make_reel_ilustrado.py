@@ -910,6 +910,7 @@ def over(dst, spr, x, y):
 
 PJ = {
     "doc": dict(rl=(160, 206, 170), rd=(56, 108, 84), faja=((214, 170, 112), (132, 88, 52)), trim=(255, 226, 150)),
+    "huangdi": dict(rl=(240, 196, 70), rd=(160, 104, 20), faja=((200, 60, 60), (120, 24, 34)), trim=(255, 236, 170)),
     "duque": dict(rl=(214, 70, 76), rd=(112, 24, 38), faja=((255, 214, 96), (186, 130, 30)), trim=(255, 214, 96)),
     "dong": dict(rl=(124, 176, 214), rd=(40, 82, 122), faja=((214, 170, 112), (132, 88, 52)), trim=(255, 226, 150)),
     "huatuo": dict(rl=(150, 130, 200), rd=(64, 48, 110), faja=((214, 170, 112), (132, 88, 52)), trim=(255, 226, 150)),
@@ -939,7 +940,7 @@ def spr_torso(kind):
     im.alpha_composite(shaded(vm, light=(252, 252, 255), dark=(190, 204, 220), r=5))
     d = ImageDraw.Draw(im)
     d.line([_cc(R, -30, -152), _cc(R, 0, -96), _cc(R, 30, -152)], fill=(130, 150, 170, 255), width=3 * SS)
-    if kind == "duque":
+    if kind in ("duque", "huangdi"):
         for r_, col in ((26, (255, 226, 130)), (17, (200, 40, 50)), (9, (255, 226, 130))):
             x0, y0 = _cc(R, -r_, -70 - r_)
             x1, y1 = _cc(R, r_, -70 + r_)
@@ -1393,6 +1394,8 @@ def ilu_cuento(t, lt, sc):
         return ilu_shennong(t, lt, sc)
     if sc.get("historia") == "simiao":
         return ilu_simiao(t, lt, sc)
+    if sc.get("historia") == "huangdi":
+        return ilu_huangdi(t, lt, sc)
     acc = sc.get("accion", "llega")
     dur = max(1.0, sc["end"] - sc["start"])
     u = lt / dur
@@ -2201,6 +2204,87 @@ def ilu_simiao(t, lt, sc):
         arbol(im, 105, 620, 0.9, frutos=False, sway=sway)
         arbol(im, 695, 620, 0.9, frutos=False, sway=sway)
         pj("simiao", 400, aF=100 + 8 * math.sin(lt * 3), aB=-10, lean=-2, habla=u < 0.9)
+    if sc.get("etiqueta"):
+        label(ImageDraw.Draw(im), sc["etiqueta"], 210, 40)
+    return im
+
+
+def ilu_huangdi(t, lt, sc):
+    """"historia": "huangdi". "accion": gancho | llega | pregunta | respuesta | libro | partes | moraleja."""
+    acc = sc.get("accion", "llega")
+    dur = max(1.0, sc["end"] - sc["start"])
+    u = lt / dur
+
+    def ph(a, b):
+        return max(0.0, min(1.0, (u - a) / (b - a)))
+
+    HIP = PISO - 122 * K
+    s9 = math.sin(lt * 9.0)
+    sway = 3 * math.sin(lt * 1.5)
+    im = new_canvas()
+    im.alpha_composite(_campo(False))
+    chispas(im, lt)
+
+    def pj(kind, x, **kw):
+        im.alpha_composite(personaje(kind, x, HIP, lt, **kw))
+
+    def libro_cartel(txt, size, k, y=270, hh=115):
+        lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        dl = ImageDraw.Draw(lay)
+        dl.rounded_rectangle((sp((400 - 300 * k, y - hh * k)), sp((400 + 300 * k, y + hh * k))), 36 * SS, fill=(18, 16, 10, 240), outline=(214, 170, 60, 255), width=5 * SS)
+        dl.text(sp((400, y - 2)), txt, font=ImageFont.truetype(CJK, int(size * SS * min(1.1, k))), fill=(255, 214, 90, 255), anchor="mm")
+        im.alpha_composite(halo(lay, r=14, k=0.5))
+
+    if acc == "gancho":
+        arbol(im, 110, 660, 0.8, frutos=False, sway=sway)
+        pj("huangdi", 230, aF=60 + 10 * math.sin(lt * 3), aB=-14, habla=lt < 2.6, lean=-2, expr="sorpresa" if u > 0.5 else "neutral")
+        pj("doc", 600, aF=20, aB=-10, lean=2, habla=u > 0.7)
+        pop_label(im, "¿Un emperador que pregunta?", 400, 150, ph(0.25, 0.4), size=30)
+        if u > 0.5:
+            exclama(im, 230, 300, lt, ph(0.5, 0.64))
+    elif acc == "llega":
+        uu = ease(lt / 2.2)
+        mov = lt < 2.2
+        for x in (110, 700):
+            arbol(im, x, 690, 0.8, frutos=False, sway=sway)
+        pj("huangdi", -60 + 290 * uu, walk=1.0 if mov else 0.0, aF=28 * s9 if mov else 50, aB=-28 * s9 if mov else -8, lean=-3, habla=u > 0.6)
+        pj("doc", 860 - 260 * uu, walk=1.0 if mov else 0.0, aF=-28 * s9 if mov else 14, aB=28 * s9 if mov else -8, lean=3)
+        if mov:
+            polvo(im, -60 + 290 * uu, PISO - 4, lt)
+        pop_label(im, "Emperador Amarillo", 230, 175, ph(0.45, 0.6), size=26)
+        pop_label(im, "Qi Bo, su médico", 570, 255, ph(0.62, 0.78), fill=(96, 190, 120), fg=(255, 255, 255), size=26)
+    elif acc == "pregunta":
+        for x in (105, 695):
+            arbol(im, x, 690, 0.8, frutos=False, sway=sway)
+        pj("huangdi", 230, aF=75 + 8 * math.sin(lt * 4), aB=-12, habla=True, lean=-2)
+        pj("doc", 600, aF=14, aB=-8, lean=2, head=3 * math.sin(lt * 2))
+        pop_label(im, "La pregunta del emperador", 400, 130, ph(0.08, 0.22), size=28)
+        pop_label(im, "¿Cómo se mantenían con vitalidad?", 400, 215, ph(0.35, 0.5), fill=(255, 150, 60), fg=(255, 255, 255), size=26)
+    elif acc == "respuesta":
+        for x in (105, 695):
+            arbol(im, x, 690, 0.8, frutos=False, sway=sway)
+        pj("huangdi", 230, aF=10, aB=-8, lean=-2, head=3 * math.sin(lt * 2))
+        pj("doc", 600, aF=80 + 8 * math.sin(lt * 4), aB=-12, habla=True, lean=3)
+        for i, (tx, fl) in enumerate((("Comer con moderación", (96, 190, 120)), ("Rutinas regulares", (96, 190, 120)), ("Vivir al ritmo de la naturaleza", (96, 190, 120)))):
+            pop_label(im, tx, 400, 130 + i * 80, ph(0.12 + i * 0.22, 0.26 + i * 0.22), fill=fl, fg=(255, 255, 255), size=27)
+    elif acc == "libro":
+        for x in (105, 695):
+            arbol(im, x, 690, 0.85, frutos=False, sway=sway)
+        libro_cartel("黃帝內經", 110, max(0.01, rebote(ph(0.06, 0.26))))
+        pop_label(im, "Huangdi Neijing", 400, 440, ph(0.3, 0.45), size=32)
+        pop_label(im, "Clásico Interno del Emperador Amarillo", 400, 515, ph(0.55, 0.68), fill=(96, 190, 120), fg=(255, 255, 255), size=22)
+    elif acc == "partes":
+        for x in (105, 695):
+            arbol(im, x, 690, 0.85, frutos=False, sway=sway)
+        libro_cartel("素問", 85, max(0.01, rebote(ph(0.05, 0.22))), y=210, hh=80)
+        libro_cartel("靈樞", 85, max(0.01, rebote(ph(0.3, 0.47))), y=470, hh=80)
+        pop_label(im, "Suwen · 81 capítulos", 400, 330, ph(0.2, 0.35), size=26)
+        pop_label(im, "Lingshu · 81 capítulos", 400, 590, ph(0.5, 0.65), fill=(96, 190, 120), fg=(255, 255, 255), size=26)
+    else:                                             # moraleja
+        arbol(im, 105, 620, 0.9, frutos=False, sway=sway)
+        arbol(im, 695, 620, 0.9, frutos=False, sway=sway)
+        pj("huangdi", 250, aF=70 + 8 * math.sin(lt * 3), aB=-10, lean=-2, habla=u < 0.9)
+        pj("doc", 570, aF=60 + 6 * math.sin(lt * 3), aB=-10, lean=2)
     if sc.get("etiqueta"):
         label(ImageDraw.Draw(im), sc["etiqueta"], 210, 40)
     return im

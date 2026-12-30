@@ -1,0 +1,68 @@
+{
+ "tag": "CUENTO DE MEDICINA CHINA",
+ "hook": "Un *emperador* preguntaba y su médico respondía.",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "voz_velocidad": 0.95,
+ "cierre_texto": "Guarda y comparte este cuento",
+ "escenas": [
+  {
+   "voz": "Según la tradición, un emperador le hacía preguntas a su médico, y esas conversaciones llegaron hasta hoy.",
+   "ilu": "cuento",
+   "historia": "huangdi",
+   "accion": "gancho",
+   "fondo": "calido"
+  },
+  {
+   "voz": "Es el Emperador Amarillo, figura legendaria de la China antigua, y a su lado, su médico Qi Bo.",
+   "ilu": "cuento",
+   "historia": "huangdi",
+   "accion": "llega",
+   "etiqueta": "China antigua"
+  },
+  {
+   "voz": "En el texto, el emperador pregunta: ¿por qué la gente de antes se mantenía con tanta vitalidad?",
+   "ilu": "cuento",
+   "historia": "huangdi",
+   "accion": "pregunta",
+   "etiqueta": "La pregunta"
+  },
+  {
+   "voz": "Y Qi Bo responde, según el texto: comían con moderación, tenían rutinas regulares y vivían al ritmo de la naturaleza.",
+   "ilu": "cuento",
+   "historia": "huangdi",
+   "accion": "respuesta",
+   "fondo": "verde",
+   "etiqueta": "La respuesta"
+  },
+  {
+   "voz": "Esas conversaciones forman el Huangdi Neijing, un clásico atribuido, según la tradición, a esos dos personajes.",
+   "ilu": "cuento",
+   "historia": "huangdi",
+   "accion": "libro",
+   "etiqueta": "Texto atribuido"
+  },
+  {
+   "voz": "Tiene dos partes de 81 capítulos cada una: Suwen, las preguntas sencillas, y Lingshu, el pivote espiritual.",
+   "ilu": "cuento",
+   "historia": "huangdi",
+   "accion": "partes",
+   "fondo": "calido",
+   "etiqueta": "Dos partes"
+  },
+  {
+   "voz": "La enseñanza del cuento: preguntar con curiosidad, escuchar con calma y cuidar los hábitos de cada día.",
+   "ilu": "cuento",
+   "historia": "huangdi",
+   "accion": "moraleja",
+   "fondo": "verde",
+   "etiqueta": "La enseñanza",
+   "callout": "Curiosidad y hábitos suaves",
+   "callout_tipo": "ok"
+  },
+  {
+   "voz": "Es una historia antigua: ante una molestia, consulta a un profesional.",
+   "ilu": "cierre"
+  }
+ ]
+}
