@@ -1,0 +1,17 @@
+{
+ "tag": "TIP DE BIENESTAR",
+ "hook": "¿Cómo *prepararte* para tu sesión?",
+ "web": "acupuntura-chile.cl",
+ "voz_id": 28,
+ "cierre_texto": "Guarda y comparte esta historia",
+ "escenas": [
+  {"voz": "¿Quieres empezar el año cuidándote? Así puedes prepararte para tu sesión.", "ilu": "tarjeta", "icono": "leaf", "chip": "Tip práctico", "guia": "saluda"},
+  {"voz": "Primero, come algo liviano un rato antes. Ni con el estómago vacío, ni con una comida pesada.", "ilu": "tarjeta", "icono": "body", "chip": "Come liviano", "guia": "quieta", "fondo": "verde"},
+  {"voz": "Segundo, usa ropa cómoda y suelta, que te permita descubrir con facilidad la zona de tu molestia.", "ilu": "tarjeta", "icono": "wave", "chip": "Ropa cómoda", "guia": "saluda"},
+  {"voz": "Tercero, llega con unos minutos de anticipación, respira lento y cuéntanos cómo te has sentido.", "ilu": "tarjeta", "icono": "moon", "chip": "Llega con tiempo", "guia": "quieta", "fondo": "calido"},
+  {"voz": "Así tu sesión parte con calma, y el profesional puede conocer mejor tu caso.", "ilu": "pergamino", "etiqueta": "Tu sesión", "rotulo": "3 pasos simples", "guia": "quieta"},
+  {"voz": "Cada persona responde distinto. Si tienes un dolor intenso o nuevo, consulta a un profesional de salud.", "ilu": "tarjeta", "icono": "head", "chip": "Escucha tu cuerpo", "guia": "quieta"},
+  {"voz": "Conoce más en AcupunturaChile, y guarda esta historia.", "ilu": "cierre"}
+ ],
+ "voz_velocidad": 0.95
+}
