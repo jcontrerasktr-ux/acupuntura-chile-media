@@ -1,0 +1,49 @@
+{
+  "tag": "PUNTOS DE ACUPUNTURA · SUEÑO",
+  "hook": "3 gestos para tu *noche*. Guárdalos",
+  "web": "acupuntura-chile.cl",
+  "voz_id": 28,
+  "voz_velocidad": 0.95,
+  "cierre_texto": "Guárdalo y envíaselo a alguien que duerme mal",
+  "escenas": [
+    {
+      "voz": "¿Te cuesta bajar el ritmo de noche? Guarda estos tres gestos.",
+      "ilu": "tarjeta",
+      "icono": "moon",
+      "chip": "LISTA DE 3",
+      "guia": "saluda"
+    },
+    {
+      "voz": "Uno. Yintang, entre las cejas. Masajea suave, sin que duela.",
+      "ilu": "punto",
+      "zona": "cara",
+      "puntos": [
+        "Yintang"
+      ],
+      "etiqueta": "Medicina china",
+      "cuenta": 5
+    },
+    {
+      "voz": "Dos. Shenmen, en la oreja. En medicina china se usa como apoyo para calmar.",
+      "ilu": "punto",
+      "zona": "oreja",
+      "puntos": [
+        "Shenmen"
+      ],
+      "etiqueta": "Medicina china",
+      "fondo": "verde",
+      "cuenta": 5
+    },
+    {
+      "voz": "Tres. Respira lento y deja las pantallas lejos.",
+      "ilu": "tarjeta",
+      "icono": "wave",
+      "chip": "Hábito",
+      "guia": "quieta"
+    },
+    {
+      "voz": "No reemplaza una evaluación; si es intenso o nuevo, consulta. Guárdalo y envíaselo a alguien que duerme mal.",
+      "ilu": "cierre"
+    }
+  ]
+}
